@@ -1,0 +1,18 @@
+# Local OAuth secrets & tokens (NEVER commit)
+secrets/*.json
+!secrets/README.md
+*.token.json
+client_secret*.json
+
+# Heavy local render caches & exported media
+shorts/*/frames/
+shorts/*/stills/
+shorts/*/work/
+final-shots/*.mp4
+ig-ready/*.mp4
+ig-ready/ig_scheduler.log
+animated-shorts-studio/out/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/

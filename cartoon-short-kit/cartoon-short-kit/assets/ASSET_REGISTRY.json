@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "description": "Compact GarryDox reusable 3D asset registry (CC0 GLBs + verified studio builders).",
+  "assets": [
+    {
+      "id": "chintu_v2",
+      "path": "cartoon-short-kit/cartoon-short-kit/tools/blender_studio/chintu_rig.py::build_chintu_v2",
+      "category": "character_rig",
+      "license": "GarryDox Original",
+      "attribution": "GarryDox Studio",
+      "scale": "1.65m height",
+      "texture_deps": ["textures/crepe_satin/nor_gl.jpg", "work/faces/*.png"],
+      "rig_compatible": true,
+      "verified_usage": ["eval-8s-benchmark", "gruen-mall-trap", "life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "garry_capybara_v2",
+      "path": "cartoon-short-kit/cartoon-short-kit/tools/blender_studio/chintu_rig.py::build_garry_capybara_v2",
+      "category": "character_rig",
+      "license": "GarryDox Original",
+      "attribution": "GarryDox Studio",
+      "scale": "1.55m height",
+      "texture_deps": ["textures/crepe_satin/nor_gl.jpg", "work/faces/garry_*.png"],
+      "rig_compatible": true,
+      "verified_usage": ["gruen-mall-trap", "life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "polyhaven_brass_pan_01",
+      "path": "cartoon-short-kit/cartoon-short-kit/assets/models/polyhaven/brass_pan_01/brass_pan_01.gltf",
+      "category": "kitchen_prop",
+      "license": "CC0 1.0",
+      "attribution": "Poly Haven (polyhaven.com/a/brass_pan_01)",
+      "scale": "0.48m length (height-normalized)",
+      "texture_deps": ["brass_pan_01/textures/*"],
+      "rig_compatible": true,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "polyhaven_football",
+      "path": "cartoon-short-kit/cartoon-short-kit/assets/models/polyhaven/football/football.gltf",
+      "category": "sports_prop",
+      "license": "CC0 1.0",
+      "attribution": "Poly Haven (polyhaven.com/a/football)",
+      "scale": "0.22m diameter",
+      "texture_deps": ["football/textures/*"],
+      "rig_compatible": true,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "polyhaven_medical_box",
+      "path": "cartoon-short-kit/cartoon-short-kit/assets/models/polyhaven/medical_box/medical_box.gltf",
+      "category": "medical_prop",
+      "license": "CC0 1.0",
+      "attribution": "Poly Haven (polyhaven.com/a/medical_box)",
+      "scale": "0.28m height",
+      "texture_deps": ["medical_box/textures/*"],
+      "rig_compatible": true,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "polyhaven_kettle",
+      "path": "cartoon-short-kit/cartoon-short-kit/assets/models/polyhaven/vintage_electric_kettle/vintage_electric_kettle.gltf",
+      "category": "kitchen_prop",
+      "license": "CC0 1.0",
+      "attribution": "Poly Haven (polyhaven.com/a/vintage_electric_kettle)",
+      "scale": "0.26m height",
+      "texture_deps": ["vintage_electric_kettle/textures/*"],
+      "rig_compatible": true,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "anatomical_human_skeleton",
+      "path": "cartoon-short-kit/cartoon-short-kit/assets/models/mint-cc0/anatomical-human-skeleton.glb",
+      "category": "medical_anatomy",
+      "license": "CC0 1.0",
+      "attribution": "Mint CC0 Medical Pack",
+      "scale": "1.70m full skeleton (aligned to Chintu limb)",
+      "texture_deps": [],
+      "rig_compatible": true,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "anatomical_human_brain",
+      "path": "cartoon-short-kit/cartoon-short-kit/assets/models/mint-cc0/anatomical-human-brain.glb",
+      "category": "medical_anatomy",
+      "license": "CC0 1.0",
+      "attribution": "Mint CC0 Medical Pack",
+      "scale": "0.32m display scale",
+      "texture_deps": [],
+      "rig_compatible": true,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "hospital_bed_adjustable",
+      "path": "cartoon-short-kit/cartoon-short-kit/assets/models/mint-cc0/adjustable-hospital-bed.glb",
+      "category": "medical_env",
+      "license": "CC0 1.0",
+      "attribution": "Mint CC0 Medical Pack",
+      "scale": "1.05m height",
+      "texture_deps": [],
+      "rig_compatible": false,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "laboratory_microscope",
+      "path": "cartoon-short-kit/cartoon-short-kit/assets/models/mint-cc0/laboratory-microscope.glb",
+      "category": "medical_env",
+      "license": "CC0 1.0",
+      "attribution": "Mint CC0 Medical Pack",
+      "scale": "0.35m height",
+      "texture_deps": [],
+      "rig_compatible": false,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "hero_sneaker_cutaway",
+      "path": "shorts/life-without-pain/blender/env_worlds.py::build_hero_sneaker",
+      "category": "hero_footwear",
+      "license": "GarryDox Original",
+      "attribution": "GarryDox Studio bmesh",
+      "scale": "0.28m length (attached to IK_Foot.R)",
+      "texture_deps": [],
+      "rig_compatible": true,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    },
+    {
+      "id": "hero_bicycle",
+      "path": "shorts/life-without-pain/blender/env_worlds.py::build_bicycle",
+      "category": "hero_vehicle",
+      "license": "GarryDox Original",
+      "attribution": "GarryDox Studio bmesh",
+      "scale": "1.65m wheelbase",
+      "texture_deps": [],
+      "rig_compatible": true,
+      "verified_usage": ["life-without-pain"],
+      "production_ready": true
+    }
+  ]
+}

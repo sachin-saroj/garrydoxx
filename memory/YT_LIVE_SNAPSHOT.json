@@ -1,0 +1,21 @@
+{
+  "fetched_at": "2026-12-07T23:43:27",
+  "channel_id": "UCyWmO2O5qYoYWPM_v76j3ZQ",
+  "title": "Garry",
+  "handle": "@garrydoxx",
+  "subscribers_total": 12,
+  "views_total": 11595,
+  "video_count": 10,
+  "window_days": 28,
+  "window_metrics": {
+    "views": 9008,
+    "estimatedMinutesWatched": 3149,
+    "averageViewDuration": 36,
+    "averageViewPercentage": 56.11999999999999,
+    "likes": 224,
+    "comments": 9,
+    "shares": 3,
+    "subscribersGained": 11,
+    "subscribersLost": 1
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "version": "3.3",
+  "models": {
+    "car": [
+      "./assets/models/car/delivery-flat.glb",
+      "./assets/models/car/police.glb",
+      "./assets/models/car/sedan-sports.glb",
+      "./assets/models/car/sedan.glb",
+      "./assets/models/car/suv.glb"
+    ],
+    "luxury-cars": [
+      "./assets/models/luxury-cars/race.glb",
+      "./assets/models/luxury-cars/race-future.glb",
+      "./assets/models/luxury-cars/suv-luxury.glb",
+      "./assets/models/luxury-cars/taxi.glb"
+    ],
+    "medical": [
+      "./assets/models/medical/ambulance.glb",
+      "./assets/models/medical/bedSingle.glb"
+    ],
+    "office-pro": [
+      "./assets/models/office-pro/desk_computer.glb",
+      "./assets/models/office-pro/televisionModern.glb",
+      "./assets/models/office-pro/loungeDesignChair.glb",
+      "./assets/models/office-pro/bookcaseOpen.glb",
+      "./assets/models/office-pro/lampRoundFloor.glb"
+    ],
+    "space": [
+      "./assets/models/space/rocket_baseA.glb",
+      "./assets/models/space/rocket_fuelA.glb",
+      "./assets/models/space/rocket_sidesA.glb",
+      "./assets/models/space/rocket_topA.glb",
+      "./assets/models/space/satelliteDish_large.glb",
+      "./assets/models/space/craft_racer.glb",
+      "./assets/models/space/astronautA.glb"
+    ],
+    "castle": [
+      "./assets/models/castle/gate.glb",
+      "./assets/models/castle/siege-tower-demolished.glb",
+      "./assets/models/castle/wall-corner-half-tower.glb"
+    ],
+    "city-commercial": [
+      "./assets/models/city-commercial/building-skyscraper-a.glb"
+    ],
+    "city-roads": [
+      "./assets/models/city-roads/light-curved.glb",
+      "./assets/models/city-roads/road-straight.glb",
+      "./assets/models/city-roads/sign-highway-detailed.glb"
+    ],
+    "city-suburban": [
+      "./assets/models/city-suburban/building-type-a.glb",
+      "./assets/models/city-suburban/building-type-e.glb"
+    ],
+    "cafe-retail": [
+      "./assets/models/cafe-retail/kitchenCoffeeMachine.glb",
+      "./assets/models/cafe-retail/kitchenBar.glb",
+      "./assets/models/cafe-retail/kitchenBarEnd.glb",
+      "./assets/models/cafe-retail/stoolBar.glb",
+      "./assets/models/cafe-retail/tableGlass.glb",
+      "./assets/models/cafe-retail/tableCoffeeGlass.glb",
+      "./assets/models/cafe-retail/computerScreen.glb",
+      "./assets/models/cafe-retail/pottedPlant.glb"
+    ],
+    "cinema": [
+      "./assets/models/cinema/loungeDesignSofa.glb",
+      "./assets/models/cinema/speaker.glb",
+      "./assets/models/cinema/lampSquareCeiling.glb",
+      "./assets/models/cinema/rugRectangle.glb",
+      "./assets/models/cinema/doorwayOpen.glb",
+      "./assets/models/cinema/hangar_roundGlass.glb"
+    ],
+    "furniture": [
+      "./assets/models/furniture/bedBunk.glb",
+      "./assets/models/furniture/cabinetBedDrawerTable.glb",
+      "./assets/models/furniture/chair.glb",
+      "./assets/models/furniture/chairDesk.glb",
+      "./assets/models/furniture/desk.glb",
+      "./assets/models/furniture/lampWall.glb",
+      "./assets/models/furniture/laptop.glb",
+      "./assets/models/furniture/plantSmall1.glb"
+    ],
+    "graveyard": [
+      "./assets/models/graveyard/fence-damaged.glb",
+      "./assets/models/graveyard/gravestone-bevel.glb",
+      "./assets/models/graveyard/lantern-candle.glb"
+    ],
+    "nature": [
+      "./assets/models/nature/cliff_rock.glb",
+      "./assets/models/nature/grass_large.glb",
+      "./assets/models/nature/tree_detailed.glb",
+      "./assets/models/nature/tree_oak.glb",
+      "./assets/models/nature/tree_pineDefaultA.glb"
+    ],
+    "pirate": [
+      "./assets/models/pirate/barrel.glb",
+      "./assets/models/pirate/boat-row-large.glb",
+      "./assets/models/pirate/cannon-ball.glb",
+      "./assets/models/pirate/ship-ghost.glb"
+    ],
+    "train": [
+      "./assets/models/train/spline-track-damaged.glb",
+      "./assets/models/train/train-locomotive-a.glb"
+    ],
+    "mint-cc0": [
+      "./assets/models/mint-cc0/double-bed-with-headboard.glb",
+      "./assets/models/mint-cc0/wooden-nightstand.glb",
+      "./assets/models/mint-cc0/desk-lamp.glb",
+      "./assets/models/mint-cc0/modern-smartphone.glb",
+      "./assets/models/mint-cc0/desktop-computer-monitor.glb",
+      "./assets/models/mint-cc0/gaming-pc-tower.glb",
+      "./assets/models/mint-cc0/laboratory-microscope.glb",
+      "./assets/models/mint-cc0/adjustable-hospital-bed.glb",
+      "./assets/models/mint-cc0/anatomical-human-brain.glb",
+      "./assets/models/mint-cc0/anatomical-human-skeleton.glb",
+      "./assets/models/mint-cc0/modern-office-skyscraper.glb",
+      "./assets/models/mint-cc0/wooden-bookshelf.glb",
+      "./assets/models/mint-cc0/office-desk-chair.glb",
+      "./assets/models/mint-cc0/wooden-office-desk.glb",
+      "./assets/models/mint-cc0/quadcopter-camera-drone.glb",
+      "./assets/models/mint-cc0/orange-traffic-cone.glb",
+      "./assets/models/mint-cc0/yellow-hard-hat.glb",
+      "./assets/models/mint-cc0/pipe-wrench.glb",
+      "./assets/models/mint-cc0/adjustable-wrench.glb",
+      "./assets/models/mint-cc0/modern-gray-sofa.glb",
+      "./assets/models/mint-cc0/round-coffee-table.glb",
+      "./assets/models/mint-cc0/potted-monstera-plant.glb",
+      "./assets/models/mint-cc0/fiddle-leaf-fig-in-pot.glb",
+      "./assets/models/mint-cc0/office-filing-cabinet.glb",
+      "./assets/models/mint-cc0/flat-screen-tv.glb"
+    ],
+    "city-kit": [
+      "./assets/models/city-kit/building-small-a.glb",
+      "./assets/models/city-kit/building-small-b.glb",
+      "./assets/models/city-kit/building-small-c.glb",
+      "./assets/models/city-kit/building-small-d.glb",
+      "./assets/models/city-kit/grass-trees-tall.glb",
+      "./assets/models/city-kit/pavement-fountain.glb",
+      "./assets/models/city-kit/road-intersection.glb",
+      "./assets/models/city-kit/road-straight-lightposts.glb"
+    ],
+    "aviation": [
+      "./assets/models/aviation/A320_nologo.glb",
+      "./assets/models/aviation/B737_nologo.glb"
+    ]
+  },
+  "sfx_files": [
+    "city_ambience.wav",
+    "crash_break.wav",
+    "explosion_hit.wav",
+    "fall_drop.wav",
+    "footsteps.wav",
+    "impact_heavy.wav",
+    "pop_place.wav",
+    "snap_remove.wav",
+    "thud_land.wav",
+    "ting_coin.wav",
+    "whoosh_jump.wav"
+  ],
+  "sfx_builtins": [
+    "rain",
+    "thunder",
+    "tire_screech",
+    "whoosh",
+    "boom_sting",
+    "wood_chop",
+    "pop"
+  ],
+  "outfits_ancient": [
+    "legion",
+    "old",
+    "toga",
+    "civA",
+    "civB",
+    "civC",
+    "workA",
+    "workB"
+  ],
+  "outfits_modern": [
+    "sheriff",
+    "office_blue",
+    "office_boss",
+    "worker_hivis",
+    "trucker",
+    "scientist",
+    "doctor",
+    "hoodie",
+    "soldier_ww2",
+    "chef",
+    "captain",
+    "grandma"
+  ],
+  "expressions": [
+    "neutral",
+    "stern",
+    "grin",
+    "laugh",
+    "whistle",
+    "nervous",
+    "worried",
+    "shock",
+    "rage",
+    "sad",
+    "relief",
+    "relief_open",
+    "dazed",
+    "pained",
+    "smile",
+    "smile_closed",
+    "lick",
+    "snore",
+    "stubborn",
+    "squint"
+  ],
+  "arm_poses": [
+    "hang",
+    "spear",
+    "point",
+    "up",
+    "wave",
+    "hip",
+    "belly",
+    "temple",
+    "lift",
+    "reach",
+    "cheek",
+    "shield",
+    "cross",
+    "thumb"
+  ],
+  "hand_props": [
+    "phone",
+    "coffee",
+    "cash",
+    "clipboard",
+    "axe",
+    "lantern"
+  ],
+  "char_fx": [
+    "steam",
+    "tears",
+    "sweat"
+  ],
+  "builders_3d": [
+    "FX.loadModel(url, {targetHeight, toonify:true})",
+    "FX.createGrassField(parent, {count, xRange, zRange, excludeX})",
+    "FX.createRoad(parent, {width, length, wetness})",
+    "FX.createOrganicTree(parent, {height, seed})",
+    "FX.createNeonSign(parent, text, {w, h, bulbs})",
+    "FX.createCockpitRig(parent)",
+    "FX.createGodRay(parent, {color, opacity, radiusTop, radiusBottom, length})",
+    "FX.createWeather(parent, type, {count, area, center})",
+    "FX.createRoomInterior(parent, {w, h, d, wallColor, lightsOn})",
+    "FX.createCitySkyline(parent, {count, radius, night})",
+    "FX.createOcean(parent, {size, waveAmp, storm})",
+    "FX.createDiegeticPoster(parent, title, lines, {bg, fg, accent})",
+    "FX.createLedgerScreen(parent, {title, value, sub})",
+    "FX.createCashVault(parent, {stacks, bars})",
+    "FX.createLuxuryMansion(parent)",
+    "FX.createSolarGrid(parent, {rows, cols})",
+    "FX.createHospitalWing(parent)",
+    "FX.createPrivateJet(parent)",
+    "FX.createPopcornTub(parent, {scale, badge})",
+    "FX.createCoffeeCup(parent, {scale, sleeveCol})",
+    "FX.createSmartphoneDisplay(parent, {label, price, scale})",
+    "FX.createCinemaScreenWall(parent, {title, w, h})"
+  ],
+  "credits": {
+    "city-kit": "KenneyNL/Starter-Kit-City-Builder (MIT License)",
+    "aviation": "amvlab/aircraft-models (CC BY 4.0 License - unbranded _nologo GLBs)"
+  }
+}

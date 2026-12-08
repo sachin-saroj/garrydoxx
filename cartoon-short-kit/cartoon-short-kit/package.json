@@ -1,0 +1,19 @@
+{
+  "name": "garrydox-cartoon-short-kit",
+  "version": "5.2.0",
+  "private": true,
+  "type": "module",
+  "description": "GarryDox 3D+2D cel-shaded vertical Shorts production toolkit",
+  "dependencies": {
+    "@gltf-transform/core": "^4.0.0",
+    "@gltf-transform/extensions": "^4.0.0",
+    "@gltf-transform/functions": "^4.0.0",
+    "n8ao": "^2.0.1",
+    "postprocessing": "^6.39.6",
+    "three": "^0.170.0",
+    "three-mesh-bvh": "^0.8.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

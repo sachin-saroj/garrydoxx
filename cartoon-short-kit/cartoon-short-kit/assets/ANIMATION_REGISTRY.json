@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "description": "Compact GarryDox reusable Blender animation action registry.",
+  "actions": [
+    {
+      "id": "walk_cycle_planted",
+      "path": "cartoon-short-kit/cartoon-short-kit/tools/blender_studio/anim_utils.py::animate_walk_cycle",
+      "rig_compat": ["chintu_v2", "garry_capybara_v2"],
+      "notes": "Pose-to-pose contact/down/passing/high-point gait along local -Y; reset Pelvis/IK_Foot after cut."
+    },
+    {
+      "id": "hand_grip_lock",
+      "path": "shorts/life-without-pain/blender/build_pain_scene.py::lock_hand_to_target",
+      "rig_compat": ["chintu_v2", "garry_capybara_v2"],
+      "notes": "Keyframed COPY_LOCATION influence on IK_Hand.L/R targeting world-space Empty grip handle."
+    },
+    {
+      "id": "bicycle_ride_and_tumble",
+      "path": "shorts/life-without-pain/blender/build_pain_scene.py::animate_bicycle_sequence",
+      "rig_compat": ["chintu_v2"],
+      "notes": "Hands locked to Handlebar grips, feet tracking crank rotation, wheel rotation matched to travel distance, lean-fall + recovery."
+    },
+    {
+      "id": "football_kick_and_stumble",
+      "path": "shorts/life-without-pain/blender/build_pain_scene.py::animate_football_sequence",
+      "rig_compat": ["chintu_v2"],
+      "notes": "Wind-up anticipation -> foot-to-ball contact -> parabolic ball launch -> stumble & unbothered recovery."
+    },
+    {
+      "id": "protective_withdrawal",
+      "path": "shorts/life-without-pain/blender/build_pain_scene.py",
+      "rig_compat": ["chintu_v2"],
+      "notes": "Rapid hand pull-back + spine recoil + shock facial swap on thermal stimulus."
+    }
+  ]
+}

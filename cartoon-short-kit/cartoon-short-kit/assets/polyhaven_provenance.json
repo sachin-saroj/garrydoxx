@@ -1,0 +1,155 @@
+{
+  "source": "Poly Haven (https://polyhaven.com)",
+  "license": "CC0 1.0 Public Domain",
+  "textures": [
+    {
+      "id": "medieval_blocks_02",
+      "kind": "texture",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/medieval_blocks_02",
+      "maps": [
+        "diff",
+        "nor_gl",
+        "rough"
+      ]
+    },
+    {
+      "id": "large_sandstone_blocks_01",
+      "kind": "texture",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/large_sandstone_blocks_01",
+      "maps": [
+        "diff",
+        "nor_gl",
+        "rough"
+      ]
+    },
+    {
+      "id": "red_sandstone_pavement",
+      "kind": "texture",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/red_sandstone_pavement",
+      "maps": [
+        "diff",
+        "nor_gl",
+        "rough"
+      ]
+    },
+    {
+      "id": "asphalt_02",
+      "kind": "texture",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/asphalt_02",
+      "maps": [
+        "diff",
+        "nor_gl",
+        "rough"
+      ]
+    },
+    {
+      "id": "bark_brown_01",
+      "kind": "texture",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/bark_brown_01",
+      "maps": [
+        "diff",
+        "nor_gl",
+        "rough"
+      ]
+    },
+    {
+      "id": "bicolour_gravel",
+      "kind": "texture",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/bicolour_gravel",
+      "maps": [
+        "diff",
+        "nor_gl",
+        "rough"
+      ]
+    },
+    {
+      "id": "american_walnut_veneer",
+      "kind": "texture",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/american_walnut_veneer",
+      "maps": [
+        "diff",
+        "nor_gl",
+        "rough"
+      ]
+    },
+    {
+      "id": "forrest_ground_01",
+      "kind": "texture",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/forrest_ground_01",
+      "maps": [
+        "diff",
+        "nor_gl",
+        "rough"
+      ]
+    },
+    {
+      "id": "crepe_satin",
+      "kind": "texture",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/crepe_satin",
+      "maps": [
+        "diff",
+        "nor_gl",
+        "rough"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "brass_vase_01",
+      "kind": "model",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/brass_vase_01"
+    },
+    {
+      "id": "brass_diya_lantern",
+      "kind": "model",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/brass_diya_lantern"
+    },
+    {
+      "id": "lantern_chandelier_01",
+      "kind": "model",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/lantern_chandelier_01"
+    },
+    {
+      "id": "boulder_01",
+      "kind": "model",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/boulder_01"
+    },
+    {
+      "id": "coast_land_rocks_02",
+      "kind": "model",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/coast_land_rocks_02"
+    },
+    {
+      "id": "grass_medium_01",
+      "kind": "model",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/grass_medium_01"
+    },
+    {
+      "id": "fern_02",
+      "kind": "model",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/fern_02"
+    },
+    {
+      "id": "Barrel_01",
+      "kind": "model",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/Barrel_01"
+    }
+  ]
+}

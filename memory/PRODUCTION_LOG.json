@@ -1,0 +1,422 @@
+{
+  "channel": "GarryDox",
+  "handle": "@garrydox",
+  "niche": "Animated Edutainment (Behavioral & Design Explainers)",
+  "videos": [
+    {
+      "id": "01",
+      "slug": "hanoi-rat-bounty",
+      "file": "final-shots/01-The-Rat-Bounty-That-Backfired.mp4",
+      "title": "They Paid for Rat Tails… Big Mistake 🐀💸",
+      "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
+      "named_concept": "Cobra Effect / Perverse Incentive",
+      "scheduled_ist": "2026-11-29 19:00",
+      "status": "live",
+      "duration_s": 54.77,
+      "lufs": -15.9,
+      "engine_version": "v1",
+      "analytics": {
+        "views": 1288,
+        "viewed_pct": 54.3,
+        "avg_pct_viewed": 45.7,
+        "subs": 3,
+        "likes": 16,
+        "comments": 1
+      },
+      "yt_video_id": "GE5STKpOZUQ"
+    },
+    {
+      "id": "02",
+      "slug": "smoke-room-experiment",
+      "file": "final-shots/02-Why-90-Percent-Stayed-In-Smoke.mp4",
+      "title": "Why 90% Stayed in a Smoke-Filled Room 😶💨",
+      "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
+      "named_concept": "Bystander Effect / Pluralistic Ignorance",
+      "scheduled_ist": "2026-11-30 19:30",
+      "status": "live",
+      "duration_s": 52.66,
+      "lufs": -16.2,
+      "engine_version": "v1",
+      "analytics": {
+        "views": 1355,
+        "viewed_pct": null,
+        "avg_pct_viewed": 48.7,
+        "subs": 0,
+        "likes": 45,
+        "comments": 1
+      },
+      "yt_video_id": "yiNPgwMJ2Pw"
+    },
+    {
+      "id": "03",
+      "slug": "war-love-75-year-photo",
+      "file": "final-shots/03-75-Saal-Jeb-Mein-Rakhi-Photo.mp4",
+      "title": "He Carried Her Photo for 75 Years… Then This Happened 🥹📸",
+      "pillar": "Legacy Pre-Lock Test (War Romance - Do Not Repeat Genre)",
+      "named_concept": "Emotional Story",
+      "scheduled_ist": "unlisted-archive",
+      "status": "unlisted",
+      "duration_s": 55.6,
+      "lufs": -16.0,
+      "engine_version": "v1",
+      "analytics": {
+        "views": 0,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null,
+        "likes": 0,
+        "comments": 0
+      },
+      "yt_video_id": "Q4NT2Z16y1w"
+    },
+    {
+      "id": "04",
+      "slug": "stanislav-petrov-1983",
+      "file": "final-shots/04-Stanislav-Petrov-1983.mp4",
+      "title": "5 Nuclear Missiles on Radar… Why He Refused to Fire 🚨☢️",
+      "pillar": "Pillar 3: 1-Decision Real Thriller / Systems Failure",
+      "named_concept": "Automation Bias Override",
+      "scheduled_ist": "2026-12-02 19:00",
+      "status": "pending_verification_thumb",
+      "duration_s": 60.0,
+      "lufs": -15.1,
+      "engine_version": "external-v1",
+      "analytics": {
+        "views": null,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null
+      }
+    },
+    {
+      "id": "05",
+      "slug": "panic-bar-emergency-door",
+      "file": "final-shots/05-Panic-Bar-Emergency-Door.mp4",
+      "title": "Why You NEVER Pull an Emergency Exit Door 🚪🔥",
+      "pillar": "Pillar 2: Everyday Design & Invisible Physics",
+      "named_concept": "Panic Bar Ergonomic Safety Design",
+      "scheduled_ist": "2026-12-03 19:00",
+      "status": "pending_verification_thumb",
+      "duration_s": 50.53,
+      "lufs": -14.8,
+      "engine_version": "external-v1",
+      "analytics": {
+        "views": null,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null
+      }
+    },
+    {
+      "id": "06",
+      "slug": "airport-baggage-hack",
+      "file": "final-shots/06-Why-Airports-Make-You-Walk-So-Far.mp4",
+      "title": "Why Airports Make You Walk So Far for Your Bags",
+      "pillar": "Pillar 1 (Dark UX, Corporate & Money Traps)",
+      "named_concept": "Occupied Time vs Idle Time (Houston Airport Baggage Claim Psychology)",
+      "scheduled_ist": "2026-11-30 18:08",
+      "status": "live",
+      "duration_s": 54.87,
+      "lufs": -15.3,
+      "engine_version": "v3",
+      "analytics": {
+        "views": 1381,
+        "viewed_pct": 58.3,
+        "avg_pct_viewed": 60.4,
+        "subs": 2,
+        "likes": 52,
+        "comments": 1
+      },
+      "yt_video_id": "uZyCPhjC6oY"
+    },
+    {
+      "id": "07",
+      "slug": "trillion-rupee-trap",
+      "file": "final-shots/07-Spend-1-Trillion-Rupees-In-24-Hours.mp4",
+      "title": "Can You Spend ₹1 Trillion in 24 Hours?",
+      "pillar": "Pillar 1 + Pillar 3 (Money Traps & Scale Blindness)",
+      "named_concept": "Scale Blindness & Brewster Loophole (₹1,00,000 Cr in 24 Hours)",
+      "scheduled_ist": "2026-12-01 19:30",
+      "status": "live",
+      "duration_s": 91.47,
+      "lufs": -15.6,
+      "engine_version": "v3.1",
+      "analytics": {
+        "views": 1147,
+        "viewed_pct": null,
+        "avg_pct_viewed": 60.8,
+        "subs": 0,
+        "likes": 21,
+        "comments": 1
+      },
+      "yt_video_id": "kbsHEmCggjs"
+    },
+    {
+      "id": "08",
+      "slug": "decoy-popcorn-trap",
+      "file": "final-shots/08-Why-Large-Popcorn-Costs-20-More.mp4",
+      "title": "Why Large Popcorn Only Costs ₹20 More",
+      "pillar": "Pillar 1 (Dark UX, Corporate & Money Traps)",
+      "named_concept": "Decoy Effect (Movie Popcorn / Starbucks / Apple Pricing Trap)",
+      "scheduled_ist": "2026-12-02 19:00 IST",
+      "status": "live",
+      "duration_s": 57.3,
+      "lufs": -15.4,
+      "engine_version": "v3.2",
+      "analytics": {
+        "views": 1278,
+        "viewed_pct": null,
+        "avg_pct_viewed": 67.7,
+        "subs": 2,
+        "likes": 45,
+        "comments": 1
+      },
+      "yt_video_id": "UA5909K2Oqg"
+    },
+    {
+      "id": "09",
+      "slug": "optical-speed-illusion",
+      "file": "final-shots/09-Why-White-Lines-Stopped-Car-Crashes.mp4",
+      "title": "Why Painting White Lines Stopped Car Crashes 🧠🚗",
+      "pillar": "Pillar 2: Everyday Design & Invisible Physics",
+      "named_concept": "Optical Flow Illusion (v4.0 Engine Test Only)",
+      "scheduled_ist": "not-for-upload",
+      "status": "archived_test",
+      "duration_s": 45.82,
+      "lufs": -15.5,
+      "engine_version": "v4.0",
+      "analytics": {
+        "views": null,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null
+      }
+    },
+    {
+      "id": "10",
+      "slug": "iq-500-reality-glitch",
+      "file": "final-shots/10-What-If-You-Woke-Up-With-500-IQ.mp4",
+      "title": "What If You Woke Up With 500 IQ?",
+      "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
+      "named_concept": "500 IQ Simulation Trap & Sacrifice Choice",
+      "scheduled_ist": "2026-12-03 19:00 IST",
+      "status": "live",
+      "duration_s": 91.69,
+      "lufs": -15.6,
+      "engine_version": "GarryDox v4.0 (60fps + 14 CC0 Mint GLBs)",
+      "analytics": {
+        "views": 1210,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null,
+        "likes": 26,
+        "comments": 4
+      },
+      "yt_video_id": "biiZNf8Mnaw"
+    },
+    {
+      "id": "11",
+      "slug": "falling-lift-myth",
+      "file": "final-shots/11-What-Happens-If-Your-Lift-Snaps.mp4",
+      "title": "What Happens If Your Lift Snaps? 🛗💀",
+      "pillar": "Pillar 2: Everyday Design & Invisible Physics",
+      "named_concept": "Elevator Free-Fall Myth vs Lie Flat & Otis Safety Brake (Chintu vs Garry)",
+      "scheduled_ist": "2026-12-04 16:30 IST",
+      "status": "live",
+      "duration_s": 51.04,
+      "lufs": -15.4,
+      "engine_version": "GarryDox v4.0 (60fps + 3-Point Lighting + 25 Mint CC0 GLBs)",
+      "analytics": {
+        "views": 1348,
+        "viewed_pct": null,
+        "avg_pct_viewed": 29.9,
+        "subs": 0,
+        "likes": 15,
+        "comments": 1
+      },
+      "yt_video_id": "AVsIOa-3ZEs"
+    },
+    {
+      "id": "12",
+      "slug": "undo-watch-trap",
+      "file": "final-shots\\12-The-5-Second-Undo-Watch.mp4",
+      "title": "Agar Aapko 5-Second UNDO Watch Mil Jaye? ⏪💀",
+      "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
+      "named_concept": "Risk Compensation (5-Second UNDO Watch Infinite Loop)",
+      "scheduled_ist": "2026-12-06 19:00 IST",
+      "status": "scheduled",
+      "duration_s": 59.09,
+      "lufs": -15.1,
+      "engine_version": "5.0",
+      "analytics": {
+        "views": 2,
+        "viewed_pct": null,
+        "avg_pct_viewed": 78.2,
+        "subs": 0,
+        "likes": 1,
+        "comments": 0
+      },
+      "youtube_id": "wCA5tUruQYA",
+      "schedule": "2026-12-05 19:00 IST",
+      "yt_video_id": "wCA5tUruQYA"
+    },
+    {
+      "id": "13",
+      "slug": "gruen-mall-trap",
+      "file": "shorts/gruen-mall-trap/out/Gruen-Mall-Trap.mp4",
+      "title": "Mall Jaate Hi Jeb Khali Kyun Hoti Hai?",
+      "pillar": "Pillar 1: Dark UX, Corporate & Money Traps",
+      "named_concept": "The Gruen Transfer",
+      "scheduled_ist": "pending",
+      "status": "rendered_ready",
+      "duration_s": 42.09,
+      "lufs": -14.0,
+      "engine_version": "v6.1",
+      "analytics": {
+        "views": null,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null
+      }
+    },
+    {
+      "id": "14",
+      "slug": "life-without-pain",
+      "file": "final-shots/14-Life-Without-Pain.mp4",
+      "title": "Agar Tumhe Kabhi Dard Mehsoos Na Ho Toh? 😨",
+      "pillar": "Pillar 3",
+      "named_concept": "Congenital Insensitivity to Pain (CIP)",
+      "scheduled_ist": "pending",
+      "status": "live",
+      "duration_s": 57.0,
+      "lufs": -14.3,
+      "engine_version": "v6.2 Blender 5.3 EEVEE 3D Toon",
+      "analytics": {
+        "views": 958,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null,
+        "likes": 16,
+        "comments": 1
+      },
+      "yt_video_id": "jLE3pdGG6Z0"
+    },
+    {
+      "id": "15",
+      "slug": "bullet-train-biomimicry",
+      "file": "final-shots/15-bullet-train-biomimicry.mp4",
+      "title": "Chidiya Dekh Kar Bani 320 KM/H Bullet Train?! 🚄🐦",
+      "pillar": "Pillar 2: Everyday Design & Invisible Physics",
+      "named_concept": "Biomimicry (Kingfisher Beak + Owl Feathers)",
+      "scheduled_ist": "2026-12-07 19:30 IST",
+      "status": "scheduled",
+      "duration_s": 81.7,
+      "lufs": -15.4,
+      "engine_version": "remotion_v7",
+      "analytics": {
+        "views": 0,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null,
+        "likes": 0,
+        "comments": 0
+      },
+      "yt_video_id": "qQoAR5cxQYs"
+    },
+    {
+      "id": "16",
+      "slug": "delimitation-pizza-party",
+      "file": "final-shots/16-Delimitation-Pizza-Party.mp4",
+      "title": "543 Seats Ka Pizza Bada Kyun Ho Raha Hai?! 🍕🏛️",
+      "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
+      "named_concept": "543 Lok Sabha seats pizza party analogy: expansion bill vs 2051 inter-state share freeze vs 2011 census internal delimitation, twin-house passage & pending state ratification/President assent ending with Garry empty plate.",
+      "scheduled_ist": "2026-12-08 19:30 IST",
+      "status": "scheduled",
+      "duration_s": 54.9,
+      "lufs": -14.2,
+      "engine_version": "animated-shorts-studio v3 (Full)",
+      "analytics": {
+        "views": null,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null
+      }
+    },
+    {
+      "id": "17",
+      "slug": "time-machine-paradox",
+      "file": "final-shots/17-Time-Machine-Paradox.mp4",
+      "title": "Time Machine Bhi Past Change Nahi Kar Sakti?! ⏳🤯",
+      "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
+      "named_concept": "Novikov Self-Consistency Principle & Closed Timelike Curves comedy: Chintu teleports to 1920 Grand Hotel to stop a fire, accidentally causes panic & trips into a table candelabra starting the exact fire, ending with deadpan Garry selling the Time Machine on OLX.",
+      "scheduled_ist": "2026-12-09 19:00 IST",
+      "status": "scheduled",
+      "duration_s": 67.7,
+      "lufs": -14.4,
+      "engine_version": "animated-shorts-studio v3 (Full)",
+      "analytics": {
+        "views": null,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null
+      }
+    },
+    {
+      "id": "18",
+      "slug": "page-47-heist",
+      "file": "final-shots/18-Page-47-Heist.mp4",
+      "title": "50 CR Diamond Chori — Chor Kaun? (99% Fail!) 🤯💎",
+      "pillar": "3",
+      "named_concept": "Page 47 & Page 48 single-sheet physical proof (50-Story Skyscraper 50 Cr Diamond Heist)",
+      "scheduled_ist": "2026-12-10 19:00 IST",
+      "status": "scheduled",
+      "duration_s": 75.6,
+      "lufs": -14.3,
+      "engine_version": "v5-r3f-studio",
+      "analytics": {
+        "views": null,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null
+      }
+    },
+    {
+      "id": "19",
+      "slug": "buffet-choice-trap",
+      "file": "final-shots/19-Buffet-Choice-Trap.mp4",
+      "title": "₹799 Buffet Ki 3 Secret Tricks! (99% Nahi Jaante) 🍽️💸",
+      "pillar": "1",
+      "named_concept": "Buffet Choice Architecture: Cheap upfront carbs + 8-inch small plate (-45%) + 20-min gut-brain satiety lag = +₹599 owner profit",
+      "scheduled_ist": "2026-12-11 16:30 IST",
+      "status": "scheduled",
+      "duration_s": 66.3,
+      "lufs": -14.5,
+      "engine_version": "v5-r3f-studio",
+      "analytics": {
+        "views": null,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null
+      }
+    },
+    {
+      "id": "20",
+      "slug": "starbucks-float-bank",
+      "file": "final-shots/20-Starbucks-Float-Bank.mp4",
+      "title": "Coffee Shop Chhupa ₹15,000 CRORE Ka Free Bank?! ☕🏦",
+      "pillar": "1",
+      "named_concept": "Zero-Interest Customer Float & Breakage Revenue: .7B+ (₹15,000 Cr) 0% advance app float + ₹1,800 Cr annual unclaimed breakage profit",
+      "scheduled_ist": "2026-12-12 19:00 IST",
+      "status": "scheduled",
+      "duration_s": 67.0,
+      "lufs": -14.4,
+      "engine_version": "v5-r3f-studio",
+      "analytics": {
+        "views": null,
+        "viewed_pct": null,
+        "avg_pct_viewed": null,
+        "subs": null
+      }
+    }
+  ]
+}
