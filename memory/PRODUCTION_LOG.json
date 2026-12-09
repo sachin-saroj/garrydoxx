@@ -16,9 +16,9 @@
       "lufs": -15.9,
       "engine_version": "v1",
       "analytics": {
-        "views": 1288,
+        "views": 1292,
         "viewed_pct": 54.3,
-        "avg_pct_viewed": 45.7,
+        "avg_pct_viewed": 45.5,
         "subs": 3,
         "likes": 16,
         "comments": 1
@@ -40,7 +40,7 @@
       "analytics": {
         "views": 1355,
         "viewed_pct": null,
-        "avg_pct_viewed": 48.7,
+        "avg_pct_viewed": 48.9,
         "subs": 0,
         "likes": 45,
         "comments": 1
@@ -122,7 +122,7 @@
       "analytics": {
         "views": 1381,
         "viewed_pct": 58.3,
-        "avg_pct_viewed": 60.4,
+        "avg_pct_viewed": 60.5,
         "subs": 2,
         "likes": 52,
         "comments": 1
@@ -144,7 +144,7 @@
       "analytics": {
         "views": 1147,
         "viewed_pct": null,
-        "avg_pct_viewed": 60.8,
+        "avg_pct_viewed": 60.9,
         "subs": 0,
         "likes": 21,
         "comments": 1
@@ -166,7 +166,7 @@
       "analytics": {
         "views": 1278,
         "viewed_pct": null,
-        "avg_pct_viewed": 67.7,
+        "avg_pct_viewed": 66.9,
         "subs": 2,
         "likes": 45,
         "comments": 1
@@ -207,8 +207,8 @@
       "analytics": {
         "views": 1210,
         "viewed_pct": null,
-        "avg_pct_viewed": null,
-        "subs": null,
+        "avg_pct_viewed": 44.1,
+        "subs": 2,
         "likes": 26,
         "comments": 4
       },
@@ -227,9 +227,9 @@
       "lufs": -15.4,
       "engine_version": "GarryDox v4.0 (60fps + 3-Point Lighting + 25 Mint CC0 GLBs)",
       "analytics": {
-        "views": 1348,
+        "views": 1368,
         "viewed_pct": null,
-        "avg_pct_viewed": 29.9,
+        "avg_pct_viewed": 72.3,
         "subs": 0,
         "likes": 15,
         "comments": 1
@@ -244,17 +244,17 @@
       "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
       "named_concept": "Risk Compensation (5-Second UNDO Watch Infinite Loop)",
       "scheduled_ist": "2026-12-06 19:00 IST",
-      "status": "scheduled",
+      "status": "live",
       "duration_s": 59.09,
       "lufs": -15.1,
       "engine_version": "5.0",
       "analytics": {
-        "views": 2,
+        "views": 1788,
         "viewed_pct": null,
-        "avg_pct_viewed": 78.2,
-        "subs": 0,
-        "likes": 1,
-        "comments": 0
+        "avg_pct_viewed": 57.7,
+        "subs": 1,
+        "likes": 24,
+        "comments": 1
       },
       "youtube_id": "wCA5tUruQYA",
       "schedule": "2026-12-05 19:00 IST",
@@ -292,11 +292,11 @@
       "lufs": -14.3,
       "engine_version": "v6.2 Blender 5.3 EEVEE 3D Toon",
       "analytics": {
-        "views": 958,
+        "views": 1292,
         "viewed_pct": null,
-        "avg_pct_viewed": null,
-        "subs": null,
-        "likes": 16,
+        "avg_pct_viewed": 48.5,
+        "subs": 0,
+        "likes": 18,
         "comments": 1
       },
       "yt_video_id": "jLE3pdGG6Z0"
@@ -309,17 +309,17 @@
       "pillar": "Pillar 2: Everyday Design & Invisible Physics",
       "named_concept": "Biomimicry (Kingfisher Beak + Owl Feathers)",
       "scheduled_ist": "2026-12-07 19:30 IST",
-      "status": "scheduled",
+      "status": "live",
       "duration_s": 81.7,
       "lufs": -15.4,
       "engine_version": "remotion_v7",
       "analytics": {
-        "views": 0,
+        "views": 931,
         "viewed_pct": null,
-        "avg_pct_viewed": null,
-        "subs": null,
-        "likes": 0,
-        "comments": 0
+        "avg_pct_viewed": 0.0,
+        "subs": 0,
+        "likes": 13,
+        "comments": 1
       },
       "yt_video_id": "qQoAR5cxQYs"
     },
@@ -331,16 +331,19 @@
       "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
       "named_concept": "543 Lok Sabha seats pizza party analogy: expansion bill vs 2051 inter-state share freeze vs 2011 census internal delimitation, twin-house passage & pending state ratification/President assent ending with Garry empty plate.",
       "scheduled_ist": "2026-12-08 19:30 IST",
-      "status": "scheduled",
+      "status": "live",
       "duration_s": 54.9,
       "lufs": -14.2,
       "engine_version": "animated-shorts-studio v3 (Full)",
       "analytics": {
-        "views": null,
+        "views": 1278,
         "viewed_pct": null,
         "avg_pct_viewed": null,
-        "subs": null
-      }
+        "subs": null,
+        "likes": 15,
+        "comments": 1
+      },
+      "yt_video_id": "oUfX4WzYliQ"
     },
     {
       "id": "17",
@@ -355,11 +358,14 @@
       "lufs": -14.4,
       "engine_version": "animated-shorts-studio v3 (Full)",
       "analytics": {
-        "views": null,
+        "views": 0,
         "viewed_pct": null,
         "avg_pct_viewed": null,
-        "subs": null
-      }
+        "subs": null,
+        "likes": 0,
+        "comments": 0
+      },
+      "yt_video_id": "KxKHDKabd9k"
     },
     {
       "id": "18",
@@ -374,11 +380,14 @@
       "lufs": -14.3,
       "engine_version": "v5-r3f-studio",
       "analytics": {
-        "views": null,
+        "views": 0,
         "viewed_pct": null,
-        "avg_pct_viewed": null,
-        "subs": null
-      }
+        "avg_pct_viewed": 9.8,
+        "subs": 0,
+        "likes": 1,
+        "comments": 0
+      },
+      "yt_video_id": "YR7WrItsCdc"
     },
     {
       "id": "19",
@@ -393,11 +402,14 @@
       "lufs": -14.5,
       "engine_version": "v5-r3f-studio",
       "analytics": {
-        "views": null,
+        "views": 0,
         "viewed_pct": null,
         "avg_pct_viewed": null,
-        "subs": null
-      }
+        "subs": null,
+        "likes": 1,
+        "comments": 0
+      },
+      "yt_video_id": "gOe9_Probfk"
     },
     {
       "id": "20",
@@ -412,11 +424,14 @@
       "lufs": -14.4,
       "engine_version": "v5-r3f-studio",
       "analytics": {
-        "views": null,
+        "views": 0,
         "viewed_pct": null,
         "avg_pct_viewed": null,
-        "subs": null
-      }
+        "subs": null,
+        "likes": 0,
+        "comments": 0
+      },
+      "yt_video_id": "_FwrBNtohsU"
     }
   ]
 }

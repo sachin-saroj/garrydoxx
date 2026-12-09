@@ -166,6 +166,42 @@ class TestYtSync(unittest.TestCase):
                 init_params = sess.post.call_args.kwargs["params"]
                 self.assertEqual(init_params["notifySubscribers"], expected)
 
+    def test_collect_kit_pinned_comments_and_pending_queue(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            kit_a = tpath / "slug-a" / "YOUTUBE_KIT.md"
+            kit_b = tpath / "slug-b" / "YOUTUBE_KIT.md"
+            kit_a.parent.mkdir(parents=True)
+            kit_b.parent.mkdir(parents=True)
+            kit_a.write_text(
+                "- **YouTube Video ID:** `vidA123`\n### Title\n`Alpha Title!`\n## Mandatory Pinned Comment\n`Comment A`\n",
+                encoding="utf-8",
+            )
+            kit_b.write_text(
+                "- **Primary Title:** `Beta Title!`\n## Pinned Comment\n`Comment B`\n",
+                encoding="utf-8",
+            )
+            pending = tpath / "pending.json"
+            yt_sync._queue_pending_comment("vidQ999", "Queued Q", path=pending)
+            by_id, by_title = yt_sync.collect_kit_pinned_comments(shorts_dir=tpath, pending_path=pending)
+            self.assertEqual(by_id["vidA123"], "Comment A")
+            self.assertEqual(by_id["vidQ999"], "Queued Q")
+            self.assertEqual(by_title["beta title"], "Comment B")
+
+    def test_comment_scheduler_wrapper_and_args(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            wpath = Path(tmp) / "run_yt_comments.cmd"
+            out = yt_sync.write_comment_scheduler_wrapper(wrapper_path=wpath)
+            self.assertTrue(out.exists())
+            txt = out.read_text(encoding="utf-8")
+            self.assertIn("sync-comments", txt)
+            cmd = yt_sync.build_comment_schtasks_args(wrapper_path=out)
+            self.assertLessEqual(len(cmd[cmd.index("/TR") + 1]), 260)
+
 
 if __name__ == "__main__":
     unittest.main()

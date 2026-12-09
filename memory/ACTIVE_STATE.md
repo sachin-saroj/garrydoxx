@@ -1,8 +1,8 @@
 # GarryDox (@garrydox) — Rolling Active State
 
-- **Last Updated:** `2026-12-07 23:41 IST`
-- **Current Focus:** YT #12,#15-#20 scheduled Dec 6-12; IG @garrydoxx LIVE! Slot #1 published (https://www.instagram.com/reel/DgqBl4QOS-i/) + Slots #2-#7 shifted to daily Dec 8-13 peak IST (Mon-Thu 19:00, Fri 18:00, Sat 11:00, Sun 19:30)
+- **Last Updated:** `2026-12-09 00:33 IST`
+- **Current Focus:** YT #12,#15-#20 scheduled/live; IG+FB Meta Business Suite Dec 9-13 (10/10 posts: 19,20,18,15,16) HARD-RELOAD VERIFIED (dates, IST peaks, covers, full viral captions & 7 hashtags intact); IG #12 live @ 2105 views
 - **Pending Actions:**
-  - Monitor Dec 8-13 daily auto-publishes via GarryDox_IG_Reels_Scheduler (refresh Meta token before 2027-02-05)
-  - optional Batch B download for Dec 14-21
-- **Immediate Next Task:** Verify Dec 8 19:00 IST Slot #2 (Buffet Choice Trap) auto-publish & produce next v7.0 short
+  - Slot #7 (17-Time-Machine-Paradox.mp4 for Mon Dec 14 19:00 IST) still pending (Tab 1 holds #12 unscheduled)
+  - Batch B 8 YouTube Shorts ready via ig_sync.py sync-batch-b for Dec 15-22
+- **Immediate Next Task:** Schedule #17 Time Machine for Dec 14 (and decide FB-only for #12) + run sync-batch-b in PowerShell for Dec 15-22 FB+IG schedule

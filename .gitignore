@@ -11,6 +11,7 @@ shorts/*/work/
 final-shots/*.mp4
 ig-ready/*.mp4
 ig-ready/ig_scheduler.log
+memory/yt_comment_sync.log
 animated-shorts-studio/out/
 node_modules/
 __pycache__/

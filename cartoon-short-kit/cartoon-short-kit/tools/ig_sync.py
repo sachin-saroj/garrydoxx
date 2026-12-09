@@ -900,12 +900,27 @@ def reply_to_comment(
 # ---------------------------------------------------------------------------
 
 _KIT_ITEM_RE = re.compile(
-    r"####\s+\d+\.\s+`(?P<mp4>[^`]+\.mp4)`.*?\n"
+    r"####\s+\d+\.\s+`(?P<mp4>[^`]+\.mp4)`[^\n]*\n"
     r"-\s+\*\*Cover:\*\*\s+`(?P<cover>[^`]+)`\s*\n"
     r"-\s+\*\*Caption:\*\*\s*\n"
     r"\s*```text\s*\n(?P<caption>.*?)\n\s*```",
     re.DOTALL,
 )
+
+_KIT_BATCH_B_RE = re.compile(
+    r"####\s+(?P<num>\d+)\.\s+`(?P<mp4>[^`]+\.mp4)`[^\n]*\n"
+    r"-\s+\*\*YT:\*\*\s+`(?P<yt_id>[^`]+)`\s*\n"
+    r"-\s+\*\*Banner:\*\*\s+`(?P<banner>[^`]+)`\s*\n"
+    r"-\s+\*\*Cover:\*\*\s+`(?P<cover>[^`]+)`\s*\n"
+    r"-\s+\*\*Caption:\*\*\s*\n"
+    r"\s*```text\s*\n(?P<caption>.*?)\n\s*```",
+    re.DOTALL,
+)
+
+
+def _clean_kit_caption(raw_cap: str) -> str:
+    lines = [line[2:] if line.startswith("  ") else line for line in raw_cap.splitlines()]
+    return "\n".join(lines).replace("`", "").strip()
 
 
 def parse_batch_a_from_kit(kit_path: Path, ig_dir: Path) -> list[dict[str, Any]]:
@@ -914,21 +929,248 @@ def parse_batch_a_from_kit(kit_path: Path, ig_dir: Path) -> list[dict[str, Any]]
     for idx, match in enumerate(_KIT_ITEM_RE.finditer(text), start=1):
         mp4_name = match.group("mp4").strip()
         cover_name = match.group("cover").strip()
-        raw_cap = match.group("caption")
-        # Strip consistent 2-space markdown indentation & inline markdown backticks for IG captions
-        lines = [line[2:] if line.startswith("  ") else line for line in raw_cap.splitlines()]
-        caption = "\n".join(lines).replace("`", "").strip()
         items.append(
             {
                 "slot": idx,
                 "video_file": str((ig_dir / mp4_name).relative_to(REPO_ROOT)).replace("\\", "/"),
                 "cover_file": str((ig_dir / cover_name).relative_to(REPO_ROOT)).replace("\\", "/"),
-                "caption": caption,
+                "caption": _clean_kit_caption(match.group("caption")),
                 "thumb_offset_ms": 1500,
                 "share_to_feed": True,
             }
         )
     return items
+
+
+def parse_batch_b_from_kit(kit_path: Path, ig_dir: Path) -> list[dict[str, Any]]:
+    text = kit_path.read_text(encoding="utf-8")
+    items: list[dict[str, Any]] = []
+    for match in _KIT_BATCH_B_RE.finditer(text):
+        mp4_name = match.group("mp4").strip()
+        cover_name = match.group("cover").strip()
+        items.append(
+            {
+                "slot": int(match.group("num")),
+                "yt_id": match.group("yt_id").strip(),
+                "banner": match.group("banner").strip(),
+                "video_file": str((ig_dir / mp4_name).relative_to(REPO_ROOT)).replace("\\", "/"),
+                "cover_file": str((ig_dir / cover_name).relative_to(REPO_ROOT)).replace("\\", "/"),
+                "caption": _clean_kit_caption(match.group("caption")),
+                "thumb_offset_ms": 1500,
+                "share_to_feed": True,
+            }
+        )
+    return items
+
+
+def _probe_duration_s(mp4_path: Path) -> float:
+    proc = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(mp4_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return 0.0
+    try:
+        return float(proc.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def _fit_reels_duration(mp4_path: Path, max_s: float = 88.0, target_s: float = 84.0) -> float:
+    """If MP4 exceeds Meta's 90s API ceiling, speed up cleanly with pitch-preserving atempo."""
+    dur = _probe_duration_s(mp4_path)
+    if dur <= max_s or dur <= 0:
+        return dur
+    speed = min(1.35, max(1.02, dur / target_s))
+    tmp_path = mp4_path.with_suffix(".paced.mp4")
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-i",
+        str(mp4_path),
+        "-filter:v",
+        f"setpts=PTS/{speed:.4f},fps=30,format=yuv420p",
+        "-filter:a",
+        f"atempo={speed:.4f}",
+        "-c:v",
+        "libx264",
+        "-profile:v",
+        "main",
+        "-crf",
+        "21",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "128k",
+        "-ar",
+        "48000",
+        "-movflags",
+        "+faststart",
+        str(tmp_path),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if proc.returncode != 0 or not tmp_path.exists() or tmp_path.stat().st_size == 0:
+        tmp_path.unlink(missing_ok=True)
+        raise RuntimeError(f"ffmpeg pace to <={max_s}s failed for {mp4_path.name}: {proc.stderr[:300]}")
+    tmp_path.replace(mp4_path)
+    return _probe_duration_s(mp4_path)
+
+
+def generate_viral_cover(mp4_path: Path, cover_path: Path, banner_text: str) -> Path:
+    """Extract a crisp 1080x1920 frame and overlay a GarryDox high-contrast hook banner."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    dur = _probe_duration_s(mp4_path)
+    grab_t = min(max(dur * 0.25, 2.5), max(dur - 2.0, 2.5)) if dur > 4 else 1.5
+    raw_frame = cover_path.with_suffix(".raw.jpg")
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-ss",
+            f"{grab_t:.2f}",
+            "-i",
+            str(mp4_path),
+            "-frames:v",
+            "1",
+            "-vf",
+            "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
+            "-q:v",
+            "2",
+            str(raw_frame),
+        ],
+        capture_output=True,
+        check=True,
+    )
+    try:
+        img = Image.open(raw_frame).convert("RGBA")
+        overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        draw = ImageDraw.Draw(overlay)
+
+        font_path = next(
+            (
+                p
+                for p in (
+                    r"C:\Windows\Fonts\impact.ttf",
+                    r"C:\Windows\Fonts\arialbd.ttf",
+                    r"C:\Windows\Fonts\calibrib.ttf",
+                )
+                if Path(p).exists()
+            ),
+            None,
+        )
+        font_big = ImageFont.truetype(font_path, 66) if font_path else ImageFont.load_default()
+        font_sm = ImageFont.truetype(font_path, 34) if font_path else ImageFont.load_default()
+
+        words = banner_text.upper().split()
+        lines: list[str] = []
+        cur = ""
+        for w in words:
+            cand = f"{cur} {w}".strip()
+            if draw.textlength(cand, font=font_big) <= 880:
+                cur = cand
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = w
+        if cur:
+            lines.append(cur)
+        lines = lines[:3]
+
+        line_h = 78
+        box_h = 54 + len(lines) * line_h
+        draw.rounded_rectangle(
+            [60, 72, 1020, 72 + box_h],
+            radius=30,
+            fill=(11, 18, 32, 232),
+            outline=(255, 212, 59, 255),
+            width=5,
+        )
+        for i, line in enumerate(lines):
+            tw = draw.textlength(line, font=font_big)
+            tx = (1080 - tw) / 2
+            ty = 96 + i * line_h
+            draw.text((tx + 3, ty + 3), line, font=font_big, fill=(0, 0, 0, 220))
+            draw.text((tx, ty), line, font=font_big, fill=(255, 212, 59, 255) if i == 0 else (255, 255, 255, 255))
+
+        wm = "@GARRYDOXX"
+        wm_w = draw.textlength(wm, font=font_sm)
+        draw.rounded_rectangle(
+            [(1080 - wm_w) / 2 - 28, 1790, (1080 + wm_w) / 2 + 28, 1852],
+            radius=20,
+            fill=(11, 18, 32, 220),
+            outline=(255, 212, 59, 210),
+            width=3,
+        )
+        draw.text(((1080 - wm_w) / 2, 1802), wm, font=font_sm, fill=(255, 255, 255, 255))
+
+        combined = Image.alpha_composite(img, overlay).convert("RGB")
+        cover_path.parent.mkdir(parents=True, exist_ok=True)
+        combined.save(cover_path, format="JPEG", quality=94)
+        return cover_path
+    finally:
+        raw_frame.unlink(missing_ok=True)
+
+
+def append_items_to_schedule(
+    queue_path: Path, new_items: list[dict[str, Any]], *, start_date: dt.date | None = None
+) -> list[dict[str, Any]]:
+    data = _load_json(queue_path) if queue_path.exists() else {
+        "account": "@garrydoxx",
+        "timezone": "Asia/Kolkata",
+        "schedule_policy": "Mon-Thu 19:00 IST | Fri 18:00 IST | Sat 11:00 IST | Sun 19:30 IST (1/day)",
+        "items": [],
+    }
+    existing_ids = {it.get("id") for it in data["items"]}
+    last_date = max(
+        (_parse_ist_ts(it["scheduled_ist"]).date() for it in data["items"]),
+        default=(dt.datetime.now(IST_TZ).date()),
+    )
+    cursor_date = start_date or (last_date + dt.timedelta(days=1))
+    next_slot = max((int(i.get("slot", 0)) for i in data["items"]), default=0) + 1
+
+    added: list[dict[str, Any]] = []
+    for item in new_items:
+        item_id = Path(item["video_file"]).stem
+        if item_id in existing_ids:
+            continue
+        hhmm = _ist_slot_time_for_date(cursor_date)
+        sched_dt = _parse_ist_ts(f"{cursor_date.isoformat()} {hhmm} IST")
+        entry = {
+            "id": item_id,
+            "slot": next_slot,
+            "scheduled_ist": _format_ist_label(sched_dt),
+            "scheduled_utc": sched_dt.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "video_file": item["video_file"],
+            "cover_file": item["cover_file"],
+            "caption": item["caption"],
+            "thumb_offset_ms": item.get("thumb_offset_ms", 1500),
+            "share_to_feed": bool(item.get("share_to_feed", True)),
+            "status": "pending",
+            "published_media_id": None,
+            "permalink": None,
+            "published_at": None,
+            "last_error": None,
+        }
+        data["items"].append(entry)
+        added.append(entry)
+        existing_ids.add(item_id)
+        next_slot += 1
+        cursor_date += dt.timedelta(days=1)
+
+    _save_json_atomic(queue_path, data)
+    return added
 
 
 def build_schedule_from_kit(
@@ -1291,6 +1533,54 @@ def cmd_publish_slot(args) -> int:
     return 0
 
 
+def cmd_sync_batch_b(args) -> int:
+    kit_path = Path(args.kit)
+    ig_dir = Path(args.ig_dir)
+    queue_path = Path(args.queue)
+    items = parse_batch_b_from_kit(kit_path, ig_dir)
+    if not items:
+        raise ValueError(f"No Batch B items found in {kit_path}")
+
+    ready: list[dict[str, Any]] = []
+    for it in items:
+        mp4_path = REPO_ROOT / it["video_file"]
+        cov_path = REPO_ROOT / it["cover_file"]
+        if not mp4_path.exists():
+            if args.skip_download:
+                print(f"SKIP missing MP4 (--skip-download): {mp4_path.name}")
+                continue
+            url = f"https://www.youtube.com/shorts/{it['yt_id']}"
+            print(f"Downloading {it['yt_id']} -> {mp4_path.name}...", flush=True)
+            proc = subprocess.run(
+                [
+                    "yt-dlp",
+                    "-f",
+                    "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+                    "--merge-output-format",
+                    "mp4",
+                    "-o",
+                    str(mp4_path),
+                    url,
+                ],
+                check=False,
+            )
+            if proc.returncode != 0 or not mp4_path.exists():
+                raise RuntimeError(f"yt-dlp failed for {url}")
+
+        dur = _fit_reels_duration(mp4_path, max_s=88.0, target_s=84.0)
+        if not cov_path.exists() or args.regen_covers:
+            generate_viral_cover(mp4_path, cov_path, it["banner"])
+        print(f"READY {mp4_path.name} ({dur:.1f}s) | cover={cov_path.name}")
+        ready.append(it)
+
+    start_d = dt.date.fromisoformat(args.start_date) if args.start_date else None
+    added = append_items_to_schedule(queue_path, ready, start_date=start_d)
+    print(f"Appended {len(added)} Batch B Reels to {queue_path}:")
+    for entry in added:
+        print(f"  [{entry['slot']}] {entry['scheduled_ist']} | {entry['video_file']}")
+    return 0
+
+
 def cmd_overview(_args) -> int:
     bundle = load_token_bundle()
     with requests.Session() as sess:
@@ -1464,6 +1754,14 @@ def main() -> int:
     p_ps.add_argument("--queue", default=str(DEFAULT_QUEUE_PATH))
     p_ps.add_argument("--force", action="store_true")
 
+    p_sb = sub.add_parser("sync-batch-b", help="Download Batch B YT Shorts, cap <=88s, build covers & queue")
+    p_sb.add_argument("--ig-dir", default=str(REPO_ROOT / "ig-ready"))
+    p_sb.add_argument("--kit", default=str(DEFAULT_KIT_PATH))
+    p_sb.add_argument("--queue", default=str(DEFAULT_QUEUE_PATH))
+    p_sb.add_argument("--start-date", help="Optional YYYY-MM-DD for first Batch B slot")
+    p_sb.add_argument("--skip-download", action="store_true")
+    p_sb.add_argument("--regen-covers", action="store_true")
+
     sub.add_parser("overview", help="Fetch @garrydoxx IG profile & insight totals")
 
     p_rl = sub.add_parser("reels", help="List published Reels with views/reach/likes/shares/saved")
@@ -1495,6 +1793,7 @@ def main() -> int:
         "queue-add": cmd_queue_add,
         "run-due": cmd_run_due,
         "publish-slot": cmd_publish_slot,
+        "sync-batch-b": cmd_sync_batch_b,
         "overview": cmd_overview,
         "reels": cmd_reels,
         "comments": cmd_comments,

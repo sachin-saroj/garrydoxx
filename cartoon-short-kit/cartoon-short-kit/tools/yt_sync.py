@@ -900,6 +900,173 @@ def cmd_add_comment(args) -> int:
     return 0
 
 
+PENDING_COMMENTS_PATH = REPO_ROOT / "memory" / "PENDING_YT_COMMENTS.json"
+
+
+def _queue_pending_comment(vid_id: str, comment_text: str, path: Path = PENDING_COMMENTS_PATH) -> None:
+    data: dict[str, str] = {}
+    if path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            data = {}
+    data[vid_id] = comment_text.strip()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def collect_kit_pinned_comments(
+    shorts_dir: Path | None = None, pending_path: Path = PENDING_COMMENTS_PATH
+) -> tuple[dict[str, str], dict[str, str]]:
+    """Return (by_video_id, by_norm_title) maps of prepared pinned comments from kits + pending queue."""
+    by_id: dict[str, str] = {}
+    by_title: dict[str, str] = {}
+    sdir = shorts_dir or (REPO_ROOT / "shorts")
+    if sdir.exists():
+        for kit in sorted(sdir.glob("*/YOUTUBE_KIT.md")):
+            txt = kit.read_text(encoding="utf-8")
+            m_cmt = re.search(
+                r"##\s+(?:Mandatory\s+)?Pinned Comment[^\n]*\n+`([^`\n]+)`",
+                txt,
+                re.IGNORECASE,
+            )
+            if not m_cmt:
+                continue
+            cmt = m_cmt.group(1).strip()
+            m_id = re.search(r"YouTube Video ID:\*\*\s*`([A-Za-z0-9_-]{6,})`", txt)
+            if m_id:
+                by_id[m_id.group(1)] = cmt
+            for m_title in re.finditer(
+                r"(?:###\s+(?:Live\s+)?Title[^\n]*\n+|-\s+\*\*Primary Title:\*\*\s*)`([^`\n]+)`",
+                txt,
+            ):
+                nt = _norm_title(m_title.group(1))
+                if nt:
+                    by_title[nt] = cmt
+
+    if pending_path.exists():
+        try:
+            queued = json.loads(pending_path.read_text(encoding="utf-8"))
+            if isinstance(queued, dict):
+                for vid, txt in queued.items():
+                    if str(txt).strip():
+                        by_id[str(vid)] = str(txt).strip()
+        except Exception:
+            pass
+    return by_id, by_title
+
+
+def cmd_sync_comments(args) -> int:
+    """Post prepared Pinned Comments onto any live public Short currently sitting at 0 comments."""
+    sess = build_session()
+    ch = get_my_channel(sess)
+    uploads_id = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    videos = fetch_recent_videos(sess, uploads_id, limit=args.limit)
+    by_id, by_title = collect_kit_pinned_comments()
+
+    posted = 0
+    for v in videos:
+        vid = v["video_id"]
+        if v["privacy"] != "public" or v["comments"] > 0:
+            continue
+        text = by_id.get(vid) or by_title.get(_norm_title(v["title"]))
+        if not text:
+            print(f"SKIP [{vid}] 0 comments, no kit/queued comment matched: {v['title']!r}")
+            continue
+        if args.dry_run:
+            print(f"WOULD_POST [{vid}] {v['title']!r} <- {text}")
+            posted += 1
+            continue
+        res = _api_post(
+            sess,
+            f"{YT_V3}/commentThreads",
+            {"part": "snippet"},
+            {
+                "snippet": {
+                    "channelId": ch["id"],
+                    "videoId": vid,
+                    "topLevelComment": {"snippet": {"textOriginal": text}},
+                }
+            },
+        )
+        print(f"POSTED [{vid}] comment_id={res.get('id')} <- {text}")
+        posted += 1
+
+    if not args.dry_run and PENDING_COMMENTS_PATH.exists():
+        try:
+            queued = json.loads(PENDING_COMMENTS_PATH.read_text(encoding="utf-8"))
+            pub_zero_free = {v["video_id"] for v in videos if v["privacy"] == "public" and v["comments"] > 0}
+            rem = {k: val for k, val in queued.items() if k not in pub_zero_free}
+            if len(rem) != len(queued):
+                PENDING_COMMENTS_PATH.write_text(json.dumps(rem, indent=2, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
+
+    if posted == 0:
+        stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M IST")
+        print(f"[{stamp}] All live public videos already have comments (or none due).")
+    return 0
+
+
+def write_comment_scheduler_wrapper(wrapper_path: Path | None = None) -> Path:
+    """Write a short .cmd launcher so schtasks /TR stays within Windows' 261-char limit."""
+    script_path = Path(__file__).resolve()
+    target = wrapper_path or (script_path.parent / "run_yt_comments.cmd")
+    log_path = (REPO_ROOT / "memory" / "yt_comment_sync.log").resolve()
+    content = (
+        "@echo off\r\n"
+        f'cd /d "{REPO_ROOT.resolve()}"\r\n'
+        f'"{sys.executable}" "{script_path}" sync-comments --limit 20 >> "{log_path}" 2>&1\r\n'
+    )
+    target.write_text(content, encoding="utf-8")
+    return target
+
+
+def build_comment_schtasks_args(wrapper_path: Path | None = None) -> list[str]:
+    target = wrapper_path or (Path(__file__).resolve().parent / "run_yt_comments.cmd")
+    tr_cmd = f'"{target.resolve()}"'
+    if len(tr_cmd) > 260:
+        raise ValueError(f"Scheduler /TR command exceeds 260 chars ({len(tr_cmd)}): {tr_cmd}")
+    return [
+        "schtasks",
+        "/Create",
+        "/TN",
+        "GarryDox_YT_Comment_Sync",
+        "/SC",
+        "MINUTE",
+        "/MO",
+        "15",
+        "/TR",
+        tr_cmd,
+        "/F",
+    ]
+
+
+def cmd_install_comment_scheduler(args) -> int:
+    import subprocess
+
+    wrapper = write_comment_scheduler_wrapper()
+    cmd = build_comment_schtasks_args(wrapper)
+    print(f"Comment scheduler launcher written: {wrapper}")
+    print("Windows Task Scheduler command:")
+    print("  " + " ".join(cmd))
+    if not args.apply:
+        print("Dry-run only. Re-run with `--apply` to register GarryDox_YT_Comment_Sync.")
+        return 0
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(f"schtasks failed: {proc.stderr or proc.stdout}")
+    print(proc.stdout.strip() or "Task GarryDox_YT_Comment_Sync registered.")
+    ps_cmd = (
+        "$s = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries "
+        "-DontStopIfGoingOnBatteries -StartWhenAvailable "
+        "-ExecutionTimeLimit (New-TimeSpan -Minutes 5); "
+        "Set-ScheduledTask -TaskName 'GarryDox_YT_Comment_Sync' -Settings $s | Out-Null"
+    )
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps_cmd], capture_output=True, text=True, check=False)
+    return 0
+
+
 def cmd_update_channel(args) -> int:
     sess = build_session()
     cur = _api_get(sess, f"{YT_V3}/channels", {"part": "brandingSettings", "mine": "true"})
@@ -1090,7 +1257,8 @@ def cmd_upload(args) -> int:
             )
             print(f"Posted engagement comment id={c_res.get('id')} on video={vid_id}")
         except RuntimeError as exc:
-            print(f"Comment skipped cleanly (scheduled/private videos allow comments once published): {exc}")
+            _queue_pending_comment(vid_id, args.comment)
+            print(f"Comment queued in {PENDING_COMMENTS_PATH.name} for post-publish `sync-comments`: {exc}")
 
     check = _api_get(sess, f"{YT_V3}/videos", {"part": "snippet,status", "id": vid_id})["items"][0]
     st = check.get("status", {})
@@ -1130,6 +1298,13 @@ def main() -> int:
     p_ac.add_argument("--video-id", required=True)
     p_ac.add_argument("--text", required=True)
 
+    p_sc = sub.add_parser("sync-comments", help="Auto-post queued/kit comments on live public Shorts with 0 comments")
+    p_sc.add_argument("--limit", type=int, default=20)
+    p_sc.add_argument("--dry-run", action="store_true")
+
+    p_ics = sub.add_parser("install-comment-scheduler", help="Register Windows Task Scheduler to auto-run sync-comments every 15m")
+    p_ics.add_argument("--apply", action="store_true")
+
     p_uv = sub.add_parser("update-video", help="Update video title, description, or tags safely")
     p_uv.add_argument("--video-id", required=True)
     p_uv.add_argument("--title")
@@ -1151,7 +1326,7 @@ def main() -> int:
     p_up.add_argument("--privacy", default="private", choices=["private", "unlisted", "public"])
     p_up.add_argument("--category", default="24")
     p_up.add_argument("--audio-lang", default="hi")
-    p_up.add_argument("--title-lang", default="en-IN")
+    p_up.add_argument("--title-lang", default="hi")
     p_up.add_argument("--thumbnail")
     p_up.add_argument("--comment")
     p_up.add_argument(
@@ -1178,6 +1353,8 @@ def main() -> int:
         "comments": cmd_comments,
         "reply": cmd_reply,
         "add-comment": cmd_add_comment,
+        "sync-comments": cmd_sync_comments,
+        "install-comment-scheduler": cmd_install_comment_scheduler,
         "update-video": cmd_update_video,
         "update-channel": cmd_update_channel,
         "upload": cmd_upload,

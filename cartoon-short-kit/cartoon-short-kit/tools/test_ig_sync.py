@@ -199,6 +199,29 @@ class TestIgSync(unittest.TestCase):
                 tok = ig_sync._resolve_short_token()
             self.assertEqual((aid, asec, tok), ("123", "sec456", "tok789"))
 
+    def test_parse_batch_b_and_append_schedule(self):
+        kit = ig_sync.DEFAULT_KIT_PATH
+        ig_dir = ig_sync.REPO_ROOT / "ig-ready"
+        b_items = ig_sync.parse_batch_b_from_kit(kit, ig_dir)
+        self.assertEqual(len(b_items), 8)
+        self.assertEqual(b_items[0]["yt_id"], "UA5909K2Oqg")
+        self.assertEqual(b_items[-1]["yt_id"], "biiZNf8Mnaw")
+        for it in b_items:
+            self.assertIn("Follow @garrydoxx", it["caption"])
+            self.assertNotIn("`", it["caption"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            qpath = Path(tmp) / "sched.json"
+            base = ig_sync.build_schedule_from_kit(kit, ig_dir, dt.date(2026, 12, 8))
+            qpath.write_text(json.dumps(base), encoding="utf-8")
+            added = ig_sync.append_items_to_schedule(qpath, b_items)
+            self.assertEqual(len(added), 8)
+            self.assertEqual(added[0]["slot"], 8)
+            self.assertEqual(added[0]["scheduled_ist"], "2026-12-15 19:00 IST")
+            self.assertEqual(added[-1]["slot"], 15)
+            # Re-running append is idempotent
+            self.assertEqual(len(ig_sync.append_items_to_schedule(qpath, b_items)), 0)
+
     def test_publish_reel_drive_staging_and_cleanup(self):
         with tempfile.TemporaryDirectory() as tmp:
             mp4 = Path(tmp) / "reel.mp4"

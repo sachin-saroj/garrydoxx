@@ -41,23 +41,38 @@
           "studio_metrics": null
         },
         "latest": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 30.8,
-          "data_api_views": 1348,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 122.5,
+          "data_api_views": 1368,
           "likes": 15,
           "comments": 1,
           "analytics_api": {
-            "views": 3,
-            "minutes_watched": 0,
-            "avd_s": 15,
-            "avg_pct_viewed": 29.95,
+            "views": 1353,
+            "minutes_watched": 432,
+            "avd_s": 37,
+            "avg_pct_viewed": 72.29,
             "shares": 0,
             "subs_gained": 0,
             "subs_lost": 0
           },
           "traffic_sources": [
             {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1311,
+              "estimatedMinutesWatched": 418
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 40,
+              "estimatedMinutesWatched": 14
+            },
+            {
               "insightTrafficSourceType": "SUBSCRIBER",
+              "views": 1,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "EXT_URL",
               "views": 1,
               "estimatedMinutesWatched": 0
             },
@@ -68,8 +83,65 @@
             }
           ],
           "retention_summary": {
-            "settled": false,
-            "points": 0
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.5,
+                "watch_pct": 152.4,
+                "rel_perf": 0.69
+              },
+              "5%": {
+                "t_s": 2.6,
+                "watch_pct": 113.9,
+                "rel_perf": 0.57
+              },
+              "10%": {
+                "t_s": 5.2,
+                "watch_pct": 102.6,
+                "rel_perf": 0.41
+              },
+              "15%": {
+                "t_s": 7.8,
+                "watch_pct": 89.9,
+                "rel_perf": 0.35
+              },
+              "25%": {
+                "t_s": 13.0,
+                "watch_pct": 78.7,
+                "rel_perf": 0.35
+              },
+              "50%": {
+                "t_s": 26.0,
+                "watch_pct": 69.7,
+                "rel_perf": 0.5
+              },
+              "75%": {
+                "t_s": 39.0,
+                "watch_pct": 63.0,
+                "rel_perf": 0.66
+              },
+              "90%": {
+                "t_s": 46.8,
+                "watch_pct": 59.5,
+                "rel_perf": 0.64
+              },
+              "99%": {
+                "t_s": 51.5,
+                "watch_pct": 47.0,
+                "rel_perf": 0.6
+              }
+            },
+            "steepest_drop": {
+              "from_s": 1.0,
+              "to_s": 1.6,
+              "delta_pp": -17.0
+            },
+            "biggest_spike": {
+              "from_s": 32.2,
+              "to_s": 32.8,
+              "delta_pp": 0.2
+            }
           },
           "studio_metrics": null
         },
@@ -103,6 +175,111 @@
           "retention_summary": {
             "settled": false,
             "points": 0
+          },
+          "studio_metrics": null
+        },
+        "72h": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 122.5,
+          "data_api_views": 1368,
+          "likes": 15,
+          "comments": 1,
+          "analytics_api": {
+            "views": 1353,
+            "minutes_watched": 432,
+            "avd_s": 37,
+            "avg_pct_viewed": 72.29,
+            "shares": 0,
+            "subs_gained": 0,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1311,
+              "estimatedMinutesWatched": 418
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 40,
+              "estimatedMinutesWatched": 14
+            },
+            {
+              "insightTrafficSourceType": "SUBSCRIBER",
+              "views": 1,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "EXT_URL",
+              "views": 1,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
+          "retention_summary": {
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.5,
+                "watch_pct": 152.4,
+                "rel_perf": 0.69
+              },
+              "5%": {
+                "t_s": 2.6,
+                "watch_pct": 113.9,
+                "rel_perf": 0.57
+              },
+              "10%": {
+                "t_s": 5.2,
+                "watch_pct": 102.6,
+                "rel_perf": 0.41
+              },
+              "15%": {
+                "t_s": 7.8,
+                "watch_pct": 89.9,
+                "rel_perf": 0.35
+              },
+              "25%": {
+                "t_s": 13.0,
+                "watch_pct": 78.7,
+                "rel_perf": 0.35
+              },
+              "50%": {
+                "t_s": 26.0,
+                "watch_pct": 69.7,
+                "rel_perf": 0.5
+              },
+              "75%": {
+                "t_s": 39.0,
+                "watch_pct": 63.0,
+                "rel_perf": 0.66
+              },
+              "90%": {
+                "t_s": 46.8,
+                "watch_pct": 59.5,
+                "rel_perf": 0.64
+              },
+              "99%": {
+                "t_s": 51.5,
+                "watch_pct": 47.0,
+                "rel_perf": 0.6
+              }
+            },
+            "steepest_drop": {
+              "from_s": 1.0,
+              "to_s": 1.6,
+              "delta_pp": -17.0
+            },
+            "biggest_spike": {
+              "from_s": 32.2,
+              "to_s": 32.8,
+              "delta_pp": 0.2
+            }
           },
           "studio_metrics": null
         }
@@ -137,24 +314,112 @@
           "studio_metrics": null
         },
         "latest": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 52.3,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 144.0,
           "data_api_views": 1210,
           "likes": 26,
           "comments": 4,
           "analytics_api": {
-            "views": null,
-            "minutes_watched": null,
-            "avd_s": null,
-            "avg_pct_viewed": null,
-            "shares": null,
-            "subs_gained": null,
-            "subs_lost": null
+            "views": 1212,
+            "minutes_watched": 544,
+            "avd_s": 40,
+            "avg_pct_viewed": 44.08,
+            "shares": 0,
+            "subs_gained": 2,
+            "subs_lost": 0
           },
-          "traffic_sources": [],
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1171,
+              "estimatedMinutesWatched": 531
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 25,
+              "estimatedMinutesWatched": 8
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 10,
+              "estimatedMinutesWatched": 2
+            },
+            {
+              "insightTrafficSourceType": "SUBSCRIBER",
+              "views": 4,
+              "estimatedMinutesWatched": 1
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "YT_CHANNEL",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
           "retention_summary": {
-            "settled": false,
-            "points": 0
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.9,
+                "watch_pct": 119.9,
+                "rel_perf": 0.57
+              },
+              "5%": {
+                "t_s": 4.6,
+                "watch_pct": 102.7,
+                "rel_perf": 0.28
+              },
+              "10%": {
+                "t_s": 9.2,
+                "watch_pct": 80.4,
+                "rel_perf": 0.2
+              },
+              "15%": {
+                "t_s": 13.8,
+                "watch_pct": 71.1,
+                "rel_perf": 0.19
+              },
+              "25%": {
+                "t_s": 23.0,
+                "watch_pct": 55.8,
+                "rel_perf": 0.18
+              },
+              "50%": {
+                "t_s": 46.0,
+                "watch_pct": 35.7,
+                "rel_perf": 0.27
+              },
+              "75%": {
+                "t_s": 69.0,
+                "watch_pct": 28.9,
+                "rel_perf": 0.43
+              },
+              "90%": {
+                "t_s": 82.8,
+                "watch_pct": 27.2,
+                "rel_perf": 0.51
+              },
+              "99%": {
+                "t_s": 91.1,
+                "watch_pct": 25.0,
+                "rel_perf": 0.48
+              }
+            },
+            "steepest_drop": {
+              "from_s": 0.9,
+              "to_s": 1.8,
+              "delta_pp": -6.8
+            },
+            "biggest_spike": {
+              "from_s": 58.0,
+              "to_s": 58.9,
+              "delta_pp": 0.2
+            }
           },
           "studio_metrics": null
         },
@@ -177,6 +442,116 @@
           "retention_summary": {
             "settled": false,
             "points": 0
+          },
+          "studio_metrics": null
+        },
+        "72h": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 144.0,
+          "data_api_views": 1210,
+          "likes": 26,
+          "comments": 4,
+          "analytics_api": {
+            "views": 1212,
+            "minutes_watched": 544,
+            "avd_s": 40,
+            "avg_pct_viewed": 44.08,
+            "shares": 0,
+            "subs_gained": 2,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1171,
+              "estimatedMinutesWatched": 531
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 25,
+              "estimatedMinutesWatched": 8
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 10,
+              "estimatedMinutesWatched": 2
+            },
+            {
+              "insightTrafficSourceType": "SUBSCRIBER",
+              "views": 4,
+              "estimatedMinutesWatched": 1
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "YT_CHANNEL",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
+          "retention_summary": {
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.9,
+                "watch_pct": 119.9,
+                "rel_perf": 0.57
+              },
+              "5%": {
+                "t_s": 4.6,
+                "watch_pct": 102.7,
+                "rel_perf": 0.28
+              },
+              "10%": {
+                "t_s": 9.2,
+                "watch_pct": 80.4,
+                "rel_perf": 0.2
+              },
+              "15%": {
+                "t_s": 13.8,
+                "watch_pct": 71.1,
+                "rel_perf": 0.19
+              },
+              "25%": {
+                "t_s": 23.0,
+                "watch_pct": 55.8,
+                "rel_perf": 0.18
+              },
+              "50%": {
+                "t_s": 46.0,
+                "watch_pct": 35.7,
+                "rel_perf": 0.27
+              },
+              "75%": {
+                "t_s": 69.0,
+                "watch_pct": 28.9,
+                "rel_perf": 0.43
+              },
+              "90%": {
+                "t_s": 82.8,
+                "watch_pct": 27.2,
+                "rel_perf": 0.51
+              },
+              "99%": {
+                "t_s": 91.1,
+                "watch_pct": 25.0,
+                "rel_perf": 0.48
+              }
+            },
+            "steepest_drop": {
+              "from_s": 0.9,
+              "to_s": 1.8,
+              "delta_pp": -6.8
+            },
+            "biggest_spike": {
+              "from_s": 58.0,
+              "to_s": 58.9,
+              "delta_pp": 0.2
+            }
           },
           "studio_metrics": null
         }
@@ -222,16 +597,16 @@
           "studio_metrics": null
         },
         "latest": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 76.3,
-          "data_api_views": 1280,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 168.0,
+          "data_api_views": 1278,
           "likes": 45,
           "comments": 1,
           "analytics_api": {
-            "views": 1127,
-            "minutes_watched": 410,
-            "avd_s": 39,
-            "avg_pct_viewed": 67.65,
+            "views": 1278,
+            "minutes_watched": 465,
+            "avd_s": 38,
+            "avg_pct_viewed": 66.86,
             "shares": 1,
             "subs_gained": 2,
             "subs_lost": 0
@@ -239,32 +614,32 @@
           "traffic_sources": [
             {
               "insightTrafficSourceType": "SHORTS",
-              "views": 1094,
-              "estimatedMinutesWatched": 400
+              "views": 1239,
+              "estimatedMinutesWatched": 454
             },
             {
               "insightTrafficSourceType": "YT_SEARCH",
-              "views": 21,
+              "views": 26,
+              "estimatedMinutesWatched": 4
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 7,
               "estimatedMinutesWatched": 4
             },
             {
               "insightTrafficSourceType": "SUBSCRIBER",
-              "views": 6,
-              "estimatedMinutesWatched": 0
-            },
-            {
-              "insightTrafficSourceType": "YT_OTHER_PAGE",
-              "views": 5,
-              "estimatedMinutesWatched": 3
-            },
-            {
-              "insightTrafficSourceType": "YT_CHANNEL",
-              "views": 1,
+              "views": 4,
               "estimatedMinutesWatched": 0
             },
             {
               "insightTrafficSourceType": "NO_LINK_OTHER",
-              "views": 0,
+              "views": 1,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "YT_CHANNEL",
+              "views": 1,
               "estimatedMinutesWatched": 0
             }
           ],
@@ -274,47 +649,47 @@
             "checkpoints": {
               "1%": {
                 "t_s": 0.6,
-                "watch_pct": 121.2,
+                "watch_pct": 121.0,
                 "rel_perf": 0.6
               },
               "5%": {
                 "t_s": 2.9,
-                "watch_pct": 109.8,
-                "rel_perf": 0.51
+                "watch_pct": 109.4,
+                "rel_perf": 0.5
               },
               "10%": {
                 "t_s": 5.8,
-                "watch_pct": 104.0,
-                "rel_perf": 0.44
+                "watch_pct": 103.2,
+                "rel_perf": 0.43
               },
               "15%": {
                 "t_s": 8.7,
-                "watch_pct": 93.4,
-                "rel_perf": 0.43
+                "watch_pct": 92.9,
+                "rel_perf": 0.42
               },
               "25%": {
                 "t_s": 14.5,
-                "watch_pct": 83.4,
-                "rel_perf": 0.43
+                "watch_pct": 82.9,
+                "rel_perf": 0.42
               },
               "50%": {
                 "t_s": 29.0,
-                "watch_pct": 71.8,
-                "rel_perf": 0.51
+                "watch_pct": 71.1,
+                "rel_perf": 0.5
               },
               "75%": {
                 "t_s": 43.5,
-                "watch_pct": 56.3,
-                "rel_perf": 0.43
+                "watch_pct": 55.5,
+                "rel_perf": 0.42
               },
               "90%": {
                 "t_s": 52.2,
-                "watch_pct": 35.7,
-                "rel_perf": 0.56
+                "watch_pct": 35.1,
+                "rel_perf": 0.55
               },
               "99%": {
                 "t_s": 57.4,
-                "watch_pct": 26.2,
+                "watch_pct": 26.0,
                 "rel_perf": 0.64
               }
             },
@@ -323,21 +698,25 @@
               "to_s": 1.7,
               "delta_pp": -5.2
             },
-            "biggest_spike": null
+            "biggest_spike": {
+              "from_s": 29.6,
+              "to_s": 30.2,
+              "delta_pp": 0.1
+            }
           },
           "studio_metrics": null
         },
         "72h": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 76.3,
-          "data_api_views": 1280,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 168.0,
+          "data_api_views": 1278,
           "likes": 45,
           "comments": 1,
           "analytics_api": {
-            "views": 1127,
-            "minutes_watched": 410,
-            "avd_s": 39,
-            "avg_pct_viewed": 67.65,
+            "views": 1278,
+            "minutes_watched": 465,
+            "avd_s": 38,
+            "avg_pct_viewed": 66.86,
             "shares": 1,
             "subs_gained": 2,
             "subs_lost": 0
@@ -345,32 +724,32 @@
           "traffic_sources": [
             {
               "insightTrafficSourceType": "SHORTS",
-              "views": 1094,
-              "estimatedMinutesWatched": 400
+              "views": 1239,
+              "estimatedMinutesWatched": 454
             },
             {
               "insightTrafficSourceType": "YT_SEARCH",
-              "views": 21,
+              "views": 26,
+              "estimatedMinutesWatched": 4
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 7,
               "estimatedMinutesWatched": 4
             },
             {
               "insightTrafficSourceType": "SUBSCRIBER",
-              "views": 6,
-              "estimatedMinutesWatched": 0
-            },
-            {
-              "insightTrafficSourceType": "YT_OTHER_PAGE",
-              "views": 5,
-              "estimatedMinutesWatched": 3
-            },
-            {
-              "insightTrafficSourceType": "YT_CHANNEL",
-              "views": 1,
+              "views": 4,
               "estimatedMinutesWatched": 0
             },
             {
               "insightTrafficSourceType": "NO_LINK_OTHER",
-              "views": 0,
+              "views": 1,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "YT_CHANNEL",
+              "views": 1,
               "estimatedMinutesWatched": 0
             }
           ],
@@ -380,47 +759,47 @@
             "checkpoints": {
               "1%": {
                 "t_s": 0.6,
-                "watch_pct": 121.2,
+                "watch_pct": 121.0,
                 "rel_perf": 0.6
               },
               "5%": {
                 "t_s": 2.9,
-                "watch_pct": 109.8,
-                "rel_perf": 0.51
+                "watch_pct": 109.4,
+                "rel_perf": 0.5
               },
               "10%": {
                 "t_s": 5.8,
-                "watch_pct": 104.0,
-                "rel_perf": 0.44
+                "watch_pct": 103.2,
+                "rel_perf": 0.43
               },
               "15%": {
                 "t_s": 8.7,
-                "watch_pct": 93.4,
-                "rel_perf": 0.43
+                "watch_pct": 92.9,
+                "rel_perf": 0.42
               },
               "25%": {
                 "t_s": 14.5,
-                "watch_pct": 83.4,
-                "rel_perf": 0.43
+                "watch_pct": 82.9,
+                "rel_perf": 0.42
               },
               "50%": {
                 "t_s": 29.0,
-                "watch_pct": 71.8,
-                "rel_perf": 0.51
+                "watch_pct": 71.1,
+                "rel_perf": 0.5
               },
               "75%": {
                 "t_s": 43.5,
-                "watch_pct": 56.3,
-                "rel_perf": 0.43
+                "watch_pct": 55.5,
+                "rel_perf": 0.42
               },
               "90%": {
                 "t_s": 52.2,
-                "watch_pct": 35.7,
-                "rel_perf": 0.56
+                "watch_pct": 35.1,
+                "rel_perf": 0.55
               },
               "99%": {
                 "t_s": 57.4,
-                "watch_pct": 26.2,
+                "watch_pct": 26.0,
                 "rel_perf": 0.64
               }
             },
@@ -429,7 +808,11 @@
               "to_s": 1.7,
               "delta_pp": -5.2
             },
-            "biggest_spike": null
+            "biggest_spike": {
+              "from_s": 29.6,
+              "to_s": 30.2,
+              "delta_pp": 0.1
+            }
           },
           "studio_metrics": null
         }
@@ -547,16 +930,16 @@
           "studio_metrics": null
         },
         "latest": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 100.3,
-          "data_api_views": 1148,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 192.0,
+          "data_api_views": 1147,
           "likes": 21,
           "comments": 1,
           "analytics_api": {
-            "views": 1149,
-            "minutes_watched": 623,
+            "views": 1147,
+            "minutes_watched": 620,
             "avd_s": 55,
-            "avg_pct_viewed": 60.81999999999999,
+            "avg_pct_viewed": 60.870000000000005,
             "shares": 1,
             "subs_gained": 0,
             "subs_lost": 0
@@ -564,12 +947,12 @@
           "traffic_sources": [
             {
               "insightTrafficSourceType": "SHORTS",
-              "views": 1108,
-              "estimatedMinutesWatched": 604
+              "views": 1106,
+              "estimatedMinutesWatched": 603
             },
             {
               "insightTrafficSourceType": "YT_SEARCH",
-              "views": 23,
+              "views": 25,
               "estimatedMinutesWatched": 6
             },
             {
@@ -578,12 +961,12 @@
               "estimatedMinutesWatched": 6
             },
             {
-              "insightTrafficSourceType": "SUBSCRIBER",
-              "views": 3,
+              "insightTrafficSourceType": "EXT_URL",
+              "views": 5,
               "estimatedMinutesWatched": 1
             },
             {
-              "insightTrafficSourceType": "EXT_URL",
+              "insightTrafficSourceType": "SUBSCRIBER",
               "views": 3,
               "estimatedMinutesWatched": 1
             },
@@ -604,47 +987,47 @@
             "checkpoints": {
               "1%": {
                 "t_s": 0.9,
-                "watch_pct": 131.5,
+                "watch_pct": 131.4,
                 "rel_perf": 0.66
               },
               "5%": {
                 "t_s": 4.6,
-                "watch_pct": 109.4,
+                "watch_pct": 109.3,
                 "rel_perf": 0.47
               },
               "10%": {
                 "t_s": 9.2,
-                "watch_pct": 88.8,
+                "watch_pct": 88.6,
                 "rel_perf": 0.38
               },
               "15%": {
                 "t_s": 13.8,
-                "watch_pct": 76.5,
+                "watch_pct": 76.2,
                 "rel_perf": 0.35
               },
               "25%": {
                 "t_s": 23.0,
-                "watch_pct": 68.7,
+                "watch_pct": 68.4,
                 "rel_perf": 0.41
               },
               "50%": {
                 "t_s": 46.0,
-                "watch_pct": 58.6,
+                "watch_pct": 58.4,
                 "rel_perf": 0.58
               },
               "75%": {
                 "t_s": 69.0,
-                "watch_pct": 51.1,
+                "watch_pct": 50.9,
                 "rel_perf": 0.66
               },
               "90%": {
                 "t_s": 82.8,
-                "watch_pct": 50.4,
+                "watch_pct": 50.2,
                 "rel_perf": 0.66
               },
               "99%": {
                 "t_s": 91.1,
-                "watch_pct": 42.4,
+                "watch_pct": 42.3,
                 "rel_perf": 0.6
               }
             },
@@ -760,6 +1143,121 @@
               "99%": {
                 "t_s": 91.1,
                 "watch_pct": 42.4,
+                "rel_perf": 0.6
+              }
+            },
+            "steepest_drop": {
+              "from_s": 0.9,
+              "to_s": 1.8,
+              "delta_pp": -11.6
+            },
+            "biggest_spike": {
+              "from_s": 39.6,
+              "to_s": 40.5,
+              "delta_pp": 0.3
+            }
+          },
+          "studio_metrics": null
+        },
+        "7d": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 192.0,
+          "data_api_views": 1147,
+          "likes": 21,
+          "comments": 1,
+          "analytics_api": {
+            "views": 1147,
+            "minutes_watched": 620,
+            "avd_s": 55,
+            "avg_pct_viewed": 60.870000000000005,
+            "shares": 1,
+            "subs_gained": 0,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1106,
+              "estimatedMinutesWatched": 603
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 25,
+              "estimatedMinutesWatched": 6
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 7,
+              "estimatedMinutesWatched": 6
+            },
+            {
+              "insightTrafficSourceType": "EXT_URL",
+              "views": 5,
+              "estimatedMinutesWatched": 1
+            },
+            {
+              "insightTrafficSourceType": "SUBSCRIBER",
+              "views": 3,
+              "estimatedMinutesWatched": 1
+            },
+            {
+              "insightTrafficSourceType": "YT_CHANNEL",
+              "views": 1,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
+          "retention_summary": {
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.9,
+                "watch_pct": 131.4,
+                "rel_perf": 0.66
+              },
+              "5%": {
+                "t_s": 4.6,
+                "watch_pct": 109.3,
+                "rel_perf": 0.47
+              },
+              "10%": {
+                "t_s": 9.2,
+                "watch_pct": 88.6,
+                "rel_perf": 0.38
+              },
+              "15%": {
+                "t_s": 13.8,
+                "watch_pct": 76.2,
+                "rel_perf": 0.35
+              },
+              "25%": {
+                "t_s": 23.0,
+                "watch_pct": 68.4,
+                "rel_perf": 0.41
+              },
+              "50%": {
+                "t_s": 46.0,
+                "watch_pct": 58.4,
+                "rel_perf": 0.58
+              },
+              "75%": {
+                "t_s": 69.0,
+                "watch_pct": 50.9,
+                "rel_perf": 0.66
+              },
+              "90%": {
+                "t_s": 82.8,
+                "watch_pct": 50.2,
+                "rel_perf": 0.66
+              },
+              "99%": {
+                "t_s": 91.1,
+                "watch_pct": 42.3,
                 "rel_perf": 0.6
               }
             },
@@ -895,16 +1393,16 @@
           "studio_metrics": null
         },
         "latest": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 121.3,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 213.0,
           "data_api_views": 1355,
           "likes": 45,
           "comments": 1,
           "analytics_api": {
-            "views": 1329,
-            "minutes_watched": 310,
+            "views": 1354,
+            "minutes_watched": 320,
             "avd_s": 25,
-            "avg_pct_viewed": 48.71,
+            "avg_pct_viewed": 48.9,
             "shares": 0,
             "subs_gained": 0,
             "subs_lost": 0
@@ -912,13 +1410,13 @@
           "traffic_sources": [
             {
               "insightTrafficSourceType": "SHORTS",
-              "views": 1278,
-              "estimatedMinutesWatched": 300
+              "views": 1301,
+              "estimatedMinutesWatched": 308
             },
             {
               "insightTrafficSourceType": "YT_SEARCH",
-              "views": 27,
-              "estimatedMinutesWatched": 7
+              "views": 31,
+              "estimatedMinutesWatched": 9
             },
             {
               "insightTrafficSourceType": "YT_OTHER_PAGE",
@@ -927,7 +1425,7 @@
             },
             {
               "insightTrafficSourceType": "SUBSCRIBER",
-              "views": 4,
+              "views": 3,
               "estimatedMinutesWatched": 0
             },
             {
@@ -947,17 +1445,17 @@
             "checkpoints": {
               "1%": {
                 "t_s": 0.5,
-                "watch_pct": 123.7,
+                "watch_pct": 123.9,
                 "rel_perf": 0.56
               },
               "5%": {
                 "t_s": 2.7,
-                "watch_pct": 107.8,
-                "rel_perf": 0.35
+                "watch_pct": 108.0,
+                "rel_perf": 0.36
               },
               "10%": {
                 "t_s": 5.3,
-                "watch_pct": 99.6,
+                "watch_pct": 99.7,
                 "rel_perf": 0.24
               },
               "15%": {
@@ -972,34 +1470,144 @@
               },
               "50%": {
                 "t_s": 26.5,
-                "watch_pct": 40.1,
+                "watch_pct": 40.3,
                 "rel_perf": 0.36
               },
               "75%": {
                 "t_s": 39.8,
-                "watch_pct": 36.6,
+                "watch_pct": 36.7,
                 "rel_perf": 0.67
               },
               "90%": {
                 "t_s": 47.7,
-                "watch_pct": 32.9,
+                "watch_pct": 33.0,
                 "rel_perf": 0.67
               },
               "99%": {
                 "t_s": 52.5,
-                "watch_pct": 30.5,
+                "watch_pct": 30.7,
                 "rel_perf": 0.7
               }
             },
             "steepest_drop": {
               "from_s": 10.6,
               "to_s": 11.1,
-              "delta_pp": -7.0
+              "delta_pp": -6.8
             },
             "biggest_spike": {
               "from_s": 20.7,
               "to_s": 21.2,
-              "delta_pp": 0.1
+              "delta_pp": 0.2
+            }
+          },
+          "studio_metrics": null
+        },
+        "7d": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 213.0,
+          "data_api_views": 1355,
+          "likes": 45,
+          "comments": 1,
+          "analytics_api": {
+            "views": 1354,
+            "minutes_watched": 320,
+            "avd_s": 25,
+            "avg_pct_viewed": 48.9,
+            "shares": 0,
+            "subs_gained": 0,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1301,
+              "estimatedMinutesWatched": 308
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 31,
+              "estimatedMinutesWatched": 9
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 16,
+              "estimatedMinutesWatched": 2
+            },
+            {
+              "insightTrafficSourceType": "SUBSCRIBER",
+              "views": 3,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "YT_CHANNEL",
+              "views": 3,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
+          "retention_summary": {
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.5,
+                "watch_pct": 123.9,
+                "rel_perf": 0.56
+              },
+              "5%": {
+                "t_s": 2.7,
+                "watch_pct": 108.0,
+                "rel_perf": 0.36
+              },
+              "10%": {
+                "t_s": 5.3,
+                "watch_pct": 99.7,
+                "rel_perf": 0.24
+              },
+              "15%": {
+                "t_s": 7.9,
+                "watch_pct": 88.7,
+                "rel_perf": 0.22
+              },
+              "25%": {
+                "t_s": 13.2,
+                "watch_pct": 51.3,
+                "rel_perf": 0.2
+              },
+              "50%": {
+                "t_s": 26.5,
+                "watch_pct": 40.3,
+                "rel_perf": 0.36
+              },
+              "75%": {
+                "t_s": 39.8,
+                "watch_pct": 36.7,
+                "rel_perf": 0.67
+              },
+              "90%": {
+                "t_s": 47.7,
+                "watch_pct": 33.0,
+                "rel_perf": 0.67
+              },
+              "99%": {
+                "t_s": 52.5,
+                "watch_pct": 30.7,
+                "rel_perf": 0.7
+              }
+            },
+            "steepest_drop": {
+              "from_s": 10.6,
+              "to_s": 11.1,
+              "delta_pp": -6.8
+            },
+            "biggest_spike": {
+              "from_s": 20.7,
+              "to_s": 21.2,
+              "delta_pp": 0.2
             }
           },
           "studio_metrics": null
@@ -1123,16 +1731,16 @@
           "studio_metrics": null
         },
         "latest": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 125.1,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 216.9,
           "data_api_views": 1381,
           "likes": 52,
           "comments": 1,
           "analytics_api": {
-            "views": 1373,
-            "minutes_watched": 476,
+            "views": 1381,
+            "minutes_watched": 480,
             "avd_s": 33,
-            "avg_pct_viewed": 60.42000000000001,
+            "avg_pct_viewed": 60.47,
             "shares": 0,
             "subs_gained": 2,
             "subs_lost": 0
@@ -1140,12 +1748,12 @@
           "traffic_sources": [
             {
               "insightTrafficSourceType": "SHORTS",
-              "views": 1327,
-              "estimatedMinutesWatched": 461
+              "views": 1335,
+              "estimatedMinutesWatched": 464
             },
             {
               "insightTrafficSourceType": "YT_SEARCH",
-              "views": 27,
+              "views": 28,
               "estimatedMinutesWatched": 11
             },
             {
@@ -1175,7 +1783,7 @@
             "checkpoints": {
               "1%": {
                 "t_s": 0.6,
-                "watch_pct": 115.8,
+                "watch_pct": 115.7,
                 "rel_perf": 0.53
               },
               "5%": {
@@ -1190,13 +1798,13 @@
               },
               "15%": {
                 "t_s": 8.2,
-                "watch_pct": 88.2,
+                "watch_pct": 88.3,
                 "rel_perf": 0.32
               },
               "25%": {
                 "t_s": 13.8,
                 "watch_pct": 73.0,
-                "rel_perf": 0.32
+                "rel_perf": 0.31
               },
               "50%": {
                 "t_s": 27.5,
@@ -1205,17 +1813,127 @@
               },
               "75%": {
                 "t_s": 41.2,
-                "watch_pct": 53.1,
+                "watch_pct": 52.9,
                 "rel_perf": 0.33
               },
               "90%": {
                 "t_s": 49.5,
-                "watch_pct": 29.1,
+                "watch_pct": 29.0,
                 "rel_perf": 0.41
               },
               "99%": {
                 "t_s": 54.5,
-                "watch_pct": 19.2,
+                "watch_pct": 19.1,
+                "rel_perf": 0.53
+              }
+            },
+            "steepest_drop": {
+              "from_s": 4.4,
+              "to_s": 5.0,
+              "delta_pp": -4.9
+            },
+            "biggest_spike": {
+              "from_s": 27.5,
+              "to_s": 28.1,
+              "delta_pp": 0.1
+            }
+          },
+          "studio_metrics": null
+        },
+        "7d": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 216.9,
+          "data_api_views": 1381,
+          "likes": 52,
+          "comments": 1,
+          "analytics_api": {
+            "views": 1381,
+            "minutes_watched": 480,
+            "avd_s": 33,
+            "avg_pct_viewed": 60.47,
+            "shares": 0,
+            "subs_gained": 2,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1335,
+              "estimatedMinutesWatched": 464
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 28,
+              "estimatedMinutesWatched": 11
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 12,
+              "estimatedMinutesWatched": 3
+            },
+            {
+              "insightTrafficSourceType": "SUBSCRIBER",
+              "views": 3,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "YT_CHANNEL",
+              "views": 3,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
+          "retention_summary": {
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.6,
+                "watch_pct": 115.7,
+                "rel_perf": 0.53
+              },
+              "5%": {
+                "t_s": 2.8,
+                "watch_pct": 108.5,
+                "rel_perf": 0.4
+              },
+              "10%": {
+                "t_s": 5.5,
+                "watch_pct": 99.0,
+                "rel_perf": 0.34
+              },
+              "15%": {
+                "t_s": 8.2,
+                "watch_pct": 88.3,
+                "rel_perf": 0.32
+              },
+              "25%": {
+                "t_s": 13.8,
+                "watch_pct": 73.0,
+                "rel_perf": 0.31
+              },
+              "50%": {
+                "t_s": 27.5,
+                "watch_pct": 61.1,
+                "rel_perf": 0.46
+              },
+              "75%": {
+                "t_s": 41.2,
+                "watch_pct": 52.9,
+                "rel_perf": 0.33
+              },
+              "90%": {
+                "t_s": 49.5,
+                "watch_pct": 29.0,
+                "rel_perf": 0.41
+              },
+              "99%": {
+                "t_s": 54.5,
+                "watch_pct": 19.1,
                 "rel_perf": 0.53
               }
             },
@@ -1356,16 +2074,16 @@
           "studio_metrics": null
         },
         "latest": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 148.3,
-          "data_api_views": 1288,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 240.0,
+          "data_api_views": 1292,
           "likes": 16,
           "comments": 1,
           "analytics_api": {
-            "views": 1286,
+            "views": 1292,
             "minutes_watched": 287,
             "avd_s": 25,
-            "avg_pct_viewed": 45.66,
+            "avg_pct_viewed": 45.55,
             "shares": 0,
             "subs_gained": 3,
             "subs_lost": 0
@@ -1378,12 +2096,12 @@
             },
             {
               "insightTrafficSourceType": "YT_SEARCH",
-              "views": 42,
+              "views": 44,
               "estimatedMinutesWatched": 12
             },
             {
               "insightTrafficSourceType": "YT_CHANNEL",
-              "views": 4,
+              "views": 7,
               "estimatedMinutesWatched": 0
             },
             {
@@ -1393,7 +2111,7 @@
             },
             {
               "insightTrafficSourceType": "YT_OTHER_PAGE",
-              "views": 1,
+              "views": 2,
               "estimatedMinutesWatched": 0
             },
             {
@@ -1413,7 +2131,7 @@
             "checkpoints": {
               "1%": {
                 "t_s": 0.6,
-                "watch_pct": 127.5,
+                "watch_pct": 127.3,
                 "rel_perf": 0.57
               },
               "5%": {
@@ -1428,32 +2146,32 @@
               },
               "15%": {
                 "t_s": 8.2,
-                "watch_pct": 79.0,
+                "watch_pct": 78.9,
                 "rel_perf": 0.18
               },
               "25%": {
                 "t_s": 13.8,
-                "watch_pct": 52.3,
+                "watch_pct": 52.2,
                 "rel_perf": 0.19
               },
               "50%": {
                 "t_s": 27.5,
-                "watch_pct": 34.5,
+                "watch_pct": 34.4,
                 "rel_perf": 0.37
               },
               "75%": {
                 "t_s": 41.2,
-                "watch_pct": 31.9,
+                "watch_pct": 31.7,
                 "rel_perf": 0.71
               },
               "90%": {
                 "t_s": 49.5,
-                "watch_pct": 28.7,
+                "watch_pct": 28.6,
                 "rel_perf": 0.7
               },
               "99%": {
                 "t_s": 54.5,
-                "watch_pct": 27.9,
+                "watch_pct": 27.8,
                 "rel_perf": 0.74
               }
             },
@@ -1463,8 +2181,123 @@
               "delta_pp": -7.8
             },
             "biggest_spike": {
-              "from_s": 43.5,
-              "to_s": 44.0,
+              "from_s": 42.9,
+              "to_s": 43.5,
+              "delta_pp": 0.2
+            }
+          },
+          "studio_metrics": null
+        },
+        "7d": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 240.0,
+          "data_api_views": 1292,
+          "likes": 16,
+          "comments": 1,
+          "analytics_api": {
+            "views": 1292,
+            "minutes_watched": 287,
+            "avd_s": 25,
+            "avg_pct_viewed": 45.55,
+            "shares": 0,
+            "subs_gained": 3,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1235,
+              "estimatedMinutesWatched": 273
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 44,
+              "estimatedMinutesWatched": 12
+            },
+            {
+              "insightTrafficSourceType": "YT_CHANNEL",
+              "views": 7,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "SUBSCRIBER",
+              "views": 3,
+              "estimatedMinutesWatched": 1
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 2,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "NOTIFICATION",
+              "views": 1,
+              "estimatedMinutesWatched": 0
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
+          "retention_summary": {
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.6,
+                "watch_pct": 127.3,
+                "rel_perf": 0.57
+              },
+              "5%": {
+                "t_s": 2.8,
+                "watch_pct": 108.3,
+                "rel_perf": 0.35
+              },
+              "10%": {
+                "t_s": 5.5,
+                "watch_pct": 99.8,
+                "rel_perf": 0.21
+              },
+              "15%": {
+                "t_s": 8.2,
+                "watch_pct": 78.9,
+                "rel_perf": 0.18
+              },
+              "25%": {
+                "t_s": 13.8,
+                "watch_pct": 52.2,
+                "rel_perf": 0.19
+              },
+              "50%": {
+                "t_s": 27.5,
+                "watch_pct": 34.4,
+                "rel_perf": 0.37
+              },
+              "75%": {
+                "t_s": 41.2,
+                "watch_pct": 31.7,
+                "rel_perf": 0.71
+              },
+              "90%": {
+                "t_s": 49.5,
+                "watch_pct": 28.6,
+                "rel_perf": 0.7
+              },
+              "99%": {
+                "t_s": 54.5,
+                "watch_pct": 27.8,
+                "rel_perf": 0.74
+              }
+            },
+            "steepest_drop": {
+              "from_s": 1.1,
+              "to_s": 1.6,
+              "delta_pp": -7.8
+            },
+            "biggest_spike": {
+              "from_s": 42.9,
+              "to_s": 43.5,
               "delta_pp": 0.2
             }
           },
@@ -1501,24 +2334,192 @@
           "studio_metrics": null
         },
         "latest": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 4.8,
-          "data_api_views": 1008,
-          "likes": 16,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 96.5,
+          "data_api_views": 1292,
+          "likes": 18,
           "comments": 1,
           "analytics_api": {
-            "views": null,
-            "minutes_watched": null,
-            "avd_s": null,
-            "avg_pct_viewed": null,
-            "shares": null,
-            "subs_gained": null,
-            "subs_lost": null
+            "views": 1286,
+            "minutes_watched": 392,
+            "avd_s": 28,
+            "avg_pct_viewed": 48.47,
+            "shares": 0,
+            "subs_gained": 0,
+            "subs_lost": 0
           },
-          "traffic_sources": [],
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1236,
+              "estimatedMinutesWatched": 378
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 48,
+              "estimatedMinutesWatched": 13
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
           "retention_summary": {
-            "settled": false,
-            "points": 0
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.6,
+                "watch_pct": 113.3,
+                "rel_perf": 0.45
+              },
+              "5%": {
+                "t_s": 2.9,
+                "watch_pct": 105.2,
+                "rel_perf": 0.26
+              },
+              "10%": {
+                "t_s": 5.8,
+                "watch_pct": 96.6,
+                "rel_perf": 0.19
+              },
+              "15%": {
+                "t_s": 8.7,
+                "watch_pct": 73.5,
+                "rel_perf": 0.18
+              },
+              "25%": {
+                "t_s": 14.5,
+                "watch_pct": 55.4,
+                "rel_perf": 0.18
+              },
+              "50%": {
+                "t_s": 29.0,
+                "watch_pct": 48.7,
+                "rel_perf": 0.26
+              },
+              "75%": {
+                "t_s": 43.5,
+                "watch_pct": 32.5,
+                "rel_perf": 0.21
+              },
+              "90%": {
+                "t_s": 52.2,
+                "watch_pct": 23.0,
+                "rel_perf": 0.28
+              },
+              "99%": {
+                "t_s": 57.4,
+                "watch_pct": 12.4,
+                "rel_perf": 0.29
+              }
+            },
+            "steepest_drop": {
+              "from_s": 7.0,
+              "to_s": 7.5,
+              "delta_pp": -5.4
+            },
+            "biggest_spike": {
+              "from_s": 17.4,
+              "to_s": 18.0,
+              "delta_pp": 0.1
+            }
+          },
+          "studio_metrics": null
+        },
+        "72h": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 96.5,
+          "data_api_views": 1292,
+          "likes": 18,
+          "comments": 1,
+          "analytics_api": {
+            "views": 1286,
+            "minutes_watched": 392,
+            "avd_s": 28,
+            "avg_pct_viewed": 48.47,
+            "shares": 0,
+            "subs_gained": 0,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1236,
+              "estimatedMinutesWatched": 378
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 48,
+              "estimatedMinutesWatched": 13
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
+          "retention_summary": {
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.6,
+                "watch_pct": 113.3,
+                "rel_perf": 0.45
+              },
+              "5%": {
+                "t_s": 2.9,
+                "watch_pct": 105.2,
+                "rel_perf": 0.26
+              },
+              "10%": {
+                "t_s": 5.8,
+                "watch_pct": 96.6,
+                "rel_perf": 0.19
+              },
+              "15%": {
+                "t_s": 8.7,
+                "watch_pct": 73.5,
+                "rel_perf": 0.18
+              },
+              "25%": {
+                "t_s": 14.5,
+                "watch_pct": 55.4,
+                "rel_perf": 0.18
+              },
+              "50%": {
+                "t_s": 29.0,
+                "watch_pct": 48.7,
+                "rel_perf": 0.26
+              },
+              "75%": {
+                "t_s": 43.5,
+                "watch_pct": 32.5,
+                "rel_perf": 0.21
+              },
+              "90%": {
+                "t_s": 52.2,
+                "watch_pct": 23.0,
+                "rel_perf": 0.28
+              },
+              "99%": {
+                "t_s": 57.4,
+                "watch_pct": 12.4,
+                "rel_perf": 0.29
+              }
+            },
+            "steepest_drop": {
+              "from_s": 7.0,
+              "to_s": 7.5,
+              "delta_pp": -5.4
+            },
+            "biggest_spike": {
+              "from_s": 17.4,
+              "to_s": 18.0,
+              "delta_pp": 0.1
+            }
           },
           "studio_metrics": null
         }
@@ -1564,26 +2565,309 @@
           "studio_metrics": null
         },
         "latest": {
-          "recorded_at_ist": "2026-12-05 23:16 IST",
-          "age_hours": 74.6,
-          "data_api_views": 4,
-          "likes": 1,
-          "comments": 0,
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 72.0,
+          "data_api_views": 1788,
+          "likes": 24,
+          "comments": 1,
           "analytics_api": {
-            "views": 1,
+            "views": 1453,
+            "minutes_watched": 520,
+            "avd_s": 34,
+            "avg_pct_viewed": 57.67,
+            "shares": 0,
+            "subs_gained": 1,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1417,
+              "estimatedMinutesWatched": 505
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 28,
+              "estimatedMinutesWatched": 11
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 7,
+              "estimatedMinutesWatched": 3
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
+          "retention_summary": {
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.6,
+                "watch_pct": 129.5,
+                "rel_perf": 0.61
+              },
+              "5%": {
+                "t_s": 3.0,
+                "watch_pct": 110.0,
+                "rel_perf": 0.42
+              },
+              "10%": {
+                "t_s": 6.0,
+                "watch_pct": 97.9,
+                "rel_perf": 0.3
+              },
+              "15%": {
+                "t_s": 9.0,
+                "watch_pct": 76.7,
+                "rel_perf": 0.27
+              },
+              "25%": {
+                "t_s": 15.0,
+                "watch_pct": 64.3,
+                "rel_perf": 0.29
+              },
+              "50%": {
+                "t_s": 30.0,
+                "watch_pct": 53.5,
+                "rel_perf": 0.49
+              },
+              "75%": {
+                "t_s": 45.0,
+                "watch_pct": 48.2,
+                "rel_perf": 0.59
+              },
+              "90%": {
+                "t_s": 54.0,
+                "watch_pct": 45.6,
+                "rel_perf": 0.46
+              },
+              "99%": {
+                "t_s": 59.4,
+                "watch_pct": 29.7,
+                "rel_perf": 0.42
+              }
+            },
+            "steepest_drop": {
+              "from_s": 1.2,
+              "to_s": 1.8,
+              "delta_pp": -8.8
+            },
+            "biggest_spike": {
+              "from_s": 47.4,
+              "to_s": 48.0,
+              "delta_pp": 0.1
+            }
+          },
+          "studio_metrics": null
+        },
+        "24h": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 72.0,
+          "data_api_views": 1788,
+          "likes": 24,
+          "comments": 1,
+          "analytics_api": {
+            "views": 1453,
+            "minutes_watched": 520,
+            "avd_s": 34,
+            "avg_pct_viewed": 57.67,
+            "shares": 0,
+            "subs_gained": 1,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
+            {
+              "insightTrafficSourceType": "SHORTS",
+              "views": 1417,
+              "estimatedMinutesWatched": 505
+            },
+            {
+              "insightTrafficSourceType": "YT_SEARCH",
+              "views": 28,
+              "estimatedMinutesWatched": 11
+            },
+            {
+              "insightTrafficSourceType": "YT_OTHER_PAGE",
+              "views": 7,
+              "estimatedMinutesWatched": 3
+            },
+            {
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
+              "estimatedMinutesWatched": 0
+            }
+          ],
+          "retention_summary": {
+            "settled": true,
+            "points": 100,
+            "checkpoints": {
+              "1%": {
+                "t_s": 0.6,
+                "watch_pct": 129.5,
+                "rel_perf": 0.61
+              },
+              "5%": {
+                "t_s": 3.0,
+                "watch_pct": 110.0,
+                "rel_perf": 0.42
+              },
+              "10%": {
+                "t_s": 6.0,
+                "watch_pct": 97.9,
+                "rel_perf": 0.3
+              },
+              "15%": {
+                "t_s": 9.0,
+                "watch_pct": 76.7,
+                "rel_perf": 0.27
+              },
+              "25%": {
+                "t_s": 15.0,
+                "watch_pct": 64.3,
+                "rel_perf": 0.29
+              },
+              "50%": {
+                "t_s": 30.0,
+                "watch_pct": 53.5,
+                "rel_perf": 0.49
+              },
+              "75%": {
+                "t_s": 45.0,
+                "watch_pct": 48.2,
+                "rel_perf": 0.59
+              },
+              "90%": {
+                "t_s": 54.0,
+                "watch_pct": 45.6,
+                "rel_perf": 0.46
+              },
+              "99%": {
+                "t_s": 59.4,
+                "watch_pct": 29.7,
+                "rel_perf": 0.42
+              }
+            },
+            "steepest_drop": {
+              "from_s": 1.2,
+              "to_s": 1.8,
+              "delta_pp": -8.8
+            },
+            "biggest_spike": {
+              "from_s": 47.4,
+              "to_s": 48.0,
+              "delta_pp": 0.1
+            }
+          },
+          "studio_metrics": null
+        }
+      }
+    },
+    "oUfX4WzYliQ": {
+      "video_id": "oUfX4WzYliQ",
+      "title": "543 Seats Ka Pizza Bada Kyun Ho Raha Hai?! 🍕🏛️",
+      "published_at": "2026-12-08T14:00:18Z",
+      "duration_s": 55.0,
+      "checkpoints": {
+        "pre_24h": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 23.5,
+          "data_api_views": 1278,
+          "likes": 15,
+          "comments": 1,
+          "analytics_api": {
+            "views": null,
+            "minutes_watched": null,
+            "avd_s": null,
+            "avg_pct_viewed": null,
+            "shares": null,
+            "subs_gained": null,
+            "subs_lost": null
+          },
+          "traffic_sources": [],
+          "retention_summary": {
+            "settled": false,
+            "points": 0
+          },
+          "studio_metrics": null
+        },
+        "latest": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 23.5,
+          "data_api_views": 1278,
+          "likes": 15,
+          "comments": 1,
+          "analytics_api": {
+            "views": null,
+            "minutes_watched": null,
+            "avd_s": null,
+            "avg_pct_viewed": null,
+            "shares": null,
+            "subs_gained": null,
+            "subs_lost": null
+          },
+          "traffic_sources": [],
+          "retention_summary": {
+            "settled": false,
+            "points": 0
+          },
+          "studio_metrics": null
+        }
+      }
+    },
+    "qQoAR5cxQYs": {
+      "video_id": "qQoAR5cxQYs",
+      "title": "Chidiya Dekh Kar Bani 320 KM/H Bullet Train?! 🚄🐦",
+      "published_at": "2026-12-07T14:00:31Z",
+      "duration_s": 82.0,
+      "checkpoints": {
+        "24h": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 47.5,
+          "data_api_views": 931,
+          "likes": 13,
+          "comments": 1,
+          "analytics_api": {
+            "views": 0,
             "minutes_watched": 0,
-            "avd_s": 46,
-            "avg_pct_viewed": 78.21,
+            "avd_s": 0,
+            "avg_pct_viewed": 0,
             "shares": 0,
             "subs_gained": 0,
             "subs_lost": 0
           },
           "traffic_sources": [
             {
-              "insightTrafficSourceType": "SUBSCRIBER",
-              "views": 1,
+              "insightTrafficSourceType": "NO_LINK_OTHER",
+              "views": 0,
               "estimatedMinutesWatched": 0
-            },
+            }
+          ],
+          "retention_summary": {
+            "settled": false,
+            "points": 0
+          },
+          "studio_metrics": null
+        },
+        "latest": {
+          "recorded_at_ist": "2026-12-09 18:59 IST",
+          "age_hours": 47.5,
+          "data_api_views": 931,
+          "likes": 13,
+          "comments": 1,
+          "analytics_api": {
+            "views": 0,
+            "minutes_watched": 0,
+            "avd_s": 0,
+            "avg_pct_viewed": 0,
+            "shares": 0,
+            "subs_gained": 0,
+            "subs_lost": 0
+          },
+          "traffic_sources": [
             {
               "insightTrafficSourceType": "NO_LINK_OTHER",
               "views": 0,
@@ -1693,7 +2977,54 @@
           "estimatedMinutesWatched": 0
         }
       ]
+    },
+    {
+      "timestamp_ist": "2026-12-09 18:59 IST",
+      "subscribers": 13,
+      "views_total": 14302,
+      "traffic_sources_30d": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 11351,
+          "estimatedMinutesWatched": 3936
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 295,
+          "estimatedMinutesWatched": 92
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 61,
+          "estimatedMinutesWatched": 23
+        },
+        {
+          "insightTrafficSourceType": "SUBSCRIBER",
+          "views": 21,
+          "estimatedMinutesWatched": 5
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 15,
+          "estimatedMinutesWatched": 3
+        },
+        {
+          "insightTrafficSourceType": "EXT_URL",
+          "views": 6,
+          "estimatedMinutesWatched": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 1,
+          "estimatedMinutesWatched": 0
+        },
+        {
+          "insightTrafficSourceType": "NOTIFICATION",
+          "views": 1,
+          "estimatedMinutesWatched": 0
+        }
+      ]
     }
   ],
-  "last_updated_ist": "2026-12-05 23:16 IST"
+  "last_updated_ist": "2026-12-09 18:59 IST"
 }
