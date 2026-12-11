@@ -1,7 +1,7 @@
 # GarryDox (@garrydox) — Rolling Active State
 
-- **Last Updated:** `2026-12-12 00:04 IST`
-- **Current Focus:** Video #22 Doorway Effect v2 rebuilt & QA-verified in Blender 5.3 EEVEE (30fps, 17.2% still, 2 hard cuts, 52.2 bpm, -14.0 LUFS)
+- **Last Updated:** `2026-12-12 00:13 IST`
+- **Current Focus:** Video #22 Doorway Effect (BmOHRWpLfKU) uploaded & scheduled for 2026-12-14 19:30 IST
 - **Pending Actions:**
-  - Review rendered final-shots/22-Why-You-Forget-Entering-A-Room.mp4 and schedule upload
-- **Immediate Next Task:** Upload/schedule #22 Doorway Effect and apply v8.2 sets_pro + traveling camera to next Short
+  - Monitor #20 (Dec 12 19:00), #21 (Dec 13 19:00), #22 (Dec 14 19:30) post-publish comment sync & 24h retention
+- **Immediate Next Task:** Pick next Broad/TV-friendly Pillar 1/2/3 topic via check-topic & build in v8.2 sets_pro Blender studio

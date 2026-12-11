@@ -238,7 +238,9 @@
         "views": 1789,
         "viewed_pct": 71.2,
         "avg_pct_viewed": 59.0,
-        "subs": 2
+        "subs": 2,
+        "likes": 24,
+        "comments": 1
       },
       "youtube_id": "wCA5tUruQYA",
       "schedule": "2026-12-05 19:00 IST",
@@ -279,7 +281,9 @@
         "views": 1294,
         "viewed_pct": 63.2,
         "avg_pct_viewed": 48.5,
-        "subs": 0
+        "subs": 0,
+        "likes": 18,
+        "comments": 1
       },
       "yt_video_id": "jLE3pdGG6Z0"
     },
@@ -299,7 +303,9 @@
         "views": 934,
         "viewed_pct": 57.3,
         "avg_pct_viewed": 49.3,
-        "subs": 0
+        "subs": 0,
+        "likes": 13,
+        "comments": 1
       },
       "yt_video_id": "qQoAR5cxQYs"
     },
@@ -316,10 +322,12 @@
       "lufs": -14.2,
       "engine_version": "animated-shorts-studio v3 (Full)",
       "analytics": {
-        "views": 1278,
+        "views": 1289,
         "viewed_pct": 63.5,
-        "avg_pct_viewed": 34.6,
-        "subs": 2
+        "avg_pct_viewed": 34.5,
+        "subs": 2,
+        "likes": 16,
+        "comments": 1
       },
       "yt_video_id": "oUfX4WzYliQ"
     },
@@ -331,15 +339,17 @@
       "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
       "named_concept": "Novikov Self-Consistency Principle & Closed Timelike Curves comedy: Chintu teleports to 1920 Grand Hotel to stop a fire, accidentally causes panic & trips into a table candelabra starting the exact fire, ending with deadpan Garry selling the Time Machine on OLX.",
       "scheduled_ist": "2026-12-09 19:00 IST",
-      "status": "scheduled",
+      "status": "live",
       "duration_s": 67.7,
       "lufs": -14.4,
       "engine_version": "animated-shorts-studio v3 (Full)",
       "analytics": {
-        "views": 62,
+        "views": 119,
         "viewed_pct": 70.9,
         "avg_pct_viewed": 56.0,
-        "subs": 0
+        "subs": 0,
+        "likes": 5,
+        "comments": 1
       },
       "yt_video_id": "KxKHDKabd9k"
     },
@@ -351,17 +361,17 @@
       "pillar": "3",
       "named_concept": "Page 47 & Page 48 single-sheet physical proof (50-Story Skyscraper 50 Cr Diamond Heist)",
       "scheduled_ist": "2026-12-10 19:00 IST",
-      "status": "scheduled",
+      "status": "live",
       "duration_s": 75.6,
       "lufs": -14.3,
       "engine_version": "v5-r3f-studio",
       "analytics": {
-        "views": 0,
+        "views": 1186,
         "viewed_pct": null,
-        "avg_pct_viewed": 9.8,
+        "avg_pct_viewed": 11.0,
         "subs": 0,
-        "likes": 1,
-        "comments": 0
+        "likes": 13,
+        "comments": 1
       },
       "yt_video_id": "YR7WrItsCdc"
     },
@@ -373,17 +383,17 @@
       "pillar": "1",
       "named_concept": "Buffet Choice Architecture: Cheap upfront carbs + 8-inch small plate (-45%) + 20-min gut-brain satiety lag = +₹599 owner profit",
       "scheduled_ist": "2026-12-11 16:30 IST",
-      "status": "scheduled",
+      "status": "live",
       "duration_s": 66.3,
       "lufs": -14.5,
       "engine_version": "v5-r3f-studio",
       "analytics": {
-        "views": 0,
+        "views": 1253,
         "viewed_pct": null,
-        "avg_pct_viewed": null,
-        "subs": null,
-        "likes": 1,
-        "comments": 0
+        "avg_pct_viewed": 24.2,
+        "subs": 0,
+        "likes": 36,
+        "comments": 1
       },
       "yt_video_id": "gOe9_Probfk"
     },
@@ -402,8 +412,8 @@
       "analytics": {
         "views": 0,
         "viewed_pct": null,
-        "avg_pct_viewed": null,
-        "subs": null,
+        "avg_pct_viewed": 22.1,
+        "subs": 0,
         "likes": 0,
         "comments": 0
       },
@@ -422,10 +432,12 @@
       "lufs": -14.0,
       "engine_version": "animated-shorts-studio (full)",
       "analytics": {
-        "views": null,
+        "views": 0,
         "viewed_pct": null,
         "avg_pct_viewed": null,
-        "subs": null
+        "subs": null,
+        "likes": 0,
+        "comments": 0
       },
       "yt_video_id": "dAdaJytUrp0"
     },
@@ -436,17 +448,20 @@
       "title": "Kamre Mein Aate Hi Dimaag BLANK Kyun Hota Hai? 🤯🚪",
       "pillar": "Pillar 3: Human Mind Flaws & Genius Loopholes",
       "named_concept": "The Doorway Effect (Event Boundary / Notre Dame University)",
-      "scheduled_ist": "unscheduled_ready",
-      "status": "rendered_ready",
+      "scheduled_ist": "2026-12-14 19:30 IST",
+      "status": "scheduled",
       "duration_s": 37.98,
       "lufs": -14.0,
       "engine_version": "v8.2_blender_ricks_parity",
       "analytics": {
-        "views": null,
+        "views": 0,
         "viewed_pct": null,
         "avg_pct_viewed": null,
-        "subs": null
-      }
+        "subs": null,
+        "likes": 0,
+        "comments": 0
+      },
+      "yt_video_id": "BmOHRWpLfKU"
     }
   ]
 }
