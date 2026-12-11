@@ -2,6 +2,7 @@
 // texture (cached by key) and mounted on an alpha-tested plane by rig.tsx. Units are metres; canvas drawings use a
 // y-DOWN frame whose origin is the part's pivot (anchor).
 import * as THREE from 'three';
+import {type ExtraHairStyle, type ExtraOutfit, type CustomLookFields, drawModernOutfit, drawModernHair, drawCustomFaceAcc, variantSuffix} from './custom_parts';
 export const INK = '#241726';
 
 // ---------- skeleton (metres, adult, before Look.scale) ----------
@@ -27,14 +28,14 @@ const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'teen' | 'judge' | 'gamer' | 'boss' | 'george' | 'georgepj' | 'george47' | 'prof' | 'anne';
 export type View = 'front' | 'side' | 'back';
-type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
+export type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | ExtraHairStyle;
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
-type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid';
+export type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | ExtraOutfit;
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
   glasses?: boolean; mustache?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
-};
+} & CustomLookFields;
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
   goldman: {skin: '#f7e4d2', hair: '#3a2a22', hairStyle: 'part', hat: 'fedora', hatCol: '#6b5240', hatBand: '#2a1f1a', outfit: 'suit', main: '#3d4a66', second: '#f4ead6', accent: '#d0532f', pants: '#2c3449', apron: true, glasses: true, shoe: '#2a1d1a'},
@@ -65,7 +66,9 @@ export const LOOKS: Record<Who, Look> = {
 /** head: w/h = width/height factor, jaw = widening toward the chin (+) or egg-narrowing (-), sq = superellipse exponent (2 = ellipse,
  *  >2 = squarer jaw), sk = shear (head leans, asymmetry). body: lean = top shift (front view), belly = front bulge (side view).
  *  hat: tilt (rad, front view; + = clockwise on screen). */
-type Shape = {w: number; h: number; jaw: number; sq: number; sk: number; lean: number; tilt: number};
+export type Shape = {w: number; h: number; jaw: number; sq: number; sk: number; lean: number; tilt: number};
+export const resolveLook = (who: Who, custom?: Partial<Look>): Look => (custom ? {...LOOKS[who], ...custom} : LOOKS[who]);
+export const resolveShape = (who: Who, custom?: Partial<Shape>): Shape => (custom ? {...SHAPES[who], ...custom} : SHAPES[who]);
 export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now (h:w 0.95-1.0, sq 2.0-2.45, widest at the cheeks)
   goldman:    {w: 1.03, h: 0.97, jaw: 0.1, sq: 2.2, sk: 0.03, lean: 0.018, tilt: 0.1},       // dumpling, proud
   woman:      {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0.18},  // round egg, pert cloche
@@ -110,8 +113,8 @@ function brush(g: G, p0: Pt, c: Pt, p1: Pt, w0: number, wm: number, w1: number, 
 function inkUnder(g: G, path: () => void, k = 1) { g.save(); g.translate(INK_DX * k * 0.5, INK_DY * k * 0.5); rawInk++; g.beginPath(); path(); g.lineWidth = OUT * 0.6; g.strokeStyle = INK; g.stroke(); rawInk--; g.fillStyle = INK; g.fill(); g.restore(); }
 function poly(g: G, pts: Pt[]) { g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.closePath(); }
 /** head silhouette: superellipse with jaw widening, shear and (side view) a forward chin */
-function headPts(who: Who, view: View, rx: number, ry: number): Pt[] {
-  const S = SHAPES[who], out: Pt[] = [], n = S.sq, N = 72, sk = view === 'back' ? -S.sk : S.sk;
+function headPts(who: Who, view: View, rx: number, ry: number, customShape?: Partial<Shape>): Pt[] {
+  const S = resolveShape(who, customShape), out: Pt[] = [], n = S.sq, N = 72, sk = view === 'back' ? -S.sk : S.sk;
   for (let i = 0; i < N; i++) {
     const a = (i / N) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
     let x = Math.sign(c) * Math.pow(Math.abs(c), 2 / n), y = Math.sign(s) * Math.pow(Math.abs(s), 2 / n);   // y down: +1 = chin
@@ -344,21 +347,22 @@ export function bodyDims(L: Look, view: View) {
 /** SHAPE: one silhouette family per outfit (see SHAPE_GUIDE): suit = trapezoid sack with firm shoulders and squared hem corners,
  *  dress = A-line (narrow rounded shoulders, flared sharp-cornered hem), overalls = broad barrel, vest = long capsule, kid = round pod.
  *  Side view: belly bulges forward, back is flatter. Front view: a small per-character lean (asymmetry). */
-export function sackFor(who: Who, view: View): Sack {
-  const L = LOOKS[who], {wt, wb} = bodyDims(L, view), side = view === 'side', ln = view === 'front' ? SHAPES[who].lean : view === 'back' ? -SHAPES[who].lean : 0.012;
+export function sackFor(who: Who, view: View, customLook?: Partial<Look>, customShape?: Partial<Shape>): Sack {
+  const L = resolveLook(who, customLook), {wt, wb} = bodyDims(L, view), side = view === 'side', sh = resolveShape(who, customShape), ln = view === 'front' ? sh.lean : view === 'back' ? -sh.lean : 0.012;
   const fr = side ? 0.1 : 0, bk = side ? 0.07 : 0;
   switch (L.outfit) {
-    case 'suit': return {t: wt / 2, m: wb / 2 * 1.04, my: 0.6, b: wb / 2 * 0.95, us: 0.2, ub: 0.07, hem: 0.006, lean: ln, fr, bk};
+    case 'suit': case 'blazer': case 'pilot': case 'doctor': return {t: wt / 2, m: wb / 2 * 1.04, my: 0.6, b: wb / 2 * 0.95, us: 0.2, ub: 0.07, hem: 0.006, lean: ln, fr, bk};
     case 'dress': return {t: wt / 2 * 0.88, m: wb / 2 * 0.98, my: 0.97, b: wb / 2, us: 0.24, ub: 0.03, hem: 0.016, lean: ln, fr: side ? 0.06 : 0, bk: side ? 0.05 : 0};
     case 'overalls': return {t: wt / 2 * 1.04, m: wb / 2 * 1.05, my: 0.45, b: wb / 2 * 0.9, us: 0.17, ub: 0.14, hem: 0.004, lean: ln, fr: side ? 0.12 : 0, bk};
-    case 'vest': return {t: wt / 2 * 0.98, m: wb / 2 * 1.02, my: 0.58, b: wb / 2 * 0.9, us: 0.26, ub: 0.16, hem: 0.004, lean: ln, fr, bk};
+    case 'vest': case 'hoodie': case 'tshirt': case 'kurta': return {t: wt / 2 * 0.98, m: wb / 2 * 1.02, my: 0.58, b: wb / 2 * 0.9, us: 0.26, ub: 0.16, hem: 0.004, lean: ln, fr, bk};
     default: return {t: wt / 2, m: wb / 2 * 1.06, my: 0.55, b: wb / 2 * 0.88, us: 0.32, ub: 0.2, hem: 0.0, lean: ln, fr, bk};
   }
 }
-export function bodyTex(who: Who, view: View): PartTex {
-  const L = LOOKS[who], {wt, wb} = bodyDims(L, view), top = -SK.TOP, bot = SK.BOT, W = Math.max(wt, wb) * 1.3 + 0.1;
-  const pts = sackPts(top, bot, sackFor(who, view));
-  return mk(`body:${who}:${view}`, W, SK.TOP + SK.BOT + 0.1, W / 2, SK.TOP + 0.04, 900, (g) => {
+export function bodyTex(who: Who, view: View, customLook?: Partial<Look>, customShape?: Partial<Shape>, variant?: string): PartTex {
+  const L = resolveLook(who, customLook), {wt, wb} = bodyDims(L, view), top = -SK.TOP, bot = SK.BOT, W = Math.max(wt, wb) * 1.3 + 0.1;
+  const pts = sackPts(top, bot, sackFor(who, view, customLook, customShape));
+  const vTag = variantSuffix(variant, customLook as Record<string, unknown> | undefined);
+  return mk(`body:${who}${vTag}:${view}`, W, SK.TOP + SK.BOT + 0.1, W / 2, SK.TOP + 0.04, 900, (g) => {
     const P = () => poly(g, pts);
     inkUnder(g, P);
     const side = view === 'side', back = view === 'back', fx = side ? 1 : 0; // fx: details shift to the front edge in side view
@@ -367,7 +371,9 @@ export function bodyTex(who: Who, view: View): PartTex {
     const thin = 0.0075;
     const lineP = (pts: [number, number][], w = thin, col = INK) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
     const band = (y0: number, y1: number, col: string) => { g.fillStyle = col; g.fillRect(-0.5, y0, 1, y1 - y0); lineP([[-0.5, y0], [0.5, y0]]); };
-    if (L.outfit === 'suit') {
+    if (drawModernOutfit(g, L.outfit, L, view, top, bot, {ink: INK, out: OUT, inkS, fillInk, ell, brush})) {
+      // handled by custom_parts modern wardrobe
+    } else if (L.outfit === 'suit') {
       band(bot - 0.085, bot + 0.1, L.pants!);
       if (!side && !back) lineP([[0, bot - 0.08], [0, bot]], 0.005, 'rgba(36,23,38,.5)');
       if (L.apron) { // grocer's apron over the suit
@@ -537,33 +543,39 @@ function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
   if (view === 'back') { brush(g, [rx * 0.05, -ry * 0.75], [-rx * 0.2, -ry * 0.55], [-rx * 0.1, -ry * 0.3], 0.002, 0.008, 0.001, 'rgba(255,255,255,.22)'); return; }   // FACES: parting/whorl highlight
   g.beginPath(); g.moveTo(-rx * 0.2, -ry * 0.8); g.quadraticCurveTo(-rx * 0.7, -ry * 0.6, -rx * 0.8, -ry * 0.1); g.stroke();
 }
-export function headTex(who: Who, view: View): PartTex {
-  const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k;
-  return mk(`head:${who}:${view}`, rx * 2.8, ry * 3.0, rx * 1.4, ry * 1.6, 1150, (g) => {
+export function headTex(who: Who, view: View, customLook?: Partial<Look>, customShape?: Partial<Shape>, variant?: string): PartTex {
+  const L = resolveLook(who, customLook), k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k;
+  const vTag = variantSuffix(variant, customLook as Record<string, unknown> | undefined);
+  const drawOps = {ink: INK, out: OUT, inkS, fillInk, ell, brush};
+  return mk(`head:${who}${vTag}:${view}`, rx * 2.8, ry * 3.0, rx * 1.4, ry * 1.6, 1150, (g) => {
     // hair behind the head (bun, bob volume)
     if (L.hairStyle === 'bun') { const bx = view === 'side' ? -rx * 0.75 : 0, by = view === 'side' ? -ry * 0.75 : -ry * 1.02; g.beginPath(); g.arc(bx, by, 0.075 * k, 0, 7); fillInk(g, L.hair);
       g.beginPath(); g.arc(bx, by, 0.045 * k, 0.5, 2.6); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.5)'; g.stroke(); }
-    const hp = headPts(who, view, rx, ry), P = () => poly(g, hp);
+    const hp = headPts(who, view, rx, ry, customShape), P = () => poly(g, hp);
     inkUnder(g, P);
-    g.beginPath(); P(); g.fillStyle = FACE; g.fill();   // FACES: near-white ball for everybody
+    g.beginPath(); P(); g.fillStyle = L.skinFace ?? FACE; g.fill();   // FACES: near-white ball default, story custom skinFace supported
     celBand(g, P, 0.03, -0.035, '#ebe7ee');               // FACES: barely-there cel band (RC faces stay white)
     g.beginPath(); P(); inkS(g);
-    if (view === 'front') hairFront(g, L, rx, ry);
-    else hairSideBack(g, L, rx, ry, view);
+    if (!drawModernHair(g, L.hairStyle, L.hair, L.accent, rx, ry, view, drawOps)) {
+      if (view === 'front') hairFront(g, L, rx, ry);
+      else hairSideBack(g, L, rx, ry, view);
+    }
     if (view === 'side') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k, 0.042 * k); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
     if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
     if (view === 'back') { g.beginPath(); g.moveTo(-0.05, ry * 0.86); g.quadraticCurveTo(0, ry * 0.68, 0.05, ry * 0.75); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.4)'; g.stroke(); }
   });
 }
 /** hats: anchor = head centre (same frame as the head texture) */
-export function hatTex(who: Who, view: View): PartTex | null {
-  const L = LOOKS[who]; if (!L.hat) return null;
+export function hatTex(who: Who, view: View, customLook?: Partial<Look>, customShape?: Partial<Shape>, variant?: string): PartTex | null {
+  const L = resolveLook(who, customLook); if (!L.hat) return null;
   const k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, col = L.hatCol!, band = L.hatBand ?? INK, by0 = -ry * 0.58;
   const sd = view === 'side' ? 1 : 0;
   // SHAPE: hats sit askew (front: per-character tilt; side: brim snapped down at the front), brims are lenses with pointed,
   // up-turned tips (was flat ellipses), crowns are tapered with a pinch (was rounded domes)
-  const tilt = view === 'side' ? (L.hat === 'cloche' ? 0.04 : 0.07) : view === 'back' ? -SHAPES[who].tilt : SHAPES[who].tilt;
-  return mk(`hat:${who}:${view}`, rx * 3.2, ry * 2.6, rx * 1.6, ry * 1.85, 1100, (g) => {
+  const shObj = resolveShape(who, customShape);
+  const tilt = view === 'side' ? (L.hat === 'cloche' ? 0.04 : 0.07) : view === 'back' ? -shObj.tilt : shObj.tilt;
+  const vTag = variantSuffix(variant, customLook as Record<string, unknown> | undefined);
+  return mk(`hat:${who}${vTag}:${view}`, rx * 3.2, ry * 2.6, rx * 1.6, ry * 1.85, 1100, (g) => {
     const by = L.hat === 'cloche' ? by0 - 0.025 : L.hat === 'cap' ? by0 + 0.01 : by0;
     g.translate(0, by); g.rotate(tilt); g.translate(0, -by);
     /** brim lens: pointed tips lifted by `up`; half = front (lower) half only */
@@ -723,13 +735,15 @@ export function mouthTex(m: MouthK, v: Vis): PartTex {
   });
 }
 /** per-character face accessories that move with the face: glasses, mustache, blush (anchor = head centre) */
-export function accTex(who: Who): PartTex {
-  const L = LOOKS[who];
-  return mk(`acc2:${who}`, 0.44, 0.32, 0.22, 0.16, 1200, (g) => {
+export function accTex(who: Who, customLook?: Partial<Look>, variant?: string): PartTex {
+  const L = resolveLook(who, customLook);
+  const vTag = variantSuffix(variant, customLook as Record<string, unknown> | undefined);
+  return mk(`acc2:${who}${vTag}`, 0.44, 0.32, 0.22, 0.16, 1200, (g) => {
     g.fillStyle = 'rgba(232,110,100,.14)'; for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.128, 0.058, 0.03, 0.018); g.fill(); }
     if (L.mustache) { const P = () => { g.moveTo(0, 0.045); g.bezierCurveTo(-0.02, 0.03, -0.065, 0.03, -0.07, 0.065); g.quadraticCurveTo(-0.035, 0.062, 0, 0.07); g.quadraticCurveTo(0.035, 0.062, 0.07, 0.065); g.bezierCurveTo(0.065, 0.03, 0.02, 0.03, 0, 0.045); g.closePath(); };
       g.beginPath(); P(); fillInk(g, L.hair === '#dedbe4' ? '#bfbac6' : L.hair, 0.007); }
-    if (L.glasses) { for (const s of [-1, 1]) { g.beginPath(); g.arc(s * EX, 0.006, 0.043, 0, 7); g.lineWidth = 0.0075; g.strokeStyle = INK; g.stroke(); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); }
+    drawCustomFaceAcc(g, L, EX, {ink: INK, out: OUT, inkS, fillInk, ell, brush});
+    if (L.glasses && (!L.glassesStyle || L.glassesStyle === 'round')) { for (const s of [-1, 1]) { g.beginPath(); g.arc(s * EX, 0.006, 0.043, 0, 7); g.lineWidth = 0.0075; g.strokeStyle = INK; g.stroke(); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); }
       g.beginPath(); g.moveTo(-EX + 0.043, 0.001); g.quadraticCurveTo(0, -0.011, EX - 0.043, 0.001); g.lineWidth = 0.0065; g.stroke(); }
   });
 }

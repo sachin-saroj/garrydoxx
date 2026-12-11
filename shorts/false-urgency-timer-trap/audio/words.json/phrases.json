@@ -1,0 +1,125 @@
+{
+ "duration": 33.531833,
+ "fps": 30,
+ "frames": 1006,
+ "frames30": 1006,
+ "source": "whisper+base+script",
+ "segments": [
+  [
+   0.0,
+   5.585938
+  ],
+  [
+   5.717396,
+   12.068708
+  ],
+  [
+   12.210521,
+   14.507542
+  ],
+  [
+   14.669771,
+   15.616396
+  ],
+  [
+   15.983313,
+   19.409312
+  ],
+  [
+   19.708958,
+   20.432333
+  ],
+  [
+   20.553167,
+   22.779042
+  ],
+  [
+   22.959479,
+   27.218729
+  ],
+  [
+   27.348854,
+   28.748979
+  ],
+  [
+   28.952542,
+   30.389396
+  ],
+  [
+   30.51325,
+   33.531833
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Sirf ek room bacha hai aur timer das second mein khatam!",
+   "s": 0.0,
+   "e": 2.562
+  },
+  {
+   "text": "Chintu ne kaanpte haathon se paanch hazaar UPI thok diye!",
+   "s": 2.562,
+   "e": 5.467
+  },
+  {
+   "text": "Par Garry ne bagal mein same link incognito pe kholi wahi zero timer wapas paanch minute pe chalu!",
+   "s": 5.467,
+   "e": 10.892
+  },
+  {
+   "text": "Aur Only One Left achanak nau rooms ban gaya!",
+   "s": 10.892,
+   "e": 13.666
+  },
+  {
+   "text": "Ise kehte hain False Urgency.",
+   "s": 13.666,
+   "e": 16.017
+  },
+  {
+   "text": "Laal ghadi dekh ke dimaag price compare karna band kar deta hai.",
+   "s": 16.017,
+   "e": 20.249
+  },
+  {
+   "text": "Aur bada shock?",
+   "s": 20.249,
+   "e": 21.19
+  },
+  {
+   "text": "2023 se India mein aise timers illegal hain!",
+   "s": 21.19,
+   "e": 23.492
+  },
+  {
+   "text": "Agali baar Pay dabane se pehle incognito kholo,",
+   "s": 23.492,
+   "e": 26.419
+  },
+  {
+   "text": "page reload maaro.",
+   "s": 26.419,
+   "e": 27.451
+  },
+  {
+   "text": "Agar clock phir zero se chale toh deal nahi,",
+   "s": 27.451,
+   "e": 29.719
+  },
+  {
+   "text": "trap hai!",
+   "s": 29.719,
+   "e": 30.13
+  },
+  {
+   "text": "Hack save karo,",
+   "s": 30.13,
+   "e": 30.953
+  },
+  {
+   "text": "aur us dost ko bhejo jo roz chillata hai",
+   "s": 30.953,
+   "e": 33.42
+  }
+ ]
+}

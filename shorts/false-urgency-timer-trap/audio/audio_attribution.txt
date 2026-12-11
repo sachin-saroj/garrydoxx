@@ -1,0 +1,14 @@
+Video #22: App Ka "ONLY 1 LEFT" Fake Timer Trap! (False Urgency / CCPA 2023)
+================================================================================
+
+Voiceover:
+- Generated via ElevenLabs (User-provided Hindi/Hinglish voiceover), compacted & pitch-preserved (atempo=1.18) to 33.53s @ 48kHz stereo.
+
+Background Music (CC BY 4.0 Required Attribution):
+Music: "Investigations" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+Sound Effects (CC0 1.0 Public Domain / Procedural Synth):
+- cartoon-short-kit/assets/sfx/: impact_heavy.wav, ting_coin.wav, pop_place.wav, snap_remove.wav, whoosh_jump.wav, crash_break.wav, thud_land.wav
+- Custom procedural Web/Python synth hits: countdown ticks (0.0-2.4s), incognito rewind zip (8.9s), checklist chimes (25.4s, 26.8s), mousetrap snap (29.7s).

@@ -37,4 +37,18 @@ from .anim_utils import (
     animate_walk_cycle,
     setup_multi_face_swaps,
     cam_key,
+    add_idle_life,
+    add_camera_kicks_and_drift,
+)
+from .sets_pro import (
+    build_apartment_set,
+    build_lab_diorama_set,
+    build_brain_clerk_office,
+    build_detailed_fridge,
+    build_water_bottle,
+    build_thought_bulb,
+    build_rubber_stamp,
+    build_wall_art,
+    build_wall_clock,
+    build_window_with_sky,
 )

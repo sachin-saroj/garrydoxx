@@ -5,17 +5,21 @@
 import React from 'react';
 import * as THREE from 'three';
 import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
-import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
+import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, Look, Shape, resolveLook, resolveShape, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
+import {gaitState, oneShotHold, talkPhrase, headLeadFactors} from '../chars/motion_pro';
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'type' | 'phone';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'type' | 'phone'
+  | 'panicPhone' | 'typeLaptop' | 'facepalm' | 'leanShock' | 'holdDrink';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
   lf?: number;                                         // frames since `act` started (pop-in gestures)
   talk?: boolean; view?: View | 'auto'; dir?: 1 | -1; look?: number; turn?: number; pace?: number; seed?: number;
   basket?: boolean; sweat?: boolean; pointUp?: boolean;
+  /** per-story character design overrides & motion energy multiplier (default 1.0) */
+  customLook?: Partial<Look>; customShape?: Partial<Shape>; variant?: string; energy?: number;
   /** seated on a chair (front: thighs foreshortened; side: thighs forward), hip at ~0.5 m */
   sit?: boolean;
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
@@ -72,7 +76,7 @@ function blend(a: Pose, b: Pose, k: number): Pose {
   return o;
 }
 
-type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: boolean; scale: number};
+type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: boolean; scale: number; velSpeed?: number; energy: number};
 const blinkAt = (f: number, s: number) => {
   const per = 78 + Math.floor(hash(s * 3.1) * 64), ph = (f + Math.floor(hash(s + 9) * per)) % per, cyc = Math.floor((f + Math.floor(hash(s + 9) * per)) / per);
   return ph < 3 || (hash(cyc * 1.7 + s) > 0.65 && ph >= 6 && ph < 8);
@@ -104,23 +108,28 @@ function idle(c: Ctx): Pose {
   return p;
 }
 function walk(c: Ctx, amp = 1, pace = c.pace): Pose {
-  const p = idle(c), ph = TAU * pace * c.t + c.s * 2;
+  const p = idle(c);
+  const {ph, ampScale} = gaitState(c.t, c.s, pace, c.velSpeed);
+  const a = amp * ampScale;
+  if (a < 0.03) return p;   // feet planted when character reaches target spot (zero marching in place!)
   p.look = 0;
   if (c.view === 'side') {
-    p.lR = legSide(ph, 0.44 * amp); p.lL = legSide(ph + Math.PI, 0.44 * amp);
-    p.aR = [-0.55 * amp * Math.sin(ph - 0.3), 0.18 + 0.45 * pos(-Math.sin(ph - 0.7)), 0];
-    p.aL = [0.55 * amp * Math.sin(ph - 0.3), 0.18 + 0.45 * pos(Math.sin(ph - 0.7)), 0];
-    p.lean = 0.06 * amp; p.hd = -0.035 * Math.sin(2 * ph - 0.9);
+    p.lR = legSide(ph, 0.44 * a); p.lL = legSide(ph + Math.PI, 0.44 * a);
+    // Heel-to-toe ankle roll during contact vs swing
+    p.lR[2] = -0.22 * Math.sin(ph) * a; p.lL[2] = -0.22 * Math.sin(ph + Math.PI) * a;
+    p.aR = [-0.55 * a * Math.sin(ph - 0.35), 0.18 + 0.45 * pos(-Math.sin(ph - 0.7)) * a, 0];
+    p.aL = [0.55 * a * Math.sin(ph - 0.35), 0.18 + 0.45 * pos(Math.sin(ph - 0.7)) * a, 0];
+    p.lean = 0.06 * a; p.hd = -0.035 * Math.sin(2 * ph - 0.9) * a;
   } else {
-    p.lR = legFront(ph, 0.3 * amp); p.lL = legFront(ph + Math.PI, 0.3 * amp);
-    p.x = 0.018 * Math.sin(ph); p.tilt = -0.035 * Math.sin(ph);
-    p.aR = [0.12 + 0.07 * Math.sin(ph - 0.3), 0.22 + 0.18 * Math.sin(ph + 0.2), 0]; p.aL = [0.12 - 0.07 * Math.sin(ph - 0.3), 0.22 - 0.18 * Math.sin(ph + 0.2), 0];
-    p.hd = 0.045 * Math.sin(ph - 0.6);
+    p.lR = legFront(ph, 0.3 * a); p.lL = legFront(ph + Math.PI, 0.3 * a);
+    p.x = 0.018 * Math.sin(ph) * a; p.tilt = -0.035 * Math.sin(ph) * a;
+    p.aR = [0.12 + 0.07 * Math.sin(ph - 0.35) * a, 0.22 + 0.18 * Math.sin(ph + 0.2) * a, 0]; p.aL = [0.12 - 0.07 * Math.sin(ph - 0.35) * a, 0.22 - 0.18 * Math.sin(ph + 0.2) * a, 0];
+    p.hd = 0.045 * Math.sin(ph - 0.6) * a;
   }
-  p.y = 0.014 * amp * pos(Math.cos(2 * ph));           // spring at the passing position
-  p.hat = 0.012 * Math.sin(2 * ph - 1.5);             // hat lags the head bob (follow-through)
-  p.hy = -0.006 * Math.cos(2 * ph - 0.8);
-  p.tsy = 1 + 0.018 * Math.cos(2 * ph + 0.4);
+  p.y = 0.014 * a * pos(Math.cos(2 * ph));
+  p.hat = 0.012 * Math.sin(2 * ph - 1.5) * a;
+  p.hy = -0.006 * Math.cos(2 * ph - 0.8) * a;
+  p.tsy = 1 + 0.018 * Math.cos(2 * ph + 0.4) * a;
   return p;
 }
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
@@ -128,12 +137,16 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   walk: (c) => walk(c),
   pull: (c) => { const p = walk(c); if (c.view !== 'side') { p.aR = [0.42, -0.08, 0]; p.hR = 'fist'; } else p.aL = [-0.7, 0.1, 0]; return p; },
   talk: (c) => {
-    const p = idle(c), B = 16, q = c.f + c.s * 7, bi = Math.floor(q / B), bt = (q % B) / B;
-    const G: [number, number][] = [[0.3, 1.1], [0.5, 1.45], [0.22, 0.75], [0.4, 0.95], [0.6, 1.6], [0.35, 1.3]];
-    const g0 = G[Math.floor(hash(bi - 1 + c.s) * G.length)], g1 = G[Math.floor(hash(bi + c.s) * G.length)], e = backOut(bt * 2.4);
-    p.aR = [lerp(g0[0], g1[0], e), lerp(g0[1], g1[1], e), 0.25]; p.hR = 'open';
-    const h2 = sm((0.45 - Math.sin(q * 0.035)) / 0.3); p.aL = blendArm(REST, [0.22, 0.6, 0.15], h2); p.hL = h2 > 0.5 ? 'open' : 'fist';   // v12: the free hand eases in/out slowly (was a hard on/off switch)
-    p.lean = 0; p.tilt += 0.02 * Math.sin(q * 0.09) - 0.03 * (p.aR[0] - 0.4); p.hd += 0.04 * (p.aR[0] - 0.4);
+    const p = idle(c), ph = talkPhrase(c.f, c.s, c.energy);
+    const G: [number, number][] = [[0.28, 0.95], [0.46, 1.32], [0.22, 0.72], [0.38, 0.92], [0.54, 1.44], [0.32, 1.15]];
+    const g0 = G[Math.floor(hash(ph.idx - 1 + c.s) * G.length)], g1 = G[Math.floor(hash(ph.idx + c.s) * G.length)];
+    const spokenArm: Arm = [lerp(g0[0], g1[0], ph.u), lerp(g0[1], g1[1], ph.u), 0.22];
+    p.aR = blendArm(REST, spokenArm, ph.active);
+    p.hR = ph.active > 0.5 ? 'open' : 'fist';
+    const h2 = ph.active > 0.6 && hash(ph.idx * 2.1 + c.s) > 0.48 ? ph.u : 0;
+    p.aL = blendArm(REST, [0.22, 0.58, 0.15], h2);
+    p.hL = h2 > 0.45 ? 'open' : 'fist';
+    p.lean = 0; p.tilt += -0.025 * (p.aR[0] - 0.35) * ph.active; p.hd += 0.035 * (p.aR[0] - 0.35) * ph.active;
     return p;
   },
   push: (c) => {
@@ -144,9 +157,14 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.hd *= 0.6; p.hR = p.hL = 'fist'; return p;
   },
   point: (c) => {
-    const p = idle(c), e = backOut(c.lf / 9), jab = 0.07 * Math.pow(pos(Math.sin(c.f * 0.26 + c.s)), 6);
-    p.aR = c.pointUp ? [2.75 * e + jab, 0.05, 0] : [1.52 * e + jab, 0.04 + 0.1 * (1 - e), 0]; p.hR = 'point';
-    p.aL = REST; p.turn = 0.25 * e; p.look = 0.8 * e; p.tilt -= 0.03 * e; p.brow = 0.008;
+    const p = idle(c), {anticipation, k: e} = oneShotHold(c.lf, 3, 7, 9999, 0);
+    // Two organic emphasis pulses on arrival instead of infinite robotic jabbing
+    const beatWindow = c.lf >= 10 && c.lf <= 34 ? Math.sin(Math.PI * ((c.lf - 10) / 12)) : 0;
+    const jab = 0.06 * Math.max(0, beatWindow);
+    const ant = anticipation * -0.14;
+    p.aR = c.pointUp ? [2.72 * e + ant + jab, 0.05, 0] : [1.5 * e + ant + jab, 0.04 + 0.12 * (1 - e), 0];
+    p.hR = e > 0.25 ? 'point' : 'fist';
+    p.aL = REST; p.turn = 0.25 * e; p.look = 0.8 * e; p.tilt -= 0.03 * e; p.brow = 0.008 * e; p.y -= 0.012 * anticipation;
     return p;
   },
   cross: (c) => {
@@ -164,9 +182,10 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   shrug: (c) => {
-    const p = idle(c), u = (c.lf % 40) / 40, k = sm(u / 0.2) * (1 - sm((u - 0.7) / 0.25));
-    p.sh = 0.045 * k; p.hy = -0.03 * k; p.hd = 0.13 * k; p.brow = 0.02 * k;
-    p.aL = [0.18 + 0.2 * k, 0.3 + 1.15 * k, 0.3]; p.aR = [0.18 + 0.2 * k, 0.3 + 1.15 * k, 0.3]; p.hL = p.hR = 'open';
+    const p = idle(c), {anticipation, k} = oneShotHold(c.lf, 4, 8, 16, 12);
+    p.sh = 0.045 * k - 0.014 * anticipation; p.hy = -0.03 * k; p.hd = 0.13 * k; p.brow = 0.02 * k; p.y -= 0.01 * anticipation;
+    p.aL = [0.16 + 0.22 * k, 0.25 + 1.15 * k, 0.28 * k]; p.aR = [0.16 + 0.22 * k, 0.25 + 1.15 * k, 0.28 * k];
+    p.hL = p.hR = k > 0.2 ? 'open' : 'fist';
     return p;
   },
   slump: (c) => {
@@ -232,16 +251,46 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   eureka: (c) => {
-    const p = idle(c), e = backOut(c.lf / 7);
-    p.aR = blendArm(p.aR, [2.95, 0.05, 0], e); p.hR = 'point'; p.aL = REST;
-    p.y = 0.09 * Math.sin(Math.PI * cl(c.lf / 9)) * (c.lf < 9 ? 1 : 0); p.sq = 1 + 0.06 * Math.sin(Math.PI * cl(c.lf / 9));
-    p.lookY = 0.015; p.look = 0.4; p.brow = 0.015; p.hat = 0.03 * Math.sin(Math.PI * cl((c.lf - 4) / 8));
+    const p = idle(c), {anticipation, k: e} = oneShotHold(c.lf, 3, 7, 9999, 0);
+    p.aR = blendArm(p.aR, [2.95, 0.05, 0], e); p.hR = e > 0.3 ? 'point' : 'fist'; p.aL = REST;
+    p.y = -0.015 * anticipation + 0.08 * Math.sin(Math.PI * cl((c.lf - 3) / 9)) * (c.lf >= 3 && c.lf < 12 ? 1 : 0);
+    p.sq = 1 - 0.04 * anticipation + 0.06 * Math.sin(Math.PI * cl((c.lf - 3) / 9)) * (c.lf >= 3 && c.lf < 12 ? 1 : 0);
+    p.lookY = 0.015 * e; p.look = 0.4 * e; p.brow = 0.015 * e; p.hat = 0.03 * Math.sin(Math.PI * cl((c.lf - 6) / 8)) * (c.lf >= 6 && c.lf < 14 ? 1 : 0);
     return p;
   },
-  type: (c) => { const p = idle(c), j = 0.008 * Math.sin(c.t * 1.6 + c.s), k = 0.006 * Math.sin(c.t * 1.1 + 2);   // v12: slow hand drift (the old 6 Hz writing jitter read as a shaking arm)
-    p.aR = armIK(0.06 + j, 0.03 + 0.5 * k, 1); p.aL = armIK(0.07, 0.01, 1); p.hR = p.hL = 'fist'; p.hd = 0.08; p.lookY = -0.01; return p; },   // HANDS: hands low on the lap/desk edge, elbows close; the right one writes
-  phone: (c) => { const p = idle(c); p.aR = armIK(0.12, 0.33, 1); p.hR = 'fist'; p.hd = 0.1; p.lookY = -0.012; return p; },   // phone held at chest, head down
+  type: (c) => { const p = idle(c), j = 0.008 * Math.sin(c.t * 1.6 + c.s), k = 0.006 * Math.sin(c.t * 1.1 + 2);
+    p.aR = armIK(0.06 + j, 0.03 + 0.5 * k, 1); p.aL = armIK(0.07, 0.01, 1); p.hR = p.hL = 'fist'; p.hd = 0.08; p.lookY = -0.01; return p; },
+  phone: (c) => { const p = idle(c); p.aR = armIK(0.12, 0.33, 1); p.hR = 'fist'; p.hd = 0.1; p.lookY = -0.012; return p; },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
+  panicPhone: (c) => {
+    const p = idle(c), e = sm(c.lf / 6), breath = Math.sin(c.t * 7.5 + c.s);
+    p.aR = blendArm(p.aR, armIK(0.11, 0.33 + 0.008 * breath, 1), e); p.aL = blendArm(p.aL, armIK(0.09, 0.32 + 0.008 * breath, 1), e);
+    p.hR = p.hL = 'fist'; p.sh = 0.028 * e + 0.006 * breath; p.lean = -0.05 * e; p.hd = 0.11 * e; p.lookY = -0.014; p.brow = 0.014; p.sweat = 1;
+    return p;
+  },
+  typeLaptop: (c) => {
+    const p = idle(c), kL = 0.01 * Math.sin(c.t * 9.5), kR = 0.01 * Math.sin(c.t * 9.5 + 1.8);
+    p.aR = armIK(0.15, 0.24 + kR, 1); p.aL = armIK(-0.14, 0.24 + kL, 1); p.hR = p.hL = 'open';
+    p.lean = 0.06; p.hd = 0.09; p.lookY = -0.008; return p;
+  },
+  facepalm: (c) => {
+    const p = idle(c), {anticipation, k} = oneShotHold(c.lf, 4, 7, 9999, 0);
+    p.aR = blendArm(p.aR, armIK(0.02, SK.NECK + SK.HC * 0.85, 1), k); p.aL = REST; p.hR = k > 0.3 ? 'open' : 'fist';
+    p.hd = -0.08 * anticipation + 0.14 * k; p.sh = -0.025 * k; p.tsy = 0.97 + 0.02 * (1 - k); p.y = -0.01 * anticipation;
+    return p;
+  },
+  leanShock: (c) => {
+    const p = idle(c), {anticipation, k} = oneShotHold(c.lf, 2, 6, 18, 12);
+    p.lean = 0.04 * anticipation - 0.14 * k; p.sq = 1 - 0.05 * anticipation + 0.06 * k; p.y = -0.015 * anticipation + 0.025 * k;
+    p.aL = [0.15 + 0.55 * k, 0.2 + 0.45 * k, 0.2]; p.aR = [0.15 + 0.55 * k, 0.2 + 0.45 * k, 0.2];
+    p.hL = p.hR = 'open'; p.brow = 0.018 * k;
+    return p;
+  },
+  holdDrink: (c) => {
+    const p = idle(c), e = sm(c.lf / 8);
+    p.aR = blendArm(p.aR, armIK(0.18, 0.27, 1), e); p.hR = 'fist'; p.aL = REST; p.hd = 0.04 * Math.sin(c.t * 1.4);
+    return p;
+  },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
@@ -300,13 +349,16 @@ function viseme(f: number, s: number): Vis {
   if (Math.floor((f + s * 11) / 3) % 6 === 5) return 'M';
   return h < 0.12 ? 'M' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';
 }
-export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
-  const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
-  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: !!c.pointUp, scale: L.scale ?? 1};
+export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3, vel?: THREE.Vector3 | null): Pose {
+  const L = resolveLook(c.who, c.customLook), s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
+  const velSpeed = vel ? Math.hypot(vel.x, vel.z) * 30 : undefined;
+  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: !!c.pointUp, scale: L.scale ?? 1, velSpeed, energy: c.energy ?? 1};
   let p = ACTS[c.act ?? 'idle'](ctx); p.expr = c.expr ?? 'neutral';
   if (c.from && (c.k ?? 1) < 1) {
     const q = ACTS[c.from.act]({...ctx, lf: 999}); q.expr = c.from.expr ?? p.expr;
-    p = blend(q, p, sm(c.k ?? 1));
+    const hl = headLeadFactors(c.k ?? 1);
+    p = blend(q, p, hl.head);
+    p.tilt = lerp(q.tilt, p.tilt, hl.body);
     const to = c.expr ?? 'neutral', fr = c.from.expr ?? to, k = c.k ?? 1;
     if (fr !== to) {   // a face changes part by part: brows lead, the mouth follows, the eyes switch hidden inside a blink; the head bobs
       p.expr = to; p.exB = k > 0.1 ? to : fr; p.exM = k > 0.45 ? to : fr; p.exE = k > 0.75 ? to : fr;
@@ -315,23 +367,21 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
       if (TAKE.has(to)) { const b = Math.sin(Math.PI * k); p.y += 0.035 * b; p.sq *= 1 + 0.06 * b; p.aL = blendArm(p.aL, [p.aL[0] + 0.45, p.aL[1] + 0.3, 0.2], b); p.aR = blendArm(p.aR, [p.aR[0] + 0.45, p.aR[1] + 0.3, 0.2], b); p.hL = p.hR = 'open'; }
     }
   }
-  if (c.talk) { p.vis = viseme(f, s); p.hd += 0.05 * Math.sin(f * 0.37 + s); p.hy += 0.009 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
+  if (c.talk) { const ph = talkPhrase(f, s, ctx.energy); p.vis = viseme(f, s); p.hd += 0.038 * ph.active * Math.sin(f * 0.34 + s); p.hy += 0.007 * ph.active * Math.abs(Math.sin(f * 0.45 + s)); p.brow += 0.011 * ph.active * Math.pow(pos(Math.sin(f * 0.22 + s)), 3); }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
   if (c.basket && !c.hold) applyCarry(p, c, view, L.scale ?? 1);
   { const P = POSTURE[p.expr]; if (P) { p.tsy *= P[0]; p.hy += P[1]; p.lookY += P[2]; p.hd += P[3] * (hash(s * 2.3) > 0.5 ? 1 : -1); if (P[4] && !c.sit && c.act !== 'walk') { p.lL[0] += P[4]; p.lR[0] += P[4]; } } }
-  if (c.sit) { const kk = Math.sin(ctx.t * 2.4 + s), kd = 0.07 * (c.act === 'slump' ? 0.3 : 1);   // RC: short legs dangle and kick under the chair
-    if (view === 'side') { p.lL = [-1.45, 1.4 + 0.25 * kk * kd / 0.07, 0, 0]; p.lR = [-1.4, 1.35 - 0.25 * kk * kd / 0.07, 0, 0]; } else { const q = 2.2 * kd; p.lL = [1.45, -1.38 - q * kk, 0.2, 0]; p.lR = [1.45, -1.38 + q * kk, 0.2, 0]; }   // v11 (RC sitting): thighs run out along the seat, a clear knee bend, shins drop (and swing) from the knees
-    // FACES: hips stay on the chair seat (0.5 m) with the short legs dangling, independent of leg length
+  if (c.sit) { const kk = Math.sin(ctx.t * 2.4 + s), kd = 0.07 * (c.act === 'slump' ? 0.3 : 1);
+    if (view === 'side') { p.lL = [-1.45, 1.4 + 0.25 * kk * kd / 0.07, 0, 0]; p.lR = [-1.4, 1.35 - 0.25 * kk * kd / 0.07, 0, 0]; } else { const q = 2.2 * kd; p.lL = [1.45, -1.38 - q * kk, 0.2, 0]; p.lR = [1.45, -1.38 + q * kk, 0.2, 0]; }
     const dr = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH; p.y += SEAT_HIP - Math.max(dr(p.lL), dr(p.lR)); }
-  // FACES: gaze -> pupils + 3/4 turn + head roll (RC: 7/10 faces look off-lens toward the partner/object, heads tilt 5-15 deg)
   if (view !== 'side') {
     let g: number | null = null;
     if (c.gaze === 'cam') g = 0;
     else if (c.gaze && cam) { const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]), dx = (c.gaze[0] - c.p[0]) * Math.cos(yaw) - (c.gaze[2] - c.p[2]) * Math.sin(yaw);
       g = cl(dx / 0.9, -1, 1) * dir * (view === 'back' ? -1 : 1); }
-    const a = c.from && (c.k ?? 1) < 1 ? sm(c.k ?? 1) : 1;
-    if (g !== null) { p.look = lerp(p.look, g, a); p.turn = lerp(p.turn, 0.55 * g, a); p.hd += -0.13 * g + (c.gaze === 'cam' ? 0.05 * (hash(s) - 0.5) : 0); }
-    else { const d0 = hash(s * 1.9) > 0.5 ? 1 : -1; p.turn += 0.22 * d0; p.look += 0.35 * d0; p.hd += -0.05 * d0; }   // never dead-front symmetric
+    const hl = c.from && (c.k ?? 1) < 1 ? headLeadFactors(c.k ?? 1) : {eye: 1, head: 1, body: 1};
+    if (g !== null) { p.look = lerp(p.look, g, hl.eye); p.turn = lerp(p.turn, 0.55 * g, hl.head); p.hd += -0.13 * g * hl.head + (c.gaze === 'cam' ? 0.05 * (hash(s) - 0.5) : 0); }
+    else { const d0 = hash(s * 1.9) > 0.5 ? 1 : -1; p.turn += 0.22 * d0; p.look += 0.35 * d0; p.hd += -0.05 * d0; }
   }
   if (c.look !== undefined) p.look = c.look;
   if (c.turn !== undefined) p.turn = c.turn;
@@ -363,24 +413,24 @@ const tintOf = (m: THREE.MeshBasicMaterial, k: string) => { const far = k.endsWi
 export function setCharTint(c: THREE.Color) { TINT.copy(c); mats.forEach((m, k) => tintOf(m, k)); }
 /** FACE-AGENT: head + hat cards get the per-frame face light (faceLight.ts): head-centred texture frame, head radii, hat brim */
 const BRIM: Record<string, {y: number; R: number}> = {fedora: {y: 0.58, R: 1.42}, boater: {y: 0.58, R: 1.34}, cap: {y: 0.36, R: 1.28}, cloche: {y: 0.32, R: 1.15}};
-function faceDims(p: PartTex): FaceDims | null {
-  const m = /^(head|hat):([a-z0-9]+):(front|side|back)(\|inkM)?$/.exec(p.key); if (!m) return null;   // v17: mirrored rigs (|inkM) get the face light too
-  const who = m[2] as Who, L = LOOKS[who], k = L.headK ?? 1, S = SHAPES[who];
+function faceDims(p: PartTex, customLook?: Partial<Look>, customShape?: Partial<Shape>): FaceDims | null {
+  const m = /^(head|hat):([a-z0-9]+)(?:#[^:]+)?:(front|side|back)(\|inkM)?$/.exec(p.key); if (!m) return null;   // v17: mirrored & variant rigs get face light
+  const who = m[2] as Who, L = resolveLook(who, customLook), k = L.headK ?? 1, S = resolveShape(who, customShape);
   const brim = m[1] === 'head' && L.hat && m[3] !== 'back' ? BRIM[L.hat] : undefined;
   return {w: p.w, h: p.h, ax: p.ax, ay: p.ay, rx: SK.RX * k * S.w, ry: SK.RY * k * S.h, kind: m[1] as 'head' | 'hat', brim};
 }
-function mat(p: PartTex, far = false) {
+function mat(p: PartTex, far = false, customLook?: Partial<Look>, customShape?: Partial<Shape>) {
   const k = p.key + (far ? '#far' : ''); let m = mats.get(k);
   if (!m) {
-    const fd = faceDims(p);   // FACE-AGENT
+    const fd = faceDims(p, customLook, customShape);   // FACE-AGENT
     m = fd ? faceMaterial(p.tex, fd, !isFace(k)) as unknown as THREE.MeshBasicMaterial
       : new THREE.MeshBasicMaterial({map: p.tex, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, toneMapped: !isFace(k)});   // FACES: toneMapped off -> no tone-map grey on white faces
     tintOf(m, k); mats.set(k, m);
   }
   return m;
 }
-const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: number; sy?: number; far?: boolean}> = ({p, x = 0, y = 0, z = 0, sx = 1, sy = 1, far}) =>
-  <mesh geometry={unit} material={mat(p, far)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} />;
+const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: number; sy?: number; far?: boolean; cl?: Partial<Look>; cs?: Partial<Shape>}> = ({p, x = 0, y = 0, z = 0, sx = 1, sy = 1, far, cl, cs}) =>
+  <mesh geometry={unit} material={mat(p, far, cl, cs)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} />;
 const IF: React.FC<{t: InkFill; sy?: number; far?: boolean; z?: number}> = ({t, sy = 1, far, z = 0}) => <><Part p={t.ink} sy={sy} far={far} z={z} /><Part p={t.fill} sy={sy} far={far} z={z + 0.0015} /></>;
 
 const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: number; head: number}> = {
@@ -390,7 +440,7 @@ const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: nu
 };
 
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
-  const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
+  const L = resolveLook(c.who, c.customLook), S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
   // ---- view from motion relative to the camera: across = side view (facing the way it moves), toward = front, away = back
   let view: View = c.view && c.view !== 'auto' ? c.view : 'front', dir = c.dir ?? 1;
@@ -401,7 +451,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
     if (c.dir === undefined) dir = vx >= 0 ? 1 : -1;
   }
   if (view !== 'side' && c.dir === undefined) dir = 1;
-  const p = computePose(c, f, view, dir, cam);
+  const p = computePose(c, f, view, dir, cam, vel);
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = ZT[view];
   setInkFlip(dir);   // LINE-AGENT: mirrored rigs (dir < 0) get textures whose heavy ink side stays at the screen lower-right
   // ---- textures (cached)
@@ -436,7 +486,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   };
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX], hipx = side ? [-0.012, 0.012] : [-SK.HX, SK.HX];
   const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
-  const hat = hatTex(c.who, view);
+  const hat = hatTex(c.who, view, c.customLook, c.customShape, c.variant);
   const drip = (f * 0.004) % 0.09;
   const el = (   // LINE-AGENT: built while setInkFlip(dir) is active, then reset
     <group position={c.p} rotation={[0, yaw, 0]}>
@@ -446,20 +496,20 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           {leg(p.lL, sg, hipx[0], Z.lL, side)}
           {leg(p.lR, 1, hipx[1], Z.lR, false)}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
-            <Part p={bodyTex(c.who, view)} z={Z.body} sy={p.tsy} />
+            <Part p={bodyTex(c.who, view, c.customLook, c.customShape, c.variant)} z={Z.body} sy={p.tsy} />
             {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false)}
             {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]}>
-                <Part p={headTex(c.who, view)} />
+                <Part p={headTex(c.who, view, c.customLook, c.customShape, c.variant)} cl={c.customLook} cs={c.customShape} />
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
                 {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
                   <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
                   <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
                   <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} />
-                  <Part p={accTex(c.who)} z={0.002} />
+                  <Part p={accTex(c.who, c.customLook, c.variant)} z={0.002} />
                 </group>}
-                {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} />}
+                {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} cl={c.customLook} cs={c.customShape} />}
                 {p.sweat > 0.5 && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}
               </group>
             </group>

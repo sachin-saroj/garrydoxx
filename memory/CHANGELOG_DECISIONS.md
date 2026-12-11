@@ -72,3 +72,15 @@
 ## Shorts Strategy & Retention
 - `[SUPERSEDED]` 2026-12-08: v7.1 Calibrated via RVFhBvIajwo + live telemetry: 22-34s LOV
 - `[ACTIVE]` 2026-12-08: v7.2 User-Locked Duration + Pacing: 30-40s target duration (hard cap 42s) so complete stories fit cleanly; pace longer scripts/voice at 1.3x-1.5x pitch-preserving atempo BEFORE timing.py & render; >=100% AVD/LOV via Infinite Loop + >=81% Stayed-to-Watch + notifySubscribers=false + 100% Hinglish + Broad/TV focus.
+
+## Production Engine & Workflow
+- `[SUPERSEDED]` 2026-12-10: GarryDox v6.2 Blender 5.3.0 EEVEE Primary Studio
+- `[ACTIVE]` 2026-12-10: GarryDox v8.0 Director Standard (Blender 5.3 EEVEE + RicksClips clarity staging): motivated eye->weight->reach->grip->surface->release acting, role silhouettes (toque/mustache/apron/rolled cuffs), lived-in hands/feet work zones, matched window/lamp shadows + contact AO, anti-mechanical held deadpan pauses, and mandatory 5-8s normal-speed muted+contact Blender final-look test before full render
+
+## Animated Shorts Studio Visuals
+- `[SUPERSEDED]` 2026-12-10: fixed 22 1930s characters, constant sine-looped limbs, and bare BoxGeometry walls/desks in animated-shorts-studio
+- `[ACTIVE]` 2026-12-10: v8.1 Realistic Motion, Story-Custom Cast & Detailed Pro Surroundings: motion_pro.ts (vel-synced gait, anticipation->strike->hold->settle oneShotHold, phrased talk, headLeadFactors, panicPhone/typeLaptop/facepalm/leanShock/holdDrink); custom_parts.ts (per-story customLook/customShape/variant with hoodie/blazer/kurta/tshirt/pilot/doctor, messy/spiky/fade/ponytail/turban hair, custom skinFace/eyebags/stubble/glassesStyle/earbuds/lanyard); kits/props_pro/RoomPro.tsx + GlbProp.tsx (RoomShell, ParallaxWindow, ProDesk, 8 CC0 GLBs with targetHeight + useThree().advance() redraw)
+
+## GarryDox Studio Pipeline
+- `[SUPERSEDED]` 2026-12-12: v8.0-v8.1 empty cube rooms + 60fps hard-cut renders + Python runtime image swaps
+- `[ACTIVE]` 2026-12-12: v8.2 Blender 5.3 EEVEE 30fps RicksClips Parity Standard: sets_pro.py pre-dressed rooms + anim_utils.py continuous traveling camera/idle life/native face-plane swaps + chintu_rig.py silhouette details (Verified: still_pct 49.6%->17.2%, hard_cuts 18->2, beats/min 36.3->52.2)

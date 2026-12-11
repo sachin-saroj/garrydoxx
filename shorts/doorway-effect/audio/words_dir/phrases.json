@@ -1,0 +1,155 @@
+{
+ "duration": 37.990396,
+ "fps": 60,
+ "frames": 2279,
+ "frames30": 1140,
+ "source": "whisper+base+script",
+ "segments": [
+  [
+   0.0,
+   7.892229
+  ],
+  [
+   8.012917,
+   10.298833
+  ],
+  [
+   10.458417,
+   13.633
+  ],
+  [
+   13.768792,
+   17.999958
+  ],
+  [
+   18.324104,
+   25.075979
+  ],
+  [
+   25.23725,
+   37.990396
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Main yahan lene KYA aaya tha?!",
+   "s": 0.0,
+   "e": 1.251
+  },
+  {
+   "text": "Kitchen mein aate hi tumhara bhi dimaag BLANK hota hai na?!",
+   "s": 1.251,
+   "e": 3.909
+  },
+  {
+   "text": "Haath mein khali bottle hai,",
+   "s": 3.909,
+   "e": 5.004
+  },
+  {
+   "text": "par memory card FORMAT!",
+   "s": 5.004,
+   "e": 6.098
+  },
+  {
+   "text": "Phir wapas bedroom jaate hi,",
+   "s": 6.098,
+   "e": 7.349
+  },
+  {
+   "text": "DING!",
+   "s": 7.349,
+   "e": 7.505
+  },
+  {
+   "text": "Oh,",
+   "s": 7.505,
+   "e": 7.662
+  },
+  {
+   "text": "paani peena tha!",
+   "s": 7.662,
+   "e": 8.444
+  },
+  {
+   "text": "Aisa badam na khaane se nahi hota!",
+   "s": 8.444,
+   "e": 10.32
+  },
+  {
+   "text": "University of Notre Dame ne VR aur real rooms mein ek test kiya,",
+   "s": 10.32,
+   "e": 13.64
+  },
+  {
+   "text": "same distance bina darwaze ke chale toh sab yaad raha,",
+   "s": 13.64,
+   "e": 16.549
+  },
+  {
+   "text": "par DARWAZA cross karte hi log bhool gaye!",
+   "s": 16.549,
+   "e": 18.401
+  },
+  {
+   "text": "Scientists ise kehte hain,",
+   "s": 18.401,
+   "e": 19.58
+  },
+  {
+   "text": "The Doorway Effect!",
+   "s": 19.58,
+   "e": 20.38
+  },
+  {
+   "text": "Dimaag life ko movie nahi,",
+   "s": 20.38,
+   "e": 21.671
+  },
+  {
+   "text": "har kamre ko naya browser TAB samajhta hai.",
+   "s": 21.671,
+   "e": 23.608
+  },
+  {
+   "text": "Jaise hi darwaza paar karo,",
+   "s": 23.608,
+   "e": 25.06
+  },
+  {
+   "text": "brain ka clerk pichhli file CLOSE karke lock kar deta hai,",
+   "s": 25.06,
+   "e": 27.72
+  },
+  {
+   "text": "taaki naye room ki RAM khali ho!",
+   "s": 27.72,
+   "e": 29.16
+  },
+  {
+   "text": "Agli baar kuch bhool jao toh sir pe haath mat maaro,",
+   "s": 29.16,
+   "e": 31.24
+  },
+  {
+   "text": "bas pichhle kamre mein ek kadam wapas rakho,",
+   "s": 31.24,
+   "e": 33.32
+  },
+  {
+   "text": "yaad turant RELOAD hogi!",
+   "s": 33.32,
+   "e": 34.44
+  },
+  {
+   "text": "Save karo,",
+   "s": 34.44,
+   "e": 34.92
+  },
+  {
+   "text": "aur bhejo us dost ko jo roz beech kamre mein khade hoke bolta hai!",
+   "s": 34.92,
+   "e": 37.96
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+Wohi booking app mein "ONLY 1 ROOM LEFT — 00:08" dekh ke bina soche ₹5,000 UPI kiya hai? 😳
+
+Incognito kholte hi wahi timer wapas 05:00 se aur 1 room achanak 9 rooms ban jaata hai! Ise kehte hain **False Urgency** — ek classic Dark Pattern jo CCPA 2023 guidelines ke under India mein illegal hai.
+
+Agli baar Pay dabane se pehle:
+1. Incognito tab kholo
+2. Same link reload maaro
+3. Clock phir zero se chale = DEAL NAHI, TRAP HAI!
+
+Save karo aur us dost ko bhejo jo roz sale dekh ke chillata hai! 👇
+
+Music: "Investigations" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+#Shorts #DarkPattern #FalseUrgency #GarryDox #ConsumerAwareness #ScamAlert #OnlineShoppingIndia

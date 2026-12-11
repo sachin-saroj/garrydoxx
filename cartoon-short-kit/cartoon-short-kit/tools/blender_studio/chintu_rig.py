@@ -179,6 +179,26 @@ def _build_tapered_hoodie(name, scene, cloth_mat, ink_mat, show_pocket=True):
     z_pts = [(0.0, surface_y_at(0.0, zv, 0.0065), zv) for zv in (0.60, 0.68, 0.78, 0.90, 1.01, 1.095)]
     parts.append(make_poly_tube(f"{name}_Zip", z_pts, 0.0062))
 
+    # Hoodie drawstrings + cream tips (adds RicksClips-grade silhouette linework)
+    cord_mat = make_matte_cel_mat(f"{name}_CordMat", "#f4efe4", lit_weight=0.40)
+    for sx, sname in [(-0.042, "L"), (0.042, "R")]:
+        c_pts = [
+            (sx, surface_y_at(sx, 1.09, 0.010), 1.095),
+            (sx * 1.08, surface_y_at(sx * 1.08, 1.02, 0.011), 1.015),
+            (sx * 1.15, surface_y_at(sx * 1.15, 0.94, 0.012), 0.945),
+        ]
+        cord_ob = make_poly_tube(f"{name}_Cord_{sname}", c_pts, 0.0055)
+        cord_ob.data.materials[0] = cord_mat
+        add_ink_hull(cord_ob, 0.0032)
+        parts.append(cord_ob)
+
+    # Bottom hem rib seam line
+    hem_pts = []
+    for i in range(25):
+        ang = (i / 24.0) * math.pi * 2
+        hem_pts.append((math.cos(ang) * 0.196, math.sin(ang) * 0.146, 0.595))
+    parts.append(make_poly_tube(f"{name}_HemSeam", hem_pts, 0.0055))
+
     if show_pocket:
         pk_corners = [(-0.088, 0.755), (0.088, 0.755), (0.106, 0.630), (-0.106, 0.630), (-0.088, 0.755)]
         pk_pts = []
@@ -325,6 +345,14 @@ def _build_limbs(name, arm_obj, arm_data, bind_to_bone, ink_mat, hand_mat):
                 v.co.x = tail.x + v.co.x * 0.86; v.co.y = tail.y - 0.028 + v.co.y * 1.55; v.co.z = tail.z + v.co.z * 0.56
             bpy.ops.object.shade_smooth(); shoe.data.materials.append(shoe_mat); bind_to_bone(shoe, b2)
 
+            # White sneaker sole trim for RicksClips-style foot readability
+            sole_mat = make_matte_cel_mat(f"{name}_SoleMat", "#f5f2ea", lit_weight=0.35)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.038, depth=0.012, location=(0, 0, 0))
+            sole = bpy.context.active_object; sole.name = f"{name}_Sole_{b2}"
+            for v in sole.data.vertices:
+                v.co.x = tail.x + v.co.x * 0.92; v.co.y = tail.y - 0.028 + v.co.y * 1.58; v.co.z = tail.z - 0.016 + v.co.z
+            bpy.ops.object.shade_smooth(); sole.data.materials.append(sole_mat); add_ink_hull(sole, 0.003); bind_to_bone(sole, b2)
+
     build_noodle("Thigh.L", "Shin.L", 0.020, -1, False)
     build_noodle("Thigh.R", "Shin.R", 0.020,  1, False)
     build_noodle("UArm.L",  "FArm.L", 0.0185, -1, True)
@@ -354,7 +382,7 @@ def _build_face_decal(name, img_path, y_depth_func, z_center, bind_to_bone):
     face_mat.surface_render_method = "DITHERED"
     face_p.data.materials.append(face_mat)
     bind_to_bone(face_p, "Head")
-    return img_node
+    return img_node, face_mat, face_p
 
 def build_chintu_v2(scene, name="Chintu", shirt_hex="#268682", hat_style="swept",
                     hat_col=None, faces_dir=None, crepe_dir=None, with_anim_face=False):
@@ -410,12 +438,12 @@ def build_chintu_v2(scene, name="Chintu", shirt_hex="#268682", hat_style="swept"
         bpy.ops.object.shade_smooth(); tuft.data.materials.append(hair_mat); add_ink_hull(tuft, 0.005); bind_to_bone(tuft, "Head")
 
     fn = "skeptical_closed.png" if with_anim_face else "bg_calm.png"
-    img_node = _build_face_decal(name, os.path.join(faces_dir, fn), lambda fx, fz: -0.260 + (fx**2 + fz**2)*1.02, 1.36, bind_to_bone)
+    img_node, face_mat, face_obj = _build_face_decal(name, os.path.join(faces_dir, fn), lambda fx, fz: -0.260 + (fx**2 + fz**2)*1.02, 1.36, bind_to_bone)
     _build_limbs(name, arm_obj, arm_data, bind_to_bone, ink_mat, mitten_mat)
-    return {"root": root, "arm": arm_obj, "pb": pb, "face_img": img_node, "bind": bind_to_bone}
+    return {"root": root, "arm": arm_obj, "pb": pb, "face_img": img_node, "face_mat": face_mat, "face_obj": face_obj, "bind": bind_to_bone}
 
-def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=None, crepe_dir=None):
-    """Build stylized Garry Capybara mascot matching GarryDox channel identity (cocoa snout, rounded ears, deadpan glasses)."""
+def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=None, crepe_dir=None, role="casual"):
+    """Build stylized Garry Capybara mascot matching GarryDox channel identity (cocoa snout, rounded ears, deadpan glasses, optional bowtie/buttons)."""
     root, arm_obj, arm_data, pb, bind_to_bone = _create_base_armature(scene, name)
     ink_mat = get_or_make_ink_mat("#281814")
     cloth_mat = make_cloth_cel_mat(f"{name}_Vest", shirt_hex, crepe_dir, lit_weight=0.58)
@@ -424,6 +452,22 @@ def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=
 
     for part in _build_tapered_hoodie(name, scene, cloth_mat, ink_mat):
         bind_to_bone(part, "Pelvis")
+
+    # Crisp bowtie + vest buttons for Garry's iconic silhouette
+    tie_hex = "#e05b3c" if role == "clerk" else "#1f7a74"
+    tie_mat = make_matte_cel_mat(f"{name}_TieMat", tie_hex, lit_weight=0.45)
+    btn_mat = make_matte_cel_mat(f"{name}_BtnMat", "#f5d77a", lit_weight=0.40)
+    for sx, sname in [(-0.032, "L"), (0.032, "R")]:
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.026, depth=0.038, location=(sx, -0.098, 1.045), rotation=(0, math.radians(90 if sx < 0 else -90), 0))
+        bw = bpy.context.active_object; bw.name = f"{name}_Bow_{sname}"
+        bw.scale = (0.65, 0.55, 1.0); bpy.ops.object.transform_apply(scale=True)
+        bw.data.materials.append(tie_mat); add_ink_hull(bw, 0.0035); bind_to_bone(bw, "Pelvis")
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.014, location=(0, -0.104, 1.045))
+    bk = bpy.context.active_object; bk.name = f"{name}_BowKnot"; bk.data.materials.append(tie_mat); add_ink_hull(bk, 0.003); bind_to_bone(bk, "Pelvis")
+    for bi, bz in enumerate((0.92, 0.80, 0.68)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=8, radius=0.011, location=(0.028, -0.150 if bz < 0.85 else -0.132, bz))
+        bt = bpy.context.active_object; bt.name = f"{name}_Btn_{bi}"; bt.scale = (1.0, 0.45, 1.0)
+        bt.data.materials.append(btn_mat); add_ink_hull(bt, 0.0028); bind_to_bone(bt, "Pelvis")
 
     # Elongated Boxy Capybara Head (flatter crown, prominent forward snout -Y)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=36, ring_count=24, radius=0.255, location=(0, 0, 0))
@@ -453,7 +497,7 @@ def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=
         bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
         bpy.ops.object.shade_smooth(); ear.data.materials.append(fur_mat); add_ink_hull(ear, 0.006); bind_to_bone(ear, "Head")
 
-    img_node = _build_face_decal(name, os.path.join(faces_dir, "garry_deadpan.png"), lambda fx, fz: -0.448 + (fx**2 * 0.65 + fz**2 * 0.85), 1.34, bind_to_bone)
+    img_node, face_mat, face_obj = _build_face_decal(name, os.path.join(faces_dir, "garry_deadpan.png"), lambda fx, fz: -0.448 + (fx**2 * 0.65 + fz**2 * 0.85), 1.34, bind_to_bone)
     _build_limbs(name, arm_obj, arm_data, bind_to_bone, ink_mat, paw_mat)
-    return {"root": root, "arm": arm_obj, "pb": pb, "face_img": img_node, "bind": bind_to_bone}
+    return {"root": root, "arm": arm_obj, "pb": pb, "face_img": img_node, "face_mat": face_mat, "face_obj": face_obj, "bind": bind_to_bone}
 

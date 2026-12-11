@@ -1,0 +1,61 @@
+========================================================================
+ELEVENLABS VOICEOVER KIT — VIDEO #22 ("FALSE URGENCY TIMER TRAP")
+========================================================================
+Recommended Model Settings:
+- ElevenLabs v3 (supports emotion tags) OR Multilingual v2 (use Copy B/C below without tags!)
+- Stability: 45% (0.45)  |  Similarity Boost: 78% (0.78)
+- Style Exaggeration: 38% (0.38)  |  Speaker Boost: ON
+- Generation Speed: 1.0x (record clean normal human cadence; we will tune 1.3x pitch-preserved atempo + silence compaction in FFmpeg!)
+
+------------------------------------------------------------------------
+OPTION 1 (RECOMMENDED): ELEVENLABS MULTILINGUAL v2 / v3 (Devanagari Hindi + English Mix — BEST Indian Accent Lock, Zero English Drift on "ek / das / nau")
+------------------------------------------------------------------------
+Copy-paste this exact block into ElevenLabs Multilingual v2 (NO spoken tag glitches):
+
+सिर्फ़ एक रूम बचा है — और टाइमर... दस सेकंड में ख़त्म!
+चिंटू ने काँपते हाथों से, पाँच हज़ार यूपीआई ठोक दिए!
+...
+पर गैरी ने बगल में, सेम लिंक, इनकॉग्निटो पे खोली —
+वही ज़ीरो टाइमर, वापस पाँच मिनट पे चालू!
+और ओनली वन लेफ़्ट... अचानक नौ रूम्स बन गया!
+इसे कहते हैं... फ़ॉल्स अर्जेंसी.
+लाल घड़ी देख के, दिमाग़ प्राइस कम्पेयर करना बंद कर देता है.
+...
+और बड़ा शॉक? दो हज़ार तेईस से इंडिया में ऐसे टाइमर्स... इल्लीगल हैं!
+अगली बार पे दबाने से पहले, इनकॉग्निटो खोलो... पेज रीलोड मारो.
+अगर क्लॉक फिर ज़ीरो से चले — तो डील नहीं... ट्रैप है!
+हैक सेव करो, और उस दोस्त को भेजो जो रोज़ चिल्लाता है...
+
+------------------------------------------------------------------------
+OPTION 2: ELEVEN v3 ALPHA (WITH EMOTION TAGS — Roman Phonetic + Natural Deadpan Comedy)
+------------------------------------------------------------------------
+Only use this block if you select the Eleven v3 (Alpha) model which reads [brackets] as emotion cues:
+
+[panicked] Sirf ek room bacha hai — aur timer das second mein khatam!
+[rushed] Chintu ne kaanpte haathon se paanch hazaar U-P-I thok diye!
+[pause] [smug] Par Garry ne bagal mein same link incognito pe kholi —
+[surprised] Wahi zero timer wapas paanch minute pe chalu!
+Aur "Only One Left" — achanak nau rooms ban gaya!
+[deadpan] Ise kehte hain... false urgency.
+Laal ghadi dekh ke dimaag price compare karna band kar deta hai.
+[pause] [serious] Aur bada shock? Do hazaar teiss se India mein aise timers... illegal hain!
+[helpful] Agali baar Pay dabane se pehle incognito kholo, page reload maaro.
+Agar clock phir zero se chale — toh deal nahi... trap hai!
+[playful] Hack save karo, aur us dost ko bhejo jo roz chillata hai...
+
+------------------------------------------------------------------------
+OPTION 3: CLEAN ROMAN HINGLISH (Multilingual v2 — Zero Bracket Tags)
+------------------------------------------------------------------------
+Sirf ek room bacha hai — aur timer... das second mein khatam!
+Chintu ne kaanpte haathon se, paanch hazaar U-P-I thok diye!
+...
+Par Garry ne bagal mein, same link, incognito pe kholi —
+wahi zero timer, wapas paanch minute pe chalu!
+Aur "Only One Left"... achanak nau rooms ban gaya!
+Ise kehte hain... False Urgency.
+Laal ghadi dekh ke, dimaag price compare karna band kar deta hai.
+...
+Aur bada shock? Do hazaar teiss se India mein aise timers... illegal hain!
+Agali baar Pay dabane se pehle, incognito kholo... page reload maaro.
+Agar clock phir zero se chale — toh deal nahi... trap hai!
+Hack save karo, aur us dost ko bhejo jo roz chillata hai...

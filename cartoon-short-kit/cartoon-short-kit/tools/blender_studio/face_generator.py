@@ -17,6 +17,9 @@ def _save_chintu_face(out_dir, name, expr="calm", blink=False, look_x=0.0, look_
     if expr == "skeptical":
         d.line([(ex1 - 48, ey - 76), (ex1 + 40, ey - 64)], fill=INK, width=24)
         d.line([(ex2 - 40, ey - 96), (ex2 + 48, ey - 114)], fill=INK, width=24)
+    elif expr == "happy":
+        d.line([(ex1 - 48, ey - 104), (ex1 + 40, ey - 114)], fill=INK, width=22)
+        d.line([(ex2 - 40, ey - 114), (ex2 + 48, ey - 104)], fill=INK, width=22)
     elif expr in ("wide_shock", "sweat_panic"):
         d.line([(ex1 - 50, ey - 102), (ex1 + 40, ey - 130)], fill=INK, width=24)
         d.line([(ex2 - 40, ey - 130), (ex2 + 50, ey - 102)], fill=INK, width=24)
@@ -70,6 +73,8 @@ def _save_chintu_face(out_dir, name, expr="calm", blink=False, look_x=0.0, look_
         d.arc([mx - 38, my - 26, mx + 38, my + 24], 15, 165, fill=INK, width=18)
     elif expr == "skeptical":
         d.line([(mx - 46, my + 12), (mx + 46, my + 2)], fill=INK, width=20)
+    elif expr == "happy":
+        d.chord([mx - 58, my - 26, mx + 58, my + 48], 0, 180, fill=(255, 255, 255, 255), outline=INK, width=18)
     else:
         d.arc([mx - 46, my - 32, mx + 46, my + 26], 15, 165, fill=INK, width=20)
 
@@ -142,6 +147,8 @@ def ensure_faces(out_dir):
     _save_chintu_face(out_dir, "sweat_talk1",      "sweat_panic", False, 0.0, 0.12, 1)
     _save_chintu_face(out_dir, "sweat_talk2",      "sweat_panic", False, 0.0, 0.12, 2)
     _save_chintu_face(out_dir, "bg_calm",          "calm",      False, 0.0, 0.0, 0)
+    _save_chintu_face(out_dir, "bg_happy",         "happy",     False, 0.0, -0.05, 0)
+    _save_chintu_face(out_dir, "happy_talk1",      "happy",     False, 0.0, -0.05, 1)
 
     _save_garry_face(out_dir, "garry_deadpan", "deadpan", True, 0)
     _save_garry_face(out_dir, "garry_smirk",   "smirk",   True, 0)

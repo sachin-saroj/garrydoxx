@@ -10,7 +10,9 @@ def _h2l(h):
     def s2l(c): return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
     return (s2l(r), s2l(g), s2l(b), 1.0)
 
-def setup_eevee_scene(fps=30, total_frames=240, taa_samples=16, motion_blur=True, exposure=-0.08):
+def setup_eevee_scene(fps=30, total_frames=240, taa_samples=24, motion_blur=True,
+                      exposure=-0.04, sat_boost=1.18, warm_lift=(1.03, 1.00, 0.96),
+                      world_hex="#8da4bd", world_energy=0.68):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
@@ -20,14 +22,14 @@ def setup_eevee_scene(fps=30, total_frames=240, taa_samples=16, motion_blur=True
     scene.render.fps = fps
     scene.frame_start = 0
     scene.frame_end = total_frames - 1
-    scene.render.use_persistent_data = True
+    scene.render.use_persistent_data = False
     scene.render.image_settings.file_format = "PNG"
 
     scene.eevee.taa_render_samples = taa_samples
     scene.eevee.use_shadows = True
     scene.eevee.use_raytracing = False
     scene.render.use_motion_blur = motion_blur
-    scene.render.motion_blur_shutter = 0.34
+    scene.render.motion_blur_shutter = 0.28
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.look = "None"
     scene.view_settings.exposure = exposure
@@ -36,7 +38,7 @@ def setup_eevee_scene(fps=30, total_frames=240, taa_samples=16, motion_blur=True
     scene.world = world; world.use_nodes = True
     wn = world.node_tree.nodes; wl = world.node_tree.links; wn.clear()
     w_out = wn.new("ShaderNodeOutputWorld"); w_bg = wn.new("ShaderNodeBackground")
-    w_bg.inputs[0].default_value = _h2l("#7e8ea3"); w_bg.inputs[1].default_value = 0.56
+    w_bg.inputs[0].default_value = _h2l(world_hex); w_bg.inputs[1].default_value = world_energy
     wl.new(w_bg.outputs[0], w_out.inputs[0])
 
     scene.use_nodes = True
@@ -44,10 +46,20 @@ def setup_eevee_scene(fps=30, total_frames=240, taa_samples=16, motion_blur=True
     if nt is not None:
         nt.nodes.clear()
         rl = nt.nodes.new("CompositorNodeRLayers")
+        # Subtle RicksClips-calibrated warmth + colourfulness punch
+        cb = nt.nodes.new("CompositorNodeColorBalance")
+        cb.correction_method = "LIFT_GAMMA_GAIN"
+        cb.lift = (0.985, 0.992, 1.015)   # cool subtle shadows
+        cb.gamma = (1.015, 1.000, 0.975)  # warm midtones (Cr+)
+        cb.gain = warm_lift
+        hsv = nt.nodes.new("CompositorNodeHueSat")
+        hsv.inputs["Saturation"].default_value = sat_boost
         gl = nt.nodes.new("CompositorNodeGlare")
-        gl.glare_type = "FOG_GLOW"; gl.quality = "MEDIUM"; gl.threshold = 1.25; gl.size = 6; gl.mix = -0.60
+        gl.glare_type = "FOG_GLOW"; gl.quality = "MEDIUM"; gl.threshold = 1.28; gl.size = 6; gl.mix = -0.68
         co = nt.nodes.new("CompositorNodeComposite")
-        nt.links.new(rl.outputs["Image"], gl.inputs["Image"])
+        nt.links.new(rl.outputs["Image"], cb.inputs["Image"])
+        nt.links.new(cb.outputs["Image"], hsv.inputs["Image"])
+        nt.links.new(hsv.outputs["Image"], gl.inputs["Image"])
         nt.links.new(gl.outputs["Image"], co.inputs["Image"])
     return scene
 
@@ -152,28 +164,50 @@ def animate_walk_cycle(rig, f_start, f_end, y_travel, step_len=0.44, step_h=0.11
         phase += 1
 
 def setup_multi_face_swaps(faces_dir, schedules_by_rig):
-    """Switch face decals cleanly for multiple rigs (`[(rig, [(frame, filename), ...]), ...]`)."""
-    imgs = {}
-    parsed = []
+    """Switch face decals natively via per-expression plane visibility keyframes (`100% EEVEE-safe`)."""
+    sc = bpy.context.scene
     for rig, sched in schedules_by_rig:
-        for _, fn in sched:
-            if fn not in imgs:
-                p = os.path.join(faces_dir, fn)
-                if os.path.exists(p): imgs[fn] = bpy.data.images.load(p, check_existing=True)
-        parsed.append((rig["face_img"], sorted(sched, key=lambda x: x[0])))
+        beats = sorted([(bf, fn if fn.lower().endswith(".png") else f"{fn}.png") for bf, fn in sched], key=lambda x: x[0])
+        base_obj = rig.get("face_obj")
+        if base_obj is None:
+            continue
+        unique_fns = []
+        for _, fn in beats:
+            if fn not in unique_fns:
+                unique_fns.append(fn)
 
-    def on_frame(sc):
-        f = sc.frame_current
-        for img_node, beats in parsed:
-            chosen = beats[0][1]
-            for bf, fn in beats:
-                if f >= bf: chosen = fn
-                else: break
-            if chosen in imgs and img_node.image != imgs[chosen]:
-                img_node.image = imgs[chosen]
+        # Build one dedicated face mesh/material per unique expression (keeps Armature binding intact)
+        expr_objs = {}
+        for idx, fn in enumerate(unique_fns):
+            p = os.path.join(faces_dir, fn)
+            if not os.path.exists(p):
+                continue
+            if idx == 0:
+                ob = base_obj
+                mat = rig["face_mat"]
+                rig["face_img"].image = bpy.data.images.load(p, check_existing=True)
+            else:
+                ob = base_obj.copy()
+                ob.data = base_obj.data.copy()
+                ob.name = f"{base_obj.name}_{fn[:-4]}"
+                sc.collection.objects.link(ob)
+                mat = rig["face_mat"].copy()
+                mat.name = f"{rig['face_mat'].name}_{fn[:-4]}"
+                for nd in mat.node_tree.nodes:
+                    if nd.type == "TEX_IMAGE":
+                        nd.image = bpy.data.images.load(p, check_existing=True)
+                ob.data.materials[0] = mat
+            expr_objs[fn] = ob
 
-    bpy.app.handlers.frame_change_pre.clear()
-    bpy.app.handlers.frame_change_pre.append(on_frame)
+        # Keyframe exact visibility transitions along timeline
+        for bi, (bf, active_fn) in enumerate(beats):
+            kf_frame = bf
+            for fn, ob in expr_objs.items():
+                vis = (fn == active_fn)
+                ob.hide_render = not vis
+                ob.hide_viewport = not vis
+                ob.keyframe_insert("hide_render", frame=kf_frame)
+                ob.keyframe_insert("hide_viewport", frame=kf_frame)
 
 def cam_key(cam, cam_t, cam_d, f, c_pos, t_pos, lens=40.0, interp="BEZIER"):
     cam.location = c_pos; cam.keyframe_insert("location", frame=f)
@@ -183,5 +217,88 @@ def cam_key(cam, cam_t, cam_d, f, c_pos, t_pos, lens=40.0, interp="BEZIER"):
         if ob.animation_data and ob.animation_data.action:
             for fc in iter_fcurves(ob.animation_data.action):
                 for kf in fc.keyframe_points:
-                    if abs(kf.co.x - f) < 0.01: kf.interpolation = interp
+                    if abs(kf.co.x - f) < 0.01:
+                        kf.interpolation = interp
+                        if interp == "BEZIER":
+                            kf.handle_left_type = "AUTO_CLAMPED"
+                            kf.handle_right_type = "AUTO_CLAMPED"
+
+def add_idle_life(rig, f_start, f_end, step=15, bob_amp=0.014, sway_deg=2.4, hand_drift=0.024,
+                  base_pelvis=(0, 0, 0), base_head=(0, 0, 0),
+                  base_handL=None, base_handR=None, base_footL=(0, 0, 0), base_footR=(0, 0, 0)):
+    """Inject continuous organic breathing, head micro-bob, and loose REST hand drift (`kills dead static frames`)."""
+    pb = rig["pb"]
+    f = f_start
+    idx = 0
+    while f <= f_end:
+        t = min(f_end, f)
+        ph = idx * 1.15
+        bob = math.sin(ph) * bob_amp
+        sway = math.sin(ph * 0.65) * sway_deg
+        hbob = math.cos(ph * 0.9) * 2.2
+        pel = pb["Pelvis"]; pel.rotation_mode = "XYZ"
+        pel.location = (base_pelvis[0] + math.sin(ph * 0.5) * 0.008, base_pelvis[1], base_pelvis[2] + bob)
+        pel.rotation_euler = (math.radians(sway * 0.35), math.radians(sway), 0)
+        pel.keyframe_insert("location", frame=t); pel.keyframe_insert("rotation_euler", frame=t)
+
+        sp = pb["Spine"]; sp.rotation_mode = "XYZ"
+        sp.rotation_euler = (math.radians(math.sin(ph) * 1.6), math.radians(-sway * 0.5), 0)
+        sp.keyframe_insert("rotation_euler", frame=t)
+
+        hd = pb["Head"]; hd.rotation_mode = "XYZ"
+        hd.rotation_euler = (
+            math.radians(base_head[0] + hbob),
+            math.radians(base_head[1] + math.sin(ph * 0.45) * 2.5),
+            math.radians(base_head[2] + math.cos(ph * 0.55) * 2.8),
+        )
+        hd.keyframe_insert("rotation_euler", frame=t)
+
+        if base_handL is not None:
+            hl = pb["IK_Hand.L"]
+            hl.location = (base_handL[0], base_handL[1] + math.sin(ph) * hand_drift * 0.5, base_handL[2] + math.cos(ph) * hand_drift)
+            hl.keyframe_insert("location", frame=t)
+        if base_handR is not None:
+            hr = pb["IK_Hand.R"]
+            hr.location = (base_handR[0], base_handR[1] - math.sin(ph) * hand_drift * 0.5, base_handR[2] - math.cos(ph) * hand_drift)
+            hr.keyframe_insert("location", frame=t)
+
+        for bname, bval in (("IK_Foot.L", base_footL), ("IK_Foot.R", base_footR)):
+            fb = pb[bname]; fb.location = bval; fb.keyframe_insert("location", frame=t)
+
+        if f == f_end: break
+        f = min(f_end, f + step)
+        idx += 1
+
+def add_camera_kicks_and_drift(cam, cam_t, f_start, f_end, kick_frames=(), step=12, drift_xy=0.032, drift_z=0.018):
+    """Apply subtle continuous handheld camera breath + crisp KICK impact shakes (`RicksClips flow`)."""
+    # Sample existing curve values before overriding keys
+    sc = bpy.context.scene
+    sampled = []
+    f = f_start
+    while f <= f_end:
+        t = min(f_end, f)
+        sc.frame_set(t)
+        sampled.append((t, cam.location.copy(), cam_t.location.copy()))
+        if f == f_end: break
+        f = min(f_end, f + step)
+
+    for idx, (t, cp, tp) in enumerate(sampled):
+        ph = idx * 0.95
+        dx = math.sin(ph) * drift_xy
+        dy = math.cos(ph * 0.72) * (drift_xy * 0.65)
+        dz = math.sin(ph * 1.15) * drift_z
+        cam.location = (cp.x + dx, cp.y + dy, cp.z + dz)
+        cam_t.location = (tp.x + dx * 0.35, tp.y, tp.z + dz * 0.45)
+        cam.keyframe_insert("location", frame=t)
+        cam_t.keyframe_insert("location", frame=t)
+
+    for kf_f in kick_frames:
+        for off, ax, az in [(0, 0.045, -0.055), (3, -0.035, 0.040), (6, 0.015, -0.018), (9, 0.0, 0.0)]:
+            tf = min(f_end, max(f_start, kf_f + off))
+            sc.frame_set(tf)
+            cp = cam.location.copy(); tp = cam_t.location.copy()
+            cam.location = (cp.x + ax, cp.y, cp.z + az)
+            cam_t.location = (tp.x + ax * 0.5, tp.y, tp.z + az * 0.5)
+            cam.keyframe_insert("location", frame=tf); cam_t.keyframe_insert("location", frame=tf)
+
 
