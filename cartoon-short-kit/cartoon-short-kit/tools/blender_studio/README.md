@@ -45,3 +45,19 @@ and open up for the witnesses. Change the example timings to match the narration
 
 The examples are animation tests. For production, adjust resolution, samples, shot timing
 and sound in the episode build. Keep old renders separate from the new frame sequence.
+
+## Outdoor benchmark and shared directing tools
+
+Run preview_market.ps1 from the studio directory in PowerShell. Supply a fresh -Output folder. Inspect its ten test frames, then repeat with the same -Output and -Motion for the reviewed scene. The second command resumes completed JPEG frames tied to that scene revision. Use a new folder after scene edits. Blender 5.3, Python with Pillow and FFmpeg are required.
+
+    ./preview_market.ps1 -Output "$env:TEMP/GarryOutdoor01"
+    ./preview_market.ps1 -Output "$env:TEMP/GarryOutdoor01" -Motion
+
+Market.mp4 is 360 frames at 576 x 1024, 30 fps. Market.blend is packed with the faces and defaults to 432 x 768 proof settings. The renderer overrides these to the reference resolution. Sound is a separate original synthesized cue mixed during export. No external art or prior episode caches are required.
+
+- Use cast_shape after costume and before face swaps, once at rest. Height scales the full actor. Build and taper change torso geometry. Test accessory fit and planned stride speed.
+- perform takes explicit physical beats. Positive pitch means look up. Gaze is a local angle in degrees. Key the weight transfer before the hand accelerates. Offset secondary reactions.
+- socket reads evaluated wrist tails plus a world offset, or a head-local point. transfer bakes free flight under constant gravity between ordered support intervals. Keep launch velocity plausible and inspect intersections. It does not simulate grip fingers or collisions.
+- verify_transfer checks support positions and projected prop radius across visible intervals. Split checks around cutaways. Zero support error means an attachment followed the authored point, not that surfaces touched perfectly.
+- portrait_camera takes frame, position, focus point and focal length. Use adjacent keys for intentional cuts. contact_pool adds a stylized supplement to real shadows on level floors only.
+- market and Batch provide seeded outdoor staging and grouped geometry. Adapt to the setting rather than repeating the same architecture. Use motion_compare.py with Python, NumPy and FFmpeg to compare equal 12-second openings. Supply a new CSV path followed by the clips. Median luma change includes camera and lighting. Quiet intervals use at least 15 consecutive deltas below 2 at 144 x 256 excluding rows 142 through 214. Neither measure scores acting or smoothness.

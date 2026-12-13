@@ -42,3 +42,7 @@ Use the shared blender_studio functions in the story build script. Choose the ch
 - dress_location(scene, location, origin) adds shelf details for tea_stall, home, cafe or records. Build the room and working surfaces separately. Check reach, scale, cast shadows, and a clear route for feet. Use story-specific foreground, action and distant layers.
 - For level travel use walk_world with enough time for the distance. Run check_stance(scene, rig, first, last) after all keys. Use seated_pose with local seat height. Leave gaps between idle ranges for look_beat and deliberate gestures. Schedule face swaps on perception and reaction.
 - For a grip use hold_prop and check_contact through the visible hold. Inspect the rendered wrist, prop, eyes and eyeline as occlusion is not measured. Follow the action with the camera. Review a short vertical motion test at normal speed and inspect the contact frames before committing to a long render. Use fresh frame folders when rebuilding an older story.
+
+### Physical performance and outdoor shots
+
+For new Blender episodes use the reusable direction.py APIs where relevant. Inspect the studio README and market_test.py. Choose independent height, torso, gaze and activity per cast member. Block hands against actual props and verify transitions on the evaluated rig. Review camera height, silhouettes, occlusion, environment depth, background reactions and the quietest second at playback speed. Keep the market example separate from the episode. Never force constant motion to hit a metric.
