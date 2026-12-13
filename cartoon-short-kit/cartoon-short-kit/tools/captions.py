@@ -67,6 +67,8 @@ def main() -> int:
     ap.add_argument("--marginv", type=int, default=520)
     ap.add_argument("--lead-ms", type=int, default=65, help="Show captions ~2 frames early (ms) for snappier sync")
     ap.add_argument("--no-pop", action="store_true")
+    ap.add_argument("--hook-banner", default="", help="Optional Layer-1 top-safe On-Screen Text Hook banner (0-2.4s)")
+    ap.add_argument("--hook-sec", type=float, default=2.4, help="Duration in seconds for --hook-banner (default: 2.4)")
     args = ap.parse_args()
 
     if not os.path.exists(args.words_json):
@@ -88,6 +90,13 @@ def main() -> int:
     if chunks:
         chunks[-1]["e"] = max(chunks[-1]["e"], chunks[-1]["s"] + 0.25)
 
+    hook_text = (args.hook_banner or "").strip()
+    hook_style = (
+        f"Style: HookBanner,{args.font},64,&H0000D7FF,&H000000FF,&H000A0C12,&HC810141C,-1,0,0,0,100,100,0,0,3,18,0,8,60,60,190,1\n"
+        if hook_text
+        else ""
+    )
+
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -98,11 +107,16 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,{args.font},{args.size},&H00FFFFFF,&H000000FF,&H000D0D0D,&H90000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,{args.marginv},1
-
+{hook_style}
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = [header]
+    if hook_text:
+        hook_dur = max(0.5, args.hook_sec)
+        safe_hook = hook_text.replace("\\", "\\\\").replace("{", "").replace("}", "").replace("\n", "\\N")
+        banner_anim = r"{\fad(80,140)\fscx92\fscy92\t(0,95,\fscx100\fscy100)}"
+        lines.append(f"Dialogue: 1,{ass_time(0.0)},{ass_time(hook_dur)},HookBanner,,0,0,0,,{banner_anim}{safe_hook}")
     for c in chunks:
         txt = format_line(c["tokens"], pop=not args.no_pop)
         lines.append(f"Dialogue: 0,{ass_time(c['s'])},{ass_time(c['e'])},Default,,0,0,0,,{txt}")

@@ -6,6 +6,7 @@ client_secret*.json
 
 # Heavy local render caches & exported media
 shorts/*/frames/
+shorts/*/frames_prev/
 shorts/*/frames_v2/
 shorts/*/frames_blender/
 shorts/*/stills/

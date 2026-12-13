@@ -1,7 +1,7 @@
 # GarryDox (@garrydox) — Rolling Active State
 
-- **Last Updated:** `2026-12-12 00:13 IST`
-- **Current Focus:** Video #22 Doorway Effect (BmOHRWpLfKU) uploaded & scheduled for 2026-12-14 19:30 IST
+- **Last Updated:** `2026-12-13 10:44 IST`
+- **Current Focus:** Video #24 Menu Pain of Paying rendered & QA verified (final-shots/24-Why-Cafes-Hide-Rupee-Sign.mp4, 37.87s @ 1080x1920 30fps, -14.0 LUFS, Kallaway --hook-banner)
 - **Pending Actions:**
-  - Monitor #20 (Dec 12 19:00), #21 (Dec 13 19:00), #22 (Dec 14 19:30) post-publish comment sync & 24h retention
-- **Immediate Next Task:** Pick next Broad/TV-friendly Pillar 1/2/3 topic via check-topic & build in v8.2 sets_pro Blender studio
+  - Monitor #20/#21/#22/#23 post-publish retention + upload #24
+- **Immediate Next Task:** Upload & schedule Video #24 on YT Shorts (--no-notify-subscribers) & IG Reels using YOUTUBE_KIT.md

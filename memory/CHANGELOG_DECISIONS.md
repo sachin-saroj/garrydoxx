@@ -84,3 +84,11 @@
 ## GarryDox Studio Pipeline
 - `[SUPERSEDED]` 2026-12-12: v8.0-v8.1 empty cube rooms + 60fps hard-cut renders + Python runtime image swaps
 - `[ACTIVE]` 2026-12-12: v8.2 Blender 5.3 EEVEE 30fps RicksClips Parity Standard: sets_pro.py pre-dressed rooms + anim_utils.py continuous traveling camera/idle life/native face-plane swaps + chintu_rig.py silhouette details (Verified: still_pct 49.6%->17.2%, hard_cuts 18->2, beats/min 36.3->52.2)
+
+## Hooks
+- `[SUPERSEDED]` 2026-12-12: Mandatory 0-1.5s Anti-Swipe Dopamine Gate
+- `[ACTIVE]` 2026-12-12: v8.3 Kallaway Desire-Hook + Anti-Swipe Gate: Auto-reject empty Info/Quiz Hooks. Every 0-2s opener MUST fuse a Desired Outcome (Start->End win or urgent trap) + Relatable Character (Tum/Chintu/Third-Party) + Nonobvious Framework in Hinglish alongside 40-60% MCU framing and 0.05s SFX.
+
+## Hooks & Storytelling
+- `[SUPERSEDED]` 2026-12-12: v8.3 Kallaway Desire-Hook + Anti-Swipe Gate
+- `[ACTIVE]` 2026-12-12: v8.4 Kallaway Full System: 3-Layer Hook Alignment (#1 On-Screen Text Banner via captions.py --hook-banner + #2 Spoken + #3 Visual), Desire Hook (Outcome+Character), 4-Step Dopamine Loop (Stakes->Big Question->Headfake->Rehook), Dance of Par(But)/Isliye(Therefore), Eyes-Closed Power Word Gate, and Caption Watch-Time Loop (readable script in IG/YT description).
