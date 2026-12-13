@@ -118,6 +118,26 @@ class TestPipelineTools(unittest.TestCase):
         self.assertGreater(d_res["shadow_pct"], 95.0)
         self.assertTrue(45.0 <= b_res["L_mean"] <= 62.0)
 
+    def test_qa_gates_per_second_motion_and_dead_hold_detection(self):
+        # 1) Static background + flashing boxes inside caption band (y=60%..79%) MUST still fail dead-hold gate!
+        static_cap = np.full((91, 160, 90), 80.0, dtype=np.float32)
+        for f in range(91):
+            static_cap[f, 102:118, 20:70] = 240.0 if (f % 4 < 2) else 10.0
+        res_static = qa_gates.profile_per_second_motion(static_cap, analysis_fps=30.0)
+        self.assertEqual(res_static["flat_secs_pct"], 100.0)
+        self.assertEqual(res_static["max_dead_run_s"], 3)
+        self.assertEqual(res_static["flat_seconds"], [0, 1, 2])
+
+        # 2) Active camera pan across striped background outside caption band -> zero flat seconds
+        moving = np.zeros((91, 160, 90), dtype=np.float32)
+        for f in range(91):
+            xs = (np.arange(90) + f * 6) % 24
+            moving[f, :, :] = np.where(xs < 12, 200.0, 40.0)[None, :]
+        res_mov = qa_gates.profile_per_second_motion(moving, analysis_fps=30.0)
+        self.assertEqual(res_mov["flat_secs_pct"], 0.0)
+        self.assertEqual(res_mov["max_dead_run_s"], 0)
+        self.assertGreater(res_mov["motion_median_1s"], 10.0)
+
     def test_catalog_assets_on_disk(self):
         cat = json.load(open(KIT_ROOT / "assets" / "catalog.json", encoding="utf-8"))
         for grp, paths in cat["models"].items():

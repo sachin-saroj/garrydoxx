@@ -84,6 +84,36 @@ def decode_video_frames(path: str, ff: str, w: int, h: int, target_fps: int = 30
     return np.frombuffer(p.stdout, np.uint8).reshape(-1, h, w, 3)
 
 
+def profile_per_second_motion(gray: np.ndarray, analysis_fps: float = 30.0, dead_limit: float = 3.0) -> dict:
+    """Measure per-second 1-frame grayscale motion density & dead holds (caption band excluded)."""
+    n, h, _ = gray.shape
+    if n < 2:
+        return {"motion_median_1s": 0.0, "flat_secs_pct": 0.0, "max_dead_run_s": 0, "flat_seconds": []}
+    cap_y0, cap_y1 = int(h * 0.60), int(h * 0.79)
+    mask = np.ones(h, dtype=bool)
+    mask[cap_y0:cap_y1] = False
+    roi = gray[:, mask, :]
+    diffs = np.abs(roi[1:] - roi[:-1]).mean(axis=(1, 2))
+    step = max(1, int(round(analysis_fps)))
+    n_secs = len(diffs) // step
+    buckets = [float(diffs[k * step:(k + 1) * step].mean()) for k in range(n_secs)]
+    if n_secs == 0 or (len(diffs) - n_secs * step) >= step // 2:
+        buckets.append(float(diffs[n_secs * step:].mean()))
+    secs = np.array(buckets)
+
+    flat = secs < dead_limit
+    best = cur = 0
+    for is_flat in flat:
+        cur = cur + 1 if is_flat else 0
+        best = max(best, cur)
+    return {
+        "motion_median_1s": round(float(np.median(secs)), 2),
+        "flat_secs_pct": round(float(flat.mean() * 100.0), 1),
+        "max_dead_run_s": int(best),
+        "flat_seconds": [int(k) for k, f in enumerate(flat) if f],
+    }
+
+
 def check_flicker_and_pacing(rgb_30fps: np.ndarray, video_path: str, ff: str, analysis_fps: float = 30.0) -> dict:
     n = len(rgb_30fps)
     dur = n / analysis_fps
@@ -128,6 +158,8 @@ def check_flicker_and_pacing(rgb_30fps: np.ndarray, video_path: str, ff: str, an
     early_end = min(n, max(2, int(analysis_fps * 0.5)))
     hook_early_0_5s = float(np.abs(sub[1:early_end] - sub[:early_end - 1]).mean()) if early_end > 1 else 0.0
 
+    mot_1s = profile_per_second_motion(gray, analysis_fps=analysis_fps)
+
     return {
         "duration_s": round(dur, 2),
         "flicker_spikes": int(len(bad)),
@@ -138,6 +170,7 @@ def check_flicker_and_pacing(rgb_30fps: np.ndarray, video_path: str, ff: str, an
         "still_pct": round(float((ds[beat_k:] < 8.0).mean() * 100.0) if n > beat_k else 0.0, 1),
         "fast_pct": round(float((ds[beat_k:] > 35.0).mean() * 100.0) if n > beat_k else 0.0, 1),
         "hard_cuts": hard_cuts,
+        **mot_1s,
     }
 
 
@@ -272,6 +305,8 @@ def cmd_measure(args) -> int:
             ("0-2s Hook Motion", f"{report.get('hook_motion_0_2s', 0)}", ">= 16.0 (exp. visual metric)", "OK" if report.get("hook_motion_0_2s", 0) >= 16.0 else "LOW VISUAL DELTA"),
             ("Camera Beats/min", f"{report['beats_per_min']}", "45 - 62 bpm", "OK" if 36 <= report["beats_per_min"] <= 68 else "CHECK PACING"),
             ("Still / Fast %", f"{report['still_pct']}% / {report['fast_pct']}%", "Still <=28% Fast <=38%", pace_st),
+            ("1s Motion Med", f"{report['motion_median_1s']}", ">= 5.5 (refs 6.5-9.9)", "OK" if report["motion_median_1s"] >= 5.5 else "LOW ENERGY"),
+            ("Flat Secs / Hold", f"{report['flat_secs_pct']}% / max {report['max_dead_run_s']}s", "<= 20% / max <= 3s", "OK" if (report["flat_secs_pct"] <= 20.0 and report["max_dead_run_s"] <= 3) else f"DEAD HOLD at {report['flat_seconds'][:8]}"),
             ("Hard Cuts", f"{report['hard_cuts']}", "0 - 2", "OK" if report["hard_cuts"] <= 3 else "PREFER DISSOLVES"),
             ("Flicker Stride", f"{report['flicker_stride']}", "None (0 tab errors)", "FAIL_STRIDE" if report["flicker_stride"] else f"OK ({report['flicker_spikes']} spikes)"),
         ])
@@ -291,6 +326,13 @@ def cmd_measure(args) -> int:
     if report.get("flicker_stride"):
         print("\nERROR: GPU tab-stride flicker pattern detected! Re-render flagged spans at lower concurrency.", file=sys.stderr)
         return 3
+    if getattr(args, "strict_motion", False) and (
+        report.get("motion_median_1s", 99.0) < 5.5
+        or report.get("flat_secs_pct", 0.0) > 20.0
+        or report.get("max_dead_run_s", 0) > 3
+    ):
+        print(f"\nERROR: Dead-hold / low motion QC gate failed (flat seconds: {report.get('flat_seconds', [])}).", file=sys.stderr)
+        return 4
     return 0
 
 
@@ -309,6 +351,7 @@ def main() -> int:
     p_mea.add_argument("--mood", choices=["auto", "bright", "interior", "storm", "night"], default="auto")
     p_mea.add_argument("--ffmpeg", default="ffmpeg")
     p_mea.add_argument("--json", default=None)
+    p_mea.add_argument("--strict-motion", action="store_true", help="Exit non-zero if 1s motion median < 5.5, flat > 20%, or dead hold > 3s")
 
     args = ap.parse_args()
     if args.cmd == "preflight":
