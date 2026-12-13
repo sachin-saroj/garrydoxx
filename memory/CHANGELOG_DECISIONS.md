@@ -92,3 +92,7 @@
 ## Hooks & Storytelling
 - `[SUPERSEDED]` 2026-12-12: v8.3 Kallaway Desire-Hook + Anti-Swipe Gate
 - `[ACTIVE]` 2026-12-12: v8.4 Kallaway Full System: 3-Layer Hook Alignment (#1 On-Screen Text Banner via captions.py --hook-banner + #2 Spoken + #3 Visual), Desire Hook (Outcome+Character), 4-Step Dopamine Loop (Stakes->Big Question->Headfake->Rehook), Dance of Par(But)/Isliye(Therefore), Eyes-Closed Power Word Gate, and Caption Watch-Time Loop (readable script in IG/YT description).
+
+## GarryDoxx Blender production master
+- `[SUPERSEDED]` 2026-12-13: Forced 30-40s duration, 42s cap, accelerated narration and mandatory board or banner templates.
+- `[ACTIVE]` 2026-12-13: Apply both GarryDoxx rules in .agents/rules for every video. Preserve supplied timing, use story-specific acting and environments, and review a corrected motion preview before full rendering unless waived or already approved.

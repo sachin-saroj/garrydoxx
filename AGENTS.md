@@ -1,5 +1,13 @@
 # GarryDox (`@garrydox`, formerly `SideNote`) — Workspace Agent Rules (Anti-Amnesia Protocol)
 
+For every GarryDoxx video task, including resumed work, read and apply both parts of the permanent production master before planning or rendering. If a rule appears only as a summary, open the full file from the repository root.
+
+- [Blender, casting, acting and environments](.agents/rules/01-garrydoxx-animation.md)
+- [Story, voice, preview approval, quality and delivery](.agents/rules/02-garrydoxx-production.md)
+
+Current explicit user directions take priority. Apply these rules to video work only. They supersede conflicting older video defaults in memory, skills and examples. Loading this workspace does not authorize publication or a new production.
+
+
 1. **MANDATORY STEP 0 (Every Session / Post-Compaction):**
    Before proposing topics, writing scripts, editing code, or giving strategy advice, ALWAYS run:
    ```powershell
@@ -12,7 +20,7 @@
    - **Niche:** Animated Edutainment — Behavioral & Design Explainers (*"The Unseen Logic"*).
    - **3 Pillars Only:** (1) Dark UX, Corporate & Money Traps | (2) Everyday Design & Invisible Physics | (3) Human Mind Flaws & Genius Loopholes.
    - **Blacklist:** NO romantic/sad war-love stories, NO fake ghosts/horror, NO celebrity gossip, NO generic "Top 5 facts" lists.
-   - **Duration & Formula (v7.2 Calibrated):** Tight **`30–40s`** target (`~100–145` Hinglish words; agar story detailed/badi ho toh script/voice ko **`1.3x–1.5x`** pace karke `30–40s` ke andar fit karo via pitch-preserving `atempo`, hard ceiling `42s`) targeting **`>= 100%` AVD/LOV** via Infinite Loop bridge (`closing line -> Frame 0`) → `0.0–1.5s` Visual+Audio Shock (**`>= 81%` Stayed-to-Watch**, kill `0.9–1.8s` drop) → Broad relatable daily stakes (TV + Mobile clear) → `notifySubscribers=false` for Shorts cold-feed push → `--twist-drop` → Named Concept Board Reveal. Keep 100% Hinglish on `@garrydoxx` (India velocity -> YPP) — never mix US English + Hindi inside the same Short.
+   - **Production defaults:** Use natural Hinglish, preserve supplied narration at its original timing and build the timeline to fit the story. Use a clear opening with relatable stakes. Review a corrected 6–10 second motion preview before full rendering unless the user has approved or waived that step. Prior pacing, fixed duration, forced board and banner templates yield to the production master.
    - **Mandatory Production Skills:** Always apply `sidenote-story-engine` (`c:\Users\Asus\.agents\skills\sidenote-story-engine\SKILL.md`) for Scripting/Hooks/Vocal/Packaging AND `garrydox-director-qa` (`c:\Users\Asus\.agents\skills\garrydox-director-qa\SKILL.md`) for v5.0 Pre-Flight Logic, Look-Dev Stills, Lighting Calibration (`CIE L* 48-56`), and `qa_gates.py` checks.
 
 3. **Anti-Duplicate Topic Gate:**
