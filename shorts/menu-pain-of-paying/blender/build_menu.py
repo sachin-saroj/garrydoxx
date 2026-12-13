@@ -60,7 +60,7 @@ def _key_vis(obj, frame, visible=True):
         ob.keyframe_insert("hide_viewport", frame=frame)
 
 
-def build_scene():
+def build_scene(*, performance=True):
     ensure_custom_faces(FACES_DIR)
     scene = setup_eevee_scene(
         fps=FPS,
@@ -364,6 +364,9 @@ def build_scene():
         kick_frames=(36, 290, 565, 676, 806, 980, 1042),
         step=10, drift_xy=0.036, drift_z=0.020,
     )
+    if performance:
+        from cafe_performance import direct
+        direct(scene, cafe_refs, chintu, garry, waiter, cam_t)
     return scene
 
 
@@ -399,8 +402,11 @@ def render_animation(scene, frames_dir, width=1080, height=1920, samples=20, ste
 
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    sc = build_scene()
-    if "--stills" in argv:
+    sc = build_scene(performance="--legacy" not in argv or "--performance" in argv)
+    if "--performance" in argv:
+        from cafe_performance import export
+        export(sc, SHORT_DIR, argv)
+    elif "--stills" in argv:
         render_stills(sc, os.path.join(SHORT_DIR, "stills"))
     elif "--preview" in argv:
         render_animation(sc, os.path.join(SHORT_DIR, "frames_prev"), width=540, height=960, samples=10, step=2)

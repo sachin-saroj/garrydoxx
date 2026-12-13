@@ -38,7 +38,7 @@ from blender_studio import (
     set_fcurve_interp,
     pose_key,
     key_root,
-    animate_walk_cycle,
+    walk_world, check_stance, costume, dress_location,
     setup_multi_face_swaps,
     cam_key,
     add_idle_life,
@@ -52,25 +52,6 @@ from blender_studio import (
 
 FPS = 30
 TOTAL_FRAMES = 1140  # 38.0s @ 30fps (matches mix.wav 37.98s)
-
-
-def _walk_world(rig, f_start, f_end, p_start, p_end, rot_z_deg, step_len=0.40, stride_frames=12):
-    """Move rig root smoothly from p_start to p_end while running matching gait pose keys."""
-    r = rig["root"]
-    dist = math.hypot(p_end[0] - p_start[0], p_end[1] - p_start[1])
-    r.location = p_start
-    r.rotation_euler = (0, 0, math.radians(rot_z_deg))
-    r.keyframe_insert("location", frame=f_start)
-    r.keyframe_insert("rotation_euler", frame=f_start)
-    r.location = p_end
-    r.rotation_euler = (0, 0, math.radians(rot_z_deg))
-    r.keyframe_insert("location", frame=f_end)
-    r.keyframe_insert("rotation_euler", frame=f_end)
-    if r.animation_data and r.animation_data.action:
-        set_fcurve_interp(r.animation_data.action, "LINEAR")
-
-    # Local Y leg/arm cycle without shifting Pelvis linearly (root handles world travel)
-    animate_walk_cycle(rig, f_start, f_end, y_travel=0.0, step_len=step_len, step_h=0.10, stride_frames=stride_frames)
 
 
 def _key_vis(obj, frame, visible=True):
@@ -151,6 +132,9 @@ def build_scene():
     mini_b = build_chintu_v2(scene, "MiniB", shirt_hex="#eb5757", hat_style="cap", hat_col="#c93b2b", faces_dir=FACES_DIR, crepe_dir=CREPE_DIR)
     mini_b["root"].scale = (0.24, 0.24, 0.24)
 
+    costume(scene, garry_clerk, "clerk")
+    costume(scene, mini_a, "student")
+    dress_location(scene, "home", (-1.74, -.12, 0))
     bulb_a = build_thought_bulb(scene, "BulbA", loc=(0, 0, 2.10))
     bulb_a.parent = mini_a["root"]; bulb_a.scale = (1.6, 1.6, 1.6)
     bulb_b = build_thought_bulb(scene, "BulbB", loc=(0, 0, 2.10))
@@ -198,7 +182,7 @@ def build_scene():
 
     # --- BEAT 2 (f 117..255 | 3.9-8.5s): Turns & Walks Back Through Doorway into Bedroom -> DING! ---
     key_root(chintu, 117, (-0.05, -2.05, 0.0), 10.0, "BEZIER")
-    _walk_world(chintu, 126, 210, (-0.05, -2.05, 0.0), (0.0, 1.15, 0.0), rot_z_deg=165.0, stride_frames=12)
+    walk_world(chintu, 126, 210, (-0.05, -2.05, 0.0), (0.0, 1.15, 0.0), rot_z_deg=165.0, stride_frames=12, carry={"R": (.10,-.30,.29)})
     # Turn smoothly toward camera in Bedroom at DING (f 220 = 7.35s)
     key_root(chintu, 210, (0.0, 1.15, 0.0), 165.0, "BEZIER")
     key_root(chintu, 224, (0.0, 1.15, 0.0), 15.0, "BEZIER")
@@ -222,8 +206,8 @@ def build_scene():
 
     # Mini-Chintus walk along Track B FRONT (y = -0.34, passes doorway at x = 18.05) & Track A BACK (y = -0.02)
     # Facing +X -> rot_z_deg = 90.0 (since -Y rotated +90 around Z points +X!)
-    _walk_world(mini_b, 290, 520, (17.52, -0.34, 0.85), (18.48, -0.34, 0.85), rot_z_deg=90.0, step_len=0.35, stride_frames=14)
-    _walk_world(mini_a, 290, 520, (17.52, -0.02, 0.85), (18.48, -0.02, 0.85), rot_z_deg=90.0, step_len=0.35, stride_frames=14)
+    walk_world(mini_b, 290, 520, (17.52, -0.34, 0.85), (18.48, -0.34, 0.85), rot_z_deg=90.0, step_len=0.35, stride_frames=14)
+    walk_world(mini_a, 290, 520, (17.52, -0.02, 0.85), (18.48, -0.02, 0.85), rot_z_deg=90.0, step_len=0.35, stride_frames=14)
     # Mini-A keeps lightbulb; Mini-B crosses doorway around f=430 -> lightbulb pops OFF at f=445!
     _key_vis(bulb_a, 255, True)
     _key_vis(bulb_b, 255, True)
@@ -278,12 +262,12 @@ def build_scene():
     reload_ring.scale = (0.2, 0.2, 1.0); reload_ring.keyframe_insert("scale", frame=950)
     reload_ring.scale = (1.1, 1.1, 1.0); reload_ring.keyframe_insert("scale", frame=990)
 
-    _walk_world(chintu, 945, 1020, (0.38, 0.55, 0.0), (0.25, -0.75, 0.0), rot_z_deg=12.0, stride_frames=12)
+    walk_world(chintu, 945, 1020, (0.38, 0.55, 0.0), (0.25, -0.75, 0.0), rot_z_deg=12.0, stride_frames=12)
     _key_vis(chintu_bulb, 1005, True)
     chintu_bulb.scale = (1.1, 1.1, 1.1); chintu_bulb.keyframe_insert("scale", frame=1015)
 
     # Walk cheerfully back to Fridge Hook pose (matches Frame 0!)
-    _walk_world(chintu, 1030, 1110, (0.25, -0.75, 0.0), (-0.05, -2.05, 0.0), rot_z_deg=10.0, stride_frames=12)
+    walk_world(chintu, 1030, 1110, (0.25, -0.75, 0.0), (-0.05, -2.05, 0.0), rot_z_deg=10.0, stride_frames=12)
     _key_vis(chintu_bulb, 1095, False)
     _key_vis(reload_ring, 1060, False)
     add_idle_life(
@@ -291,7 +275,7 @@ def build_scene():
         base_head=(4, -4, 0), base_handL=(-0.22, -0.14, 0.16), base_handR=(0.14, -0.32, 0.30),
     )
     # Garry walks clearly separated on the LEFT & deadpan-points at Chintu
-    _walk_world(garry, 975, 1095, (-0.48, 0.55, 0.0), (-0.88, -1.35, 0.0), rot_z_deg=-25.0, stride_frames=14)
+    walk_world(garry, 975, 1095, (-0.48, 0.55, 0.0), (-0.88, -1.35, 0.0), rot_z_deg=-25.0, stride_frames=14)
     pose_key(garry, 1110, handR=(0.24, -0.36, 0.44))
     pose_key(garry, 1139, handR=(0.24, -0.36, 0.44))
 
@@ -357,7 +341,7 @@ def build_scene():
     cam_key(cam, cam_t, cam_d, 0,   (-0.42, -3.65, 1.38), (0.15, -1.75, 1.24), lens=32.0, interp="BEZIER")
     cam_key(cam, cam_t, cam_d, 48,  (-0.28, -3.35, 1.40), (0.10, -1.80, 1.26), lens=34.0, interp="BEZIER")
     cam_key(cam, cam_t, cam_d, 114, (-0.55, -3.50, 1.36), (0.05, -1.65, 1.20), lens=30.0, interp="BEZIER")
-    cam_key(cam, cam_t, cam_d, 165, (-0.58, -1.65, 1.34), (0.00, -0.25, 1.18), lens=28.0, interp="BEZIER")
+    cam_key(cam, cam_t, cam_d, 165, (-0.60, -2.76, 1.19), (0.00, -0.35, .87), lens=26.0, interp="BEZIER")
     cam_key(cam, cam_t, cam_d, 215, (-0.72, -0.55, 1.36), (-0.10, 1.35, 1.24), lens=28.0, interp="BEZIER")
     cam_key(cam, cam_t, cam_d, 254, (-0.65, -0.35, 1.40), (-0.10, 1.35, 1.34), lens=32.0, interp="BEZIER")
 
@@ -392,6 +376,7 @@ def build_scene():
         kick_frames=(220, 445, 568, 756, 812, 1005),
         step=12, drift_xy=0.036, drift_z=0.020,
     )
+    print("Walk stance errors (m)", check_stance(scene, chintu, 126, 210))
     return scene
 
 

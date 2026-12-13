@@ -469,35 +469,74 @@ def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=
         bt = bpy.context.active_object; bt.name = f"{name}_Btn_{bi}"; bt.scale = (1.0, 0.45, 1.0)
         bt.data.materials.append(btn_mat); add_ink_hull(bt, 0.0028); bind_to_bone(bt, "Pelvis")
 
-    # Elongated Boxy Capybara Head (flatter crown, prominent forward snout -Y)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=36, ring_count=24, radius=0.255, location=(0, 0, 0))
-    head = bpy.context.active_object; head.name = f"{name}_Head"
-    for v in head.data.vertices:
-        v.co.x *= 1.02
-        if v.co.y < 0:
-            # Extend forward into a boxy capybara snout, especially lower-mid face
-            snout_w = 1.48 if v.co.z < 0.05 else 1.18
-            v.co.y = v.co.y * snout_w - 0.055
-        else:
-            v.co.y *= 1.08
-        # Flatten top crown slightly like a real capybara skull
-        z_scaled = v.co.z * 0.88
-        if z_scaled > 0.16:
-            z_scaled = 0.16 + (z_scaled - 0.16) * 0.45
-        v.co.z = 1.36 + z_scaled
-    bpy.ops.object.shade_smooth(); head.data.materials.append(fur_mat); add_ink_hull(head, 0.0085)
-    bind_to_bone(head, "Head")
+    # Broad skull and an independently modelled blunt muzzle. All in head rest space.
+    def sculpt(label, center, radii, mat, power=1, outline=.004):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=28, radius=1)
+        part = bpy.context.object
+        part.name = name + "_" + label
+        for v in part.data.vertices:
+            for i, c in enumerate(v.co.copy()):
+                v.co[i] = center[i] + radii[i] * math.copysign(abs(c)**power,c)
+        part.data.materials.append(mat)
+        bpy.ops.object.shade_smooth()
+        if outline:
+            add_ink_hull(part, outline)
+        bind_to_bone(part, "Head")
 
-    # Prominent Rounded Capybara Ears (clearly readable in front & 3/4 silhouettes)
-    for sgn, ename in [(-1, "L"), (1, "R")]:
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=12, radius=0.068, location=(sgn*0.21, 0.02, 1.56))
-        ear = bpy.context.active_object; ear.name = f"{name}_Ear_{ename}"
-        ear.scale = (0.78, 0.55, 1.18)
-        ear.rotation_euler = (0.0, sgn * math.radians(-18), 0.0)
-        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-        bpy.ops.object.shade_smooth(); ear.data.materials.append(fur_mat); add_ink_hull(ear, 0.006); bind_to_bone(ear, "Head")
+    cocoa = make_matte_cel_mat(name+"_Cocoa", "#71432f", lit_weight=.58)
+    caramel = make_matte_cel_mat(name+"_Caramel", "#bb8358", lit_weight=.60)
+    sculpt("Head",(0,0,1.36),(.267,.285,.218),fur_mat,.80,.007)
+    sculpt("Muzzle",(0,-.267,1.284),(.193,.209,.112),caramel,.62)
+    sculpt("Nose",(0,-.454,1.342),(.116,.036,.042),cocoa,.67,.002)
+    for side in (-1,1):
+        sculpt("Ear",(side*.216,.08,1.512),(.046,.036,.057),cocoa,.83)
+        sculpt("InnerEar",(side*.216,.049,1.513),(.023,.008,.03),ink_mat,1,0)
+        sculpt("Nostril",(side*.068,-.487,1.351),(.024,.009,.012),ink_mat,.86,0)
+        sculpt("Temple",(side*.124,-.223,1.44),(.012,.075,.006),ink_mat,.75,0)
+        for i in range(3):
+            sculpt("Whisker",(side*(.092+.022*i),-.474+.004*i,1.283+.012*(i%2)),
+                   (.005,.005,.005),cocoa,1,0)
 
-    img_node, face_mat, face_obj = _build_face_decal(name, os.path.join(faces_dir, "garry_deadpan.png"), lambda fx, fz: -0.448 + (fx**2 * 0.65 + fz**2 * 0.85), 1.34, bind_to_bone)
+    # Reuse animated eyes and mouth from existing PNGs without the old flat nose patch.
+    img_node, face_mat, face_obj = _build_face_decal(
+        name, os.path.join(faces_dir,"garry_deadpan.png"),lambda x,z: 0, 1.4, bind_to_bone)
+    mesh = bmesh.new()
+    mesh.from_mesh(face_obj.data)
+    uv = mesh.loops.layers.uv.active
+    for face in list(mesh.faces):
+        row = round((sum(l[uv].uv.y for l in face.loops)/4-.5)*7)
+        if row not in (1, -1):
+            mesh.faces.remove(face)
+            continue
+        for loop in face.loops:
+            top = loop[uv].uv.y > (.6 if row==1 else .4)
+            x = loop.vert.co.x
+            if row == 1:
+                loop[uv].uv.y = 1-(270 if top else 506)/1024
+                loop.vert.co.z = 1.526 if top else 1.403
+                loop.vert.co.y = -.298 + .9*x*x
+            else:
+                loop[uv].uv.y = 1-(606 if top else 752)/1024
+                loop.vert.co.z = 1.31 if top else 1.228
+                loop.vert.co.y = -.482 + .34*x*x
+    mesh.to_mesh(face_obj.data)
+    mesh.free()
+    nodes = face_mat.node_tree.nodes
+    link = face_mat.node_tree.links.new
+    # Suppress the tan patch while retaining dark ink, white eyes and red tongue.
+    diff = nodes.new("ShaderNodeVectorMath")
+    diff.operation = "DISTANCE"
+    diff.inputs[1].default_value = hex_to_linear("#b07e58")[:3]
+    link(img_node.outputs["Color"], diff.inputs[0])
+    mask = nodes.new("ShaderNodeMath")
+    mask.operation = "GREATER_THAN"
+    mask.inputs[1].default_value = .12
+    link(diff.outputs["Value"],mask.inputs[0])
+    alpha = nodes.new("ShaderNodeMath")
+    alpha.operation = "MULTIPLY"
+    link(mask.outputs[0],alpha.inputs[0])
+    link(img_node.outputs["Alpha"],alpha.inputs[1])
+    link(alpha.outputs[0],next(n for n in nodes if n.type=="MIX_SHADER").inputs[0])
     _build_limbs(name, arm_obj, arm_data, bind_to_bone, ink_mat, paw_mat)
     return {"root": root, "arm": arm_obj, "pb": pb, "face_img": img_node, "face_mat": face_mat, "face_obj": face_obj, "bind": bind_to_bone}
 

@@ -52,3 +52,7 @@ from .sets_pro import (
     build_wall_clock,
     build_window_with_sky,
 )
+from .performance import walk_world, look_beat, seated_pose, check_stance, startle
+from .story_design import costume, dress_location
+from .prop_acting import hold_prop, check_contact, lift_and_return
+from .tea_house import tea_house, kulhad, steam

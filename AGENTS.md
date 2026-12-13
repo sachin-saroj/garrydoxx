@@ -25,3 +25,12 @@
    - After rendering/scheduling a video: run `memory_sync.py add-video ...` and update `memory_sync.py set-state ...`.
    - When the user reports YouTube Studio metrics: run `memory_sync.py log-analytics ...`.
    - When changing any rule/architecture: run `memory_sync.py supersede ...` so `[SUPERSEDED]` decisions never return.
+
+## Shared Blender direction for new Shorts
+
+Use the shared blender_studio functions in the story build script. Choose the character's job, intent, prop and reaction before animating. See build_dhaba.py for the traveller, driver and cook, build_doorway_v2.py for walking, and cafe_performance.py for the menu interaction.
+
+- Call costume(scene, rig, role) at rest for driver, cook, traveller, waiter, student or clerk. For other jobs design a new silhouette and appropriate tools in story_design.py. Keep recurring character identity.
+- dress_location(scene, location, origin) adds shelf details for tea_stall, home, cafe or records. Build the room and working surfaces separately. Check reach, scale, cast shadows, and a clear route for feet. Use story-specific foreground, action and distant layers.
+- For level travel use walk_world with enough time for the distance. Run check_stance(scene, rig, first, last) after all keys. Use seated_pose with local seat height. Leave gaps between idle ranges for look_beat and deliberate gestures. Schedule face swaps on perception and reaction.
+- For a grip use hold_prop and check_contact through the visible hold. Inspect the rendered wrist, prop, eyes and eyeline as occlusion is not measured. Follow the action with the camera. Review a short vertical motion test at normal speed and inspect the contact frames before committing to a long render. Use fresh frame folders when rebuilding an older story.

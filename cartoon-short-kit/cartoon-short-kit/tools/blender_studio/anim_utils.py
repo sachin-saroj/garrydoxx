@@ -180,8 +180,8 @@ def setup_multi_face_swaps(faces_dir, schedules_by_rig):
         expr_objs = {}
         for idx, fn in enumerate(unique_fns):
             p = os.path.join(faces_dir, fn)
-            if not os.path.exists(p):
-                continue
+            if not os.path.isfile(p):
+                raise FileNotFoundError(f"Missing expression for {base_obj.name}: {p}")
             if idx == 0:
                 ob = base_obj
                 mat = rig["face_mat"]
@@ -229,11 +229,17 @@ def add_idle_life(rig, f_start, f_end, step=15, bob_amp=0.014, sway_deg=2.4, han
     """Inject continuous organic breathing, head micro-bob, and loose REST hand drift (`kills dead static frames`)."""
     pb = rig["pb"]
     f = f_start
+    if step <= 0:
+        raise ValueError("Idle key interval must be positive")
+    # Reproducible offsets keep an ensemble from breathing in unison.
+    phase = sum((i+1)*ord(c) for i,c in enumerate(rig["arm"].name)) % 101 * math.tau / 101
     idx = 0
     while f <= f_end:
         t = min(f_end, f)
-        ph = idx * 1.15
+        ph = phase + idx * 1.15
         bob = math.sin(ph) * bob_amp
+        if base_pelvis[2] == 0:
+            bob = (bob - abs(bob_amp)) * .5
         sway = math.sin(ph * 0.65) * sway_deg
         hbob = math.cos(ph * 0.9) * 2.2
         pel = pb["Pelvis"]; pel.rotation_mode = "XYZ"

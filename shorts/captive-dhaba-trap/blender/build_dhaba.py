@@ -35,7 +35,7 @@ from blender_studio import (
     set_fcurve_interp,
     pose_key,
     key_root,
-    animate_walk_cycle,
+    costume, dress_location, look_beat, seated_pose,
     setup_multi_face_swaps,
     cam_key,
     add_idle_life,
@@ -60,21 +60,6 @@ def _key_vis(obj, frame, visible=True):
         ob.hide_viewport = not visible
         ob.keyframe_insert("hide_render", frame=frame)
         ob.keyframe_insert("hide_viewport", frame=frame)
-
-
-def _walk_world(rig, f_start, f_end, p_start, p_end, rot_z_deg, step_len=0.36, stride_frames=12):
-    r = rig["root"]
-    r.location = p_start
-    r.rotation_euler = (0, 0, math.radians(rot_z_deg))
-    r.keyframe_insert("location", frame=f_start)
-    r.keyframe_insert("rotation_euler", frame=f_start)
-    r.location = p_end
-    r.rotation_euler = (0, 0, math.radians(rot_z_deg))
-    r.keyframe_insert("location", frame=f_end)
-    r.keyframe_insert("rotation_euler", frame=f_end)
-    if r.animation_data and r.animation_data.action:
-        set_fcurve_interp(r.animation_data.action, "LINEAR")
-    animate_walk_cycle(rig, f_start, f_end, y_travel=0.0, step_len=step_len, step_h=0.10, stride_frames=stride_frames)
 
 
 def build_scene():
@@ -132,6 +117,10 @@ def build_scene():
         faces_dir=FACES_DIR, crepe_dir=CREPE_DIR, with_anim_face=False,
     )
 
+    costume(scene, driver, "driver")
+    costume(scene, owner, "cook")
+    costume(scene, chintu, "traveller")
+    dress_location(scene, "tea_stall", (.48, 2.46, 0))
     # Water Bottle locked to Chintu's right forearm grip (`₹20`)
     bottle = build_paani_bottle(scene, "Chintu_Bottle", scale=1.08)
     cb = bottle.constraints.new("COPY_LOCATION")
@@ -151,18 +140,10 @@ def build_scene():
     key_root(chintu, 0, (0.58, -0.92, 0.0), -18.0, "CONSTANT")
     key_root(garry,  0, (-0.28, -0.78, 0.0), 10.0, "CONSTANT")
     key_root(owner,  0, (1.42, 0.56, 0.0), 8.0, "CONSTANT")
-    key_root(driver, 0, (-1.45, 0.68, 0.0), -16.0, "CONSTANT")
+    key_root(driver, 0, (-1.46, 0.35, 0.0), 12.0, "CONSTANT")
 
     # Driver seated comfortably on woven Khaat (arms outward cleanly — zero jacket clipping!)
-    add_idle_life(
-        driver, 0, 555, step=14, bob_amp=0.014, sway_deg=2.2,
-        base_pelvis=(0, 0.08, -0.14),
-        base_head=(-4, -8, 0),
-        base_handL=(-0.05, -0.22, 0.14),
-        base_handR=(0.04, -0.24, 0.18),
-        base_footL=(-0.05, -0.36, 0.14),
-        base_footR=(0.05, -0.36, 0.14),
-    )
+    seated_pose(driver, 0, 555, seat_height=.435, head=(-4,-8,0))
 
     # Owner behind counter gesturing toward rate board
     add_idle_life(
@@ -173,13 +154,16 @@ def build_scene():
     )
 
     # Chintu f 0..138: Squints confused at bus stop & ₹20 bottle
-    add_idle_life(
-        chintu, 0, 138, step=12, bob_amp=0.018,
-        base_head=(4, -8, 0),
-        base_handL=(-0.05, -0.16, 0.12),
-        base_handR=(0.06, -0.28, 0.26),
-    )
-    # f 139..244: Holds bottle up toward counter in disbelief (`20 wali bottle 40 mein!`)
+    # Lift the attached bottle to inspect its label, then recoil at the price.
+    for frame, wrist, tilt, lean in [
+        (0, (.04,-.18,.12), 6, 2), (18, (.04,-.20,.13), 13, 5),
+        (38, (-.06,-.32,.36), 19, 8), (57, (-.04,-.38,.38), 15, 5),
+        (84, (-.04,-.38,.37), 11, 4), (105, (-.08,-.32,.35), 2, 0),
+        (128, (.04,-.24,.20), -4, -3), (139, (.05,-.33,.34), -9, -7),
+    ]:
+        pose_key(chintu, frame, head_rot=(tilt, 5, 5), spine_rot=(lean,0,0),
+                 handL=(-.05,-.16,.12), handR=wrist)
+
     pose_key(chintu, 155, spine_rot=(-4, -6, 0), head_rot=(-4, -10, 0), handL=(-0.06, -0.18, 0.16), handR=(0.06, -0.34, 0.36))
     add_idle_life(chintu, 165, 244, step=12, bob_amp=0.016, base_head=(-4, -10, 0), base_handL=(-0.06, -0.18, 0.16), base_handR=(0.06, -0.34, 0.36))
 
@@ -192,12 +176,14 @@ def build_scene():
     pose_key(chintu, 447, pelvis_loc=(0, 0, 0.0), spine_rot=(6, 0, 0), head_rot=(0, 0, 0), handL=(-0.05, -0.18, 0.18), handR=(0.05, -0.24, 0.24))
 
     # Garry casual idle f 0..447, then authority pose on Twist Drop (f 448..555)!
-    add_idle_life(
-        garry, 0, 444, step=15, bob_amp=0.012,
-        base_head=(2, 10, 0),
-        base_handL=(-0.05, -0.16, 0.12),
-        base_handR=(0.05, -0.22, 0.18),
-    )
+    look_beat(garry, 42, 50, 58, (12,-14,-9))
+    for first, last in [(0,30), (70,444)]:
+        add_idle_life(
+            garry, first, last, step=15, bob_amp=0.012,
+            base_head=(2, 10, 0),
+            base_handL=(-0.05, -0.16, 0.12),
+            base_handR=(0.05, -0.22, 0.18),
+        )
     pose_key(garry, 452, spine_rot=(-4, 8, 0), head_rot=(-4, 8, 0), handL=(-0.06, -0.18, 0.16), handR=(0.06, -0.32, 0.34))
     add_idle_life(
         garry, 462, 555, step=12, bob_amp=0.015,
@@ -265,12 +251,12 @@ def build_scene():
     key_root(chintu, 880, (0.85, -0.62, 0.0), -18.0, "CONSTANT")
     key_root(garry,  880, (-0.82, -0.62, 0.0), 16.0, "CONSTANT")
     key_root(owner,  880, (1.42, 0.56, 0.0), 8.0, "CONSTANT")
-    key_root(driver, 880, (-1.45, 0.68, 0.0), -16.0, "CONSTANT")
+    key_root(driver, 880, (-1.46, 0.35, 0.0), 12.0, "CONSTANT")
     _key_vis(bottle, 880, True)
 
     add_idle_life(chintu, 880, 1080, step=12, bob_amp=0.016, base_head=(8, -8, 0), base_handL=(-0.05, -0.16, 0.14), base_handR=(0.05, -0.24, 0.24))
     add_idle_life(garry, 880, 1080, step=12, bob_amp=0.014, base_head=(-4, 10, 0), base_handL=(-0.06, -0.18, 0.16), base_handR=(0.06, -0.32, 0.34))
-    add_idle_life(driver, 880, 1126, step=12, bob_amp=0.018, base_pelvis=(0, 0.08, -0.14), base_head=(-6, -8, 0), base_handL=(-0.05, -0.22, 0.14), base_handR=(0.04, -0.24, 0.18), base_footL=(-0.05, -0.36, 0.14), base_footR=(0.05, -0.36, 0.14))
+    seated_pose(driver, 880, 1126, seat_height=.435, head=(-6,-8,0))
     add_idle_life(owner, 880, 1126, step=16, bob_amp=0.012, base_head=(2, -8, 0), base_handL=(-0.04, -0.18, 0.12), base_handR=(0.06, -0.28, 0.24))
 
     # Concept Board Hero Pop at f 942..985!
@@ -294,7 +280,10 @@ def build_scene():
     setup_multi_face_swaps(FACES_DIR, [
         (chintu, [
             (0,    "curious_gaze"),
+            (20,   "blink"),
+            (23,   "curious_gaze"),
             (45,   "skeptical_talk1"),
+            (84,   "skeptical_closed"),
             (115,  "blink"),
             (120,  "curious_gaze"),
             (139,  "sweat_panic"),
@@ -357,7 +346,7 @@ def build_scene():
     cam_key(cam, cam_t, cam_d, 55,  (0.05, -3.45, 1.44),  (0.35, -0.70, 1.28), lens=32.0, interp="BEZIER")
     cam_key(cam, cam_t, cam_d, 138, (0.35, -2.55, 1.36),  (0.72, -0.45, 1.24), lens=34.0, interp="BEZIER")
     cam_key(cam, cam_t, cam_d, 238, (0.65, -2.40, 1.34),  (0.95, -0.40, 1.22), lens=34.0, interp="BEZIER")
-    cam_key(cam, cam_t, cam_d, 275, (-0.55, -2.15, 1.36), (-0.98, 0.45, 0.92), lens=32.0, interp="BEZIER")
+    cam_key(cam, cam_t, cam_d, 275, (-1.18, -2.45, 1.29), (-1.21, 0.45, 0.84), lens=29.0, interp="BEZIER")
     cam_key(cam, cam_t, cam_d, 368, (-0.95, -1.65, 1.28), (-1.15, 0.55, 0.88), lens=34.0, interp="BEZIER")
     cam_key(cam, cam_t, cam_d, 385, (0.15, -2.40, 1.36),  (0.60, -0.82, 1.28), lens=34.0, interp="BEZIER")
     cam_key(cam, cam_t, cam_d, 445, (0.28, -2.25, 1.34),  (0.62, -0.82, 1.28), lens=36.0, interp="BEZIER")
