@@ -156,10 +156,15 @@ def ensure_faces(out_dir):
     _save_garry_face(out_dir, "garry_talk2",   "smirk",   True, 2)
     _save_garry_face(out_dir, "garry_blink",   "blink",   True, 0)
     _save_garry_face(out_dir, "garry_shock",   "shock",   True, 0)
+    if __package__:
+        from .expression_pack import build_expressions
+    else:
+        from expression_pack import build_expressions
+    build_expressions(out_dir)
     return out_dir
 
 if __name__ == "__main__":
     import sys
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.getcwd(), "faces")
     ensure_faces(out)
-    print("Generated 17 high-contrast 1024px face decals ->", out)
+    print("Generated high-contrast 1024px face decals ->", out)

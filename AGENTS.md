@@ -46,3 +46,5 @@ Use the shared blender_studio functions in the story build script. Choose the ch
 ### Physical performance and outdoor shots
 
 For new Blender episodes use the reusable direction.py APIs where relevant. Inspect the studio README and market_test.py. Choose independent height, torso, gaze and activity per cast member. Block hands against actual props and verify transitions on the evaluated rig. Review camera height, silhouettes, occlusion, environment depth, background reactions and the quietest second at playback speed. Keep the market example separate from the episode. Never force constant motion to hit a metric.
+
+For new episodes, read the acting revision section in the studio README. Use the new hand controls, gaze and counter-rotation where the action calls for them. Check actual surface clearance on close props as well as wrist alignment. verify_market.py is a regression test for the market benchmark only. Adapt the checks to the current cast and prop. Preserve the episode preview approval step.

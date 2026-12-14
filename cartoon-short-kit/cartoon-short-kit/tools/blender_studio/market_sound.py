@@ -71,6 +71,11 @@ for i,m in enumerate([69,66,64,62,54,57,62,69,71,74]):
     pluck(272+i*8.4,m,.086,.45)
 for m in [50,62,66,69,74]:
     pluck(350,m,.077,.33)
+# The child's palms meet on the middle frame of each fourteen-frame cycle.
+for frame in (292,306,320,334):
+    rustle(frame,.074,.21,.64)
+    rustle(frame+.35,.09,.105,.26)
+    note(frame,595,.05,.052,6,-182)
 peak=max(abs(x) for x in mix)
 out=array.array('h',(int(26900*x/peak*min(1,(len(mix)-j)/1300)) for j,x in enumerate(mix)))
 with wave.open(str(Path(sys.argv[1])),"wb") as wav:

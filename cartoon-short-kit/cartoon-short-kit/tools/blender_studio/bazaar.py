@@ -84,6 +84,10 @@ def market(scene,seed=12):
     def palette(colors):
         return [pigment(c,'#'+c) for c in colors.split()]
     red,gold,cream,blue,sea,ink,wood,mint=palette("b82f24 f6a32e ffdf9c 235779 11877c 242337 723626 90c6b4")
+    from .street_detail import balcony, shopfront, sky, canopy
+    sky(scene)
+    colors=(red,gold,cream,blue,sea,ink,wood,mint)
+    leaves=palette("193e39 27634b 679344 c5bb42")
     cobble=palette("d29767 d9a977 c58c61 cc9064 e4b582")
     tile(wood,0,1,-.062,16,23,.10)
     for j in range(-9,26):
@@ -98,6 +102,8 @@ def market(scene,seed=12):
             h=rng.uniform(3.6,5.8)
             facade=[red,sea,gold,blue][(row+side)%4]
             tile(facade,x,y,h/2,4.1,2.54,h)
+            if row==0:
+                balcony(b,x,y-1.38,colors)
             for level in (2.4,h):
                 tile(cream,x,y,level,4.28,2.73,.12)
                 for k in range(9):
@@ -135,11 +141,13 @@ def market(scene,seed=12):
     ball(sea,.25,13,4.18,.93,.91,1.05,20)
     tile(gold,.25,13,5.36,.055,.055,.52)
     cloud=make_std_mat("Apricot haze","#ffe8c2",emit=.48)
-    for xx,zz in [(-5,8.5),(6,9),(1.1,12)]:
-        for k in range(5):
-            ball(cloud,xx+(k-2)*.99,18,zz,.92,.74,.34+.18*(2-abs(k)))
+    for xx,zz in [(-5,8.8),(6,9.7),(-3.2,12)]:
+        for k in range(8):
+            lift=(0,.1,.42,.89,.4,.54,.16,0)[k]
+            ball(cloud,xx+(k-3.5)*.64,18,zz+lift*.5,.85,.74,.22+lift*.74,18)
     for side in (-1,1):
         x=side*2.21
+        shopfront(b,x,1.306,colors,"KINNOW" if side<0 else "KESAR")
         tile(wood,x,1.68,.44,1.86,.64,.81)
         for j in range(5):
             tile([sea,blue][j%2],x,1.345,.1+j*.154,1.84,.035,.14)
@@ -162,8 +170,7 @@ def market(scene,seed=12):
             tx=side*rng.uniform(1,2)
             ty=4.3+i*2.2
             tile(wood,tx,ty,1.25,.15,.15,2.5)
-            for j in range(10):
-                ball(rng.choice([sea,mint]),tx+rng.uniform(-.55,.55),ty+rng.random(),2.4+rng.random(),.51,.5,.56)
+            canopy(b,rng,tx,ty,leaves)
     b.finish()
     for y,h in [(2.54,2.32),(5.2,2.84),(8.2,3.2)]:
         for i in range(-10,11):
@@ -178,7 +185,7 @@ def market(scene,seed=12):
                     for f in range(0,365,10):
                         ob.rotation_euler.x=.24+.32*sin(f*.11+x*2+y)
                         ob.keyframe_insert("rotation_euler",index=0,frame=f)
-    sun=add_light(scene,"Afternoon","SUN",(-3,-5,8),(0,0,0),3.5,1,"#ffdfa9",True)
+    sun=add_light(scene,"Afternoon","SUN",(-5,-3,6),(0,0,0),4.25,1,"#ffdfa9",True)
     sun.data.angle=.09
-    add_light(scene,"Skylight","AREA",(1,-3,4),(0,0,1),180,3,"#ffeace",False)
-    add_light(scene,"Edge","AREA",(2,2,3),(0,0,1),150,2,"#ffbd67",True)
+    add_light(scene,"Skylight","AREA",(1,-3,4),(0,0,1),118,3,"#ffeace",False)
+    add_light(scene,"Edge","AREA",(2,2,3),(0,0,1),190,2,"#ffbd67",True)

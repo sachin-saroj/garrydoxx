@@ -316,6 +316,8 @@ def _build_limbs(name, arm_obj, arm_data, bind_to_bone, ink_mat, hand_mat):
         m.data.materials.append(ink_mat)
         mod = m.modifiers.new("Arm", "ARMATURE"); mod.object = arm_obj
         m.parent = arm_obj
+        from .articulation import joint_skin
+        joint_skin(m,arm_obj,b1,b2)
 
         if is_arm:
             bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=r, location=(0, 0, 0))

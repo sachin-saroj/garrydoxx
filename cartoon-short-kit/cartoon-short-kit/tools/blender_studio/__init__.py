@@ -59,3 +59,7 @@ from .tea_house import tea_house, kulhad, steam
 
 from .direction import cast_shape, perform, portrait_camera, socket, transfer, verify_transfer, contact_pool
 from .bazaar import market, orange
+
+from .articulation import glove, counterpose, applause
+from .street_detail import balcony, shopfront, canopy, sky
+from .surface_check import clearance

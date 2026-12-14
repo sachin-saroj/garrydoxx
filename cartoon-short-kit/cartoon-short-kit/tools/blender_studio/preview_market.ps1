@@ -19,6 +19,8 @@ if (!(Test-Path -LiteralPath $Output)) {
 } elseif (!$Motion -or !(Test-Path -LiteralPath $blend) -or (Test-Path -LiteralPath $movie)) {
     throw 'Choose a fresh directory or resume the previously reviewed market scene.'
 }
+& $Blender -b $blend --python-exit-code 1 -P (Join-Path $PSScriptRoot 'verify_market.py')
+if ($LASTEXITCODE) { throw 'Market scene verification failed. Inspect the failing frame before rendering.' }
 if ($Motion) {
     & $Blender -b $blend --python-exit-code 1 --python-expr "import bpy; s=bpy.context.scene; s.render.resolution_x=576; s.render.resolution_y=1024" -P (Join-Path $PSScriptRoot 'render_range.py') -- $frames 0 359
     if ($LASTEXITCODE) { throw 'Render interrupted. Resume with the same -Output and -Motion.' }
@@ -26,7 +28,7 @@ if ($Motion) {
         python (Join-Path $PSScriptRoot 'market_sound.py') $audio
         if ($LASTEXITCODE) { throw 'Sound generation failed.' }
     }
-    ffmpeg -v error -n -framerate 30 -i (Join-Path $frames '%04d.jpg') -i $audio -frames:v 360 -c:v libx264 -crf 15 -pix_fmt yuv420p -af 'volume=8dB,alimiter=limit=0.8:attack=3:release=65:level=false:latency=1' -ar 48000 -c:a aac -b:a 160k -movflags +faststart $movie
+    ffmpeg -v error -n -framerate 30 -i (Join-Path $frames '%04d.jpg') -i $audio -t 12 -c:v libx264 -crf 15 -pix_fmt yuv420p -af 'volume=8dB,alimiter=limit=0.8:attack=3:release=65:level=false:latency=1' -ar 48000 -c:a aac -b:a 160k -movflags +faststart $movie
     if ($LASTEXITCODE) { throw 'Encoding failed.' }
 }
 Write-Output $Output
