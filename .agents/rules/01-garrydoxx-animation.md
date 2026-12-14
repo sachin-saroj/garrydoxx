@@ -80,3 +80,7 @@ Frame for 9:16 from the start. Show the unusual action or stakes in the first 1.
 ## 16. Motion layers
 
 Direct actor, camera and world independently. Use secondary activity such as steam, curtains, fans, traffic, crowds or foliage where plausible. Allow intentional stillness and pauses. Never add shake, drift, bobbing or background noise to inflate motion metrics.
+
+## V9.1 hand contact and camera review
+
+For new Blender scenes with visible hands, consult cartoon-short-kit/cartoon-short-kit/tools/blender_studio/V91.md. Use the shared v2 wrist and elbow controls where compatible. Adapt the grip to the actual prop and orientation. The coffee example assumes an upright round vessel. For other objects author a matching grip. Check anticipation, contact, load, release and recovery at playback speed and half speed through the final camera. Inspect projected arm turns, prop penetration, sliding feet and faces obscured by props. Correct folded-looking wrists even when a numerical contact check passes. Keep existing approved scenes intact. The example timing, set and cast apply only to the benchmark.

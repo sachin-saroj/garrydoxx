@@ -444,7 +444,7 @@ def build_chintu_v2(scene, name="Chintu", shirt_hex="#268682", hat_style="swept"
     _build_limbs(name, arm_obj, arm_data, bind_to_bone, ink_mat, mitten_mat)
     return {"root": root, "arm": arm_obj, "pb": pb, "face_img": img_node, "face_mat": face_mat, "face_obj": face_obj, "bind": bind_to_bone}
 
-def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=None, crepe_dir=None, role="casual"):
+def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=None, crepe_dir=None, role="casual", tailored=False):
     """Build stylized Garry Capybara mascot matching GarryDox channel identity (cocoa snout, rounded ears, deadpan glasses, optional bowtie/buttons)."""
     root, arm_obj, arm_data, pb, bind_to_bone = _create_base_armature(scene, name)
     ink_mat = get_or_make_ink_mat("#281814")
@@ -460,9 +460,9 @@ def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=
     tie_mat = make_matte_cel_mat(f"{name}_TieMat", tie_hex, lit_weight=0.45)
     btn_mat = make_matte_cel_mat(f"{name}_BtnMat", "#f5d77a", lit_weight=0.40)
     for sx, sname in [(-0.032, "L"), (0.032, "R")]:
-        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.026, depth=0.038, location=(sx, -0.098, 1.045), rotation=(0, math.radians(90 if sx < 0 else -90), 0))
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.026, depth=0.038, location=(sx, -.169 if tailored else -.098, .961 if tailored else 1.045), rotation=(0, math.radians(90 if sx < 0 else -90), 0))
         bw = bpy.context.active_object; bw.name = f"{name}_Bow_{sname}"
-        bw.scale = (0.65, 0.55, 1.0); bpy.ops.object.transform_apply(scale=True)
+        bw.scale = (1.05,1.25,1.9) if tailored else (0.65, 0.55, 1.0); bpy.ops.object.transform_apply(scale=True)
         bw.data.materials.append(tie_mat); add_ink_hull(bw, 0.0035); bind_to_bone(bw, "Pelvis")
     bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.014, location=(0, -0.104, 1.045))
     bk = bpy.context.active_object; bk.name = f"{name}_BowKnot"; bk.data.materials.append(tie_mat); add_ink_hull(bk, 0.003); bind_to_bone(bk, "Pelvis")
@@ -499,6 +499,14 @@ def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=
             sculpt("Whisker",(side*(.092+.022*i),-.474+.004*i,1.283+.012*(i%2)),
                    (.005,.005,.005),cocoa,1,0)
 
+    if tailored:
+        for side in (-1,1):
+            sculpt("EarRim",(side*.225,.046,1.505),(.047,.034,.05),fur_mat,.8,.003)
+            sculpt("EarFold",(side*.225,.014,1.506),(.028,.013,.032),cocoa,.85,0)
+            sculpt("BrowTuft",(side*.123,-.245,1.492),(.038,.012,.009),cocoa,.9,0)
+        for ob in arm_obj.children:
+            if ob.name.endswith(("_Zip","_Cord_L","_Cord_R","_Pocket")):
+                ob.hide_render=True
     # Reuse animated eyes and mouth from existing PNGs without the old flat nose patch.
     img_node, face_mat, face_obj = _build_face_decal(
         name, os.path.join(faces_dir,"garry_deadpan.png"),lambda x,z: 0, 1.4, bind_to_bone)
@@ -541,4 +549,3 @@ def build_garry_capybara_v2(scene, name="Garry", shirt_hex="#1c5c59", faces_dir=
     link(alpha.outputs[0],next(n for n in nodes if n.type=="MIX_SHADER").inputs[0])
     _build_limbs(name, arm_obj, arm_data, bind_to_bone, ink_mat, paw_mat)
     return {"root": root, "arm": arm_obj, "pb": pb, "face_img": img_node, "face_mat": face_mat, "face_obj": face_obj, "bind": bind_to_bone}
-

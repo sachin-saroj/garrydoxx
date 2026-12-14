@@ -53,6 +53,8 @@ def expression(folder,name,look=(0,0),mood="focus",open_amount=1,garry=False):
     image.save(Path(folder)/(name+".png"))
 
 def build_expressions(folder):
+    expression(folder,"coffee_left",(-1,.15),"focus",.82)
+    expression(folder,"coffee_jaw",(.88,0),"gasp",1.18)
     for garry in (True,False):
         for key,look,mood,opening in [
             ("check",(.7,.92),"focus",.9),("anticipate",(1,-.32),"sly",.85),

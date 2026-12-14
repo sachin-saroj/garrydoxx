@@ -76,3 +76,52 @@ A valid run prints Market scene checks passed. The check reads actual evaluated 
 - Apply counterpose(rig, [(frame,twist_degrees),...]) after blocking. It authors the local Y channel of the spine and pelvis at those frames. Avoid conflicting keys. Reserve both hand channels during applause(rig, start, cycles, interval).
 - Regenerate faces for new scenes. expression_pack.py adds actor_ and cap_ versions of check, anticipate, track, half, wow, pleased, laugh and side. Set gaze for the subject's screen position. Use ordinary blinks between expressive changes.
 - Use canopy, balcony, shopfront and sky in the appropriate setting. The bazaar is an example. These tools do not design, light or choreograph a different story automatically.
+
+## Last Order / v9 candidate, local review
+
+Use a fresh folder for preview_coffee.ps1 -Output <directory>. This generates the
+faces, saves a packed Blender scene, renders key poses and runs check_coffee.py
+and proximity.py. Inspect the images. Use the same path with -Motion to render
+450 frames, master original Foley and music and check the 15-second review MP4.
+Requires Blender 5.3 EEVEE, Python, Pillow, NumPy, FFmpeg and FFprobe.
+The benchmark renders at 576 x 1024. No speech or captions are supplied.
+A passing report cannot establish whether the joke works or approve release.
+
+Reusable APIs are exported from blender_studio.ink_hand, action, impact, flight,
+grip_surface, bend_straw, wrist_angle and offset_target. Use ink_hand once on
+each new featured v2 arm in place of glove. Keys are (frame, closure, bend,
+twist). Local -Y extends the evaluated forearm. Fingers use three coupled curl
+chains and an opposing thumb. For tapered cups and spheres use grip_surface
+with an ordered (height, radius) profile. For a phone use half widths and
+half_depth. Bake the returned centre after all actor keys. For new props
+author the actual grip shape. This is a kinematic constraint, not a solver for
+friction, soft tissue or fluids. Use tailored=True on Garry for the formal look.
+
+GripMeter checks nearest hand vertices on a closed rigid prop without ink,
+with an axis-aligned local box distance for rectangular slabs. ArmMeter reports
+elbow bend and swing speed for inspection. Inspect finger silhouettes, releases,
+collisions, occlusion and untested frames separately. Adapt the named objects
+and ranges in the two example checks. The head test samples 100-148, 217-265
+and 339-376 including straw approach. It does not check the entire world.
+grip_proofs.py takes a new folder adjacent to faces/ for three 31-pose tests.
+reference_stats.py takes portrait MP4 paths and --output <new.json>. It measures
+30 fps, 108 x 192 luma changes with rows 12-114 and 152-180. These metrics
+are distinct from the deliverable gates, and include camera and lighting changes.
+
+The optional grip_proofs.py -- <folder> --wrap comparison uses wrap_pose.closed_hold
+for a single sustained pose. The three curves and opposing thumb are an authored
+silhouette over the existing palm. The distance report covers the base hand
+before this visual substitution. This option is separate from Last Order, which
+uses continuous animated curl and release. Never apply the insert to a throw.
+
+coffee_camera.stage bakes the camera at 30 fps after blocking. It preserves
+the primary close-up and sip and changes frames 111 through 294 and the reaction
+after 372. New scenes should author their own timings. pin_tube_base holds the
+lower straw at the lid while the upper section tracks the animated muzzle.
+The upright cup is sealed. No fluid simulation is used. All props, sets and sound
+in this sample use local geometry and synthesis. External reference footage is
+excluded from this source package and the rendered film.
+
+## V9.1 hand and elbow pass
+
+Read [V91.md](V91.md) for the new controls and contact checks. Generate the 450-frame Coffee.blend using preview_coffee.ps1 without -Motion. Use that file as -BaseScene for preview_refined.ps1 with a second, unused output directory. The resulting Catch.blend has 390 frames. hand_study.py is a Blender-only diagnostic for the base scene.
