@@ -28,7 +28,15 @@ if ($Motion) {
         python (Join-Path $PSScriptRoot 'market_sound.py') $audio
         if ($LASTEXITCODE) { throw 'Sound generation failed.' }
     }
-    ffmpeg -v error -n -framerate 30 -i (Join-Path $frames '%04d.jpg') -i $audio -t 12 -c:v libx264 -crf 15 -pix_fmt yuv420p -af 'volume=8dB,alimiter=limit=0.8:attack=3:release=65:level=false:latency=1' -ar 48000 -c:a aac -b:a 160k -movflags +faststart $movie
+    $tools = Split-Path -Parent $PSScriptRoot
+    $master = Join-Path $Output 'Market.m4a'
+    python (Join-Path $tools 'master_audio.py') $audio $master
+    if ($LASTEXITCODE) { throw 'Audio mastering failed.' }
+    $candidate = Join-Path $Output 'Market.candidate.mp4'
+    ffmpeg -v error -xerror -y -framerate 30 -i (Join-Path $frames '%04d.jpg') -i $master -t 12 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a copy -movflags +faststart $candidate
     if ($LASTEXITCODE) { throw 'Encoding failed.' }
+    python (Join-Path $tools 'qa_gates.py') measure --input $candidate --strict-motion --json (Join-Path $Output 'qa_report.json')
+    if ($LASTEXITCODE) { throw 'Final QA failed. Review candidate and qa_report.json.' }
+    Move-Item -LiteralPath $candidate -Destination $movie
 }
 Write-Output $Output

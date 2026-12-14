@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Encode frames/ + mix_raw.wav (+ optional work/captions.ass) -> out/<Title>.mp4 with 2-pass loudnorm, True Peak audit & QA.
+Encode frames/ + mix_raw.wav (+ optional work/captions.ass) -> out/<Title>.mp4 with measured AAC mastering, True Peak audit & QA.
 Usage: .\finish.ps1 "Title Of Short" [-NoCaptions]
 #>
 param(
@@ -23,20 +23,8 @@ New-Item -ItemType Directory -Force -Path "out" | Out-Null
 $Slug = ($Title -replace '\s+', '-')
 $OutMp4 = Join-Path "out" "$Slug.mp4"
 
-# Two-pass linear EBU R128 loudness normalization (-14 LUFS, -1.5 dBTP)
-$LnJsonOut = (& cmd /c "ffmpeg -hide_banner -i mix_raw.wav -af `"loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json`" -f null - 2>&1") -join "`n"
-$LnFilter = "loudnorm=I=-14:TP=-1.5:LRA=7"
-if ($LnJsonOut -match '(?s)(\{[^{}]*"input_i"[^{}]*\})') {
-    try {
-        $LnData = $Matches[1] | ConvertFrom-Json
-        $LnFilter = "loudnorm=I=-14:TP=-1.5:LRA=7:linear=true:measured_I=$($LnData.input_i):measured_TP=$($LnData.input_tp):measured_LRA=$($LnData.input_lra):measured_thresh=$($LnData.input_thresh):offset=$($LnData.target_offset)"
-        Write-Host "2-pass linear loudnorm (measured_I=$($LnData.input_i) LUFS, measured_TP=$($LnData.input_tp) dBTP)"
-    } catch {
-        Write-Host "2-pass JSON parse fallback -> using 1-pass loudnorm"
-    }
-}
-ffmpeg -v error -y -i mix_raw.wav -af $LnFilter -ar 48000 -ac 2 mix.wav
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+python (Join-Path $PSScriptRoot 'master_audio.py') mix_raw.wav "out/mix.m4a"
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
 if ((-not $NoCaptions) -and (Test-Path "work\words.json") -and (-not (Test-Path "work\captions.ass")) -and (Test-Path "captions.py")) {
     python captions.py "work\words.json" --out "work\captions.ass"
@@ -63,7 +51,7 @@ $FrameExt = if (Test-Path "frames\f0000.png") { "png" } elseif (Test-Path "frame
 }
 
 Write-Host "Encoding @ $ResolvedFps fps (frames/*.$FrameExt) -> $OutMp4"
-ffmpeg -v error -y -framerate $ResolvedFps -i "frames/f%04d.$FrameExt" -i mix.wav -map 0:v:0 -map 1:a:0 @VfArgs -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart $OutMp4
+ffmpeg -v error -y -framerate $ResolvedFps -i "frames/f%04d.$FrameExt" -i "out/mix.m4a" -map 0:v:0 -map 1:a:0 @VfArgs -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a copy -shortest -movflags +faststart $OutMp4
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $ErrorActionPreference = "Continue"
@@ -84,9 +72,8 @@ $QaOut | Select-String -Pattern "freeze_start|black_start"
 $LoudOut = & cmd /c "ffmpeg -i `"$OutMp4`" -af ebur128=peak=true -f null - 2>&1"
 $LoudOut | Select-String -Pattern "^\s+(I|LRA|Peak):" | Select-Object -Last 3
 
-if (Test-Path "qa_gates.py") {
-    python qa_gates.py measure --input "$OutMp4" --fps $ResolvedFps --json "work\qa_report.json"
-}
+python (Join-Path $PSScriptRoot "qa_gates.py") measure --input "$OutMp4" --fps $ResolvedFps --json "work\qa_report.json"
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 if ((Test-Path "validate_scene.mjs") -and (Test-Path "web\index.html")) {
     $ValEntry = "index.html"
     if ((Test-Path "web\index_hybrid.html") -and (Test-Path "web\story.js")) {
@@ -96,6 +83,7 @@ if ((Test-Path "validate_scene.mjs") -and (Test-Path "web\index.html")) {
         }
     }
     node validate_scene.mjs --web web --entry $ValEntry --captions "work\captions.ass" --json "work\scene_validation.json"
+    if ($LASTEXITCODE) { exit $LASTEXITCODE }
 }
 
 # Generate tightly cropped contact sheet without wasted empty black cells
@@ -105,4 +93,5 @@ $TileCount = $TileCols * $TileRows
 $TileFps = [Math]::Round($TileCount / [Math]::Max($DurationSec, 0.5), 4)
 ffmpeg -v error -y -i $OutMp4 -vf "fps=$TileFps,scale=270:-1,tile=${TileCols}x${TileRows}" -frames:v 1 (Join-Path "out" "qa_sheet.jpg")
 
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 Write-Host "Done: $OutMp4"

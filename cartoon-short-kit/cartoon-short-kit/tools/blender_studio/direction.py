@@ -22,7 +22,32 @@ def cast_shape(rig, *, height=1., build=1., face_width=1., taper=0.):
         elif ob.vertex_groups.get("Pelvis") is not None:
             for v in ob.data.vertices:
                 v.co.x*=build + taper*(v.co.z-.84)
+    fit_strap(rig)
     return rig
+
+
+def fit_strap(rig):
+    """Drape the shoulder ribbon over the actual rest torso after silhouette changes."""
+    import bmesh
+    children=rig["arm"].children
+    strap=next((o for o in children if o.name.endswith(" strap")),None)
+    torso=next((o for o in children if o.name.endswith("_Torso")),None)
+    if strap is None or torso is None:
+        return
+    bm=bmesh.new()
+    bm.from_mesh(strap.data)
+    bmesh.ops.subdivide_edges(bm,edges=[e for e in bm.edges if e.calc_length()>.25],cuts=15)
+    for v in bm.verts:
+        x,y,z=v.co
+        # Curve the upper end in toward the collar instead of leaving a floating tab.
+        x+=.057*max(0,(z-.92)/.17)**1.4
+        hit,point,_,_=torso.ray_cast((x,-.5,z),(0,1,0))
+        if hit:
+            v.co.x=x
+            v.co.y=point.y-.009+(y+.166)*.65
+    bm.to_mesh(strap.data)
+    bm.free()
+    strap.vertex_groups["Pelvis"].add(list(range(len(strap.data.vertices))),1.0,"REPLACE")
 
 def perform(rig, beats, mirror=False):
     """Keys are frame, hand IK offset, other hand, pitch, gaze, lean, lateral shift, knee flex."""
@@ -35,7 +60,34 @@ def perform(rig, beats, mirror=False):
                  spine_rot=(-lean,gaze*.15,-shift*sign*85),
                  head_rot=(-pitch,gaze,shift*sign*60),handL=hands[0],handR=hands[1])
 
-def portrait_camera(scene, keys):
+def portrait_camera(scene, keys, *, cuts=(), max_travel=1.6):
+    """Guard shot speed before keying. Cuts name the incoming frame.
+    Travel is in subject distances per second, zoom in log focal length per second.
+    This checks average segment speed. Always inspect eased motion in the render.
+    """
+    keys=list(keys)
+    fps=scene.render.fps/scene.render.fps_base
+    previous=None
+    for frame,position,target,lens in keys:
+        pos,aim=Vector(position),Vector(target)
+        distance=(pos-aim).length
+        if not (distance > .001 and lens > 0):
+            raise ValueError(f"Invalid lens or focus at {frame}")
+        if previous:
+            last,origin,focus,old_lens,depth=previous
+            span=frame-last
+            if span <= 0:
+                raise ValueError("Camera keys must increase in time")
+            if frame in cuts:
+                if span != 1:
+                    raise ValueError("Bracket cuts with adjacent frames")
+            else:
+                travel=max((pos-origin).length,(aim-focus).length)/min(depth,distance)
+                speed=max(travel,abs(math.log(lens/old_lens)))*fps/span
+                if speed > max_travel:
+                    raise ValueError(f"Camera too fast {last}-{frame}: {speed:.2f}/s. Reblock or extend move.")
+        previous=frame,pos,aim,lens,distance
+
     data=bpy.data.cameras.new("Story lens")
     cam=bpy.data.objects.new("Dolly",data)
     focus=bpy.data.objects.new("Attention",None)

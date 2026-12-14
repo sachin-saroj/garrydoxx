@@ -77,7 +77,7 @@ def measure_visual_frames(rgb_frames: list[np.ndarray]) -> dict:
 
 def decode_video_frames(path: str, ff: str, w: int, h: int, target_fps: int = 30) -> np.ndarray:
     vf = f"fps={target_fps},scale={w}:{h}"
-    cmd = [ff, "-v", "error", "-i", path, "-vf", vf, "-pix_fmt", "rgb24", "-f", "rawvideo", "-"]
+    cmd = [ff, "-v", "error", "-xerror", "-i", path, "-vf", vf, "-pix_fmt", "rgb24", "-f", "rawvideo", "-"]
     p = subprocess.run(cmd, capture_output=True)
     if p.returncode != 0 or not p.stdout:
         raise RuntimeError(f"ffmpeg decode failed: {p.stderr.decode(errors='replace')[-300:]}")
@@ -150,7 +150,8 @@ def check_flicker_and_pacing(rgb_30fps: np.ndarray, video_path: str, ff: str, an
             sel.append(p_idx)
 
     # 3. Hard cuts via ffmpeg scene score
-    sc_proc = subprocess.run([ff, "-hide_banner", "-i", video_path, "-vf", "select='gte(scene,0.32)',metadata=print", "-f", "null", "-"], capture_output=True, text=True)
+    sc_proc = subprocess.run([ff, "-hide_banner", "-xerror", "-i", video_path, "-an", "-vf", "select='gte(scene,0.32)',metadata=print", "-f", "null", "-"], capture_output=True, text=True)
+    sc_proc.check_returncode()
     hard_cuts = len(re.findall(r"lavfi\.scene_score=", sc_proc.stderr))
 
     hook_end = min(n, int(analysis_fps * 1.8))
@@ -168,6 +169,8 @@ def check_flicker_and_pacing(rgb_30fps: np.ndarray, video_path: str, ff: str, an
         "hook_motion_0_2s": round(hook_motion, 1),
         "beats_per_min": round(len(sel) / max(dur, 0.1) * 60.0, 1),
         "still_pct": round(float((ds[beat_k:] < 8.0).mean() * 100.0) if n > beat_k else 0.0, 1),
+        "fast_seconds": [i for i in range(int(np.ceil(dur)))
+                         if (ds[max(beat_k, i*30):(i+1)*30] > 35).sum() > 15],
         "fast_pct": round(float((ds[beat_k:] > 35.0).mean() * 100.0) if n > beat_k else 0.0, 1),
         "hard_cuts": hard_cuts,
         **mot_1s,
@@ -177,9 +180,11 @@ def check_flicker_and_pacing(rgb_30fps: np.ndarray, video_path: str, ff: str, an
 def measure_audio_loudness(video_path: str, ff: str) -> dict:
     """Measure ITU-R BS.1770 integrated loudness (LUFS) & True Peak (dBTP) on final MP4."""
     r = subprocess.run(
-        [ff, "-hide_banner", "-i", video_path, "-af", "ebur128=peak=true", "-f", "null", "-"],
+        [ff, "-hide_banner", "-nostats", "-xerror", "-i", video_path, "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-"],
         capture_output=True, text=True,
     )
+    if r.returncode:
+        return {}
     out = {}
     tail = "\n".join(r.stderr.splitlines()[-15:])
     m_i = re.search(r"I:\s+([-\d.]+)\s+LUFS", tail)
@@ -247,9 +252,61 @@ def cmd_preflight(args) -> int:
     return 1 if issues else 0
 
 
+# Limits are inclusive. The CLI and JSON use the same evaluated checks.
+MOTION = {
+    "hook_early_0_5s": (2, None), "hook_motion_0_2s": (16, None),
+    "still_pct": (0, 28), "fast_pct": (0, 38),
+    "motion_median_1s": (5.5, None), "flat_secs_pct": (0, 20),
+    "max_dead_run_s": (0, 3),
+}
+AUDIO = {"audio_lufs": (-16, -13), "audio_true_peak_db": (None, -1)}
+
+
+def failures(report, limits):
+    bad = []
+    for key, (low, high) in limits.items():
+        value = report.get(key)
+        if (not isinstance(value, (int, float)) or not np.isfinite(value)
+                or (low is not None and value < low)
+                or (high is not None and value > high)):
+            bad.append(key)
+    return bad
+
+
+def evaluate(report, mood_limits, mode="final"):
+    lo, hi, dark, light = mood_limits
+    style = {"L_mean": (lo, hi), "shadow_pct": (dark, light),
+             "ink_pct": (2.2, None), "warm_pct": (8, None), "cool_pct": (8, None)}
+    gates = {}
+    if mode != "stills":
+        gates.update(MOTION)
+        style.update(beats_per_min=(45, 62), hard_cuts=(0, 2))
+    if mode == "final":
+        gates.update(AUDIO)
+    blocked = failures(report, gates)
+    if mode != "stills" and report.get("flicker_stride", True):
+        blocked.append("flicker_stride")
+    warnings = failures(report, style)
+    if not report.get("blowout_pct", 100) < 5:
+        warnings.append("blowout_pct")
+    code = (3 if "flicker_stride" in blocked else
+            4 if any(k in MOTION for k in blocked) else 5 if blocked else 0)
+    report.update(mode=mode, failures=blocked, warnings=warnings, exit_code=code,
+                  status="FAIL" if blocked else "PREVIEW" if mode != "final" else "PASS",
+                  gates=gates, advisory=style)
+    return code
+
+
 def cmd_measure(args) -> int:
     ff = args.ffmpeg
     report = {"input": args.input}
+    if args.json:
+        if os.path.realpath(args.json) == os.path.realpath(args.input):
+            raise ValueError("Report and input paths must differ")
+        os.makedirs(os.path.dirname(args.json) or ".", exist_ok=True)
+        # Never leave a prior PASS behind if a new decode fails.
+        with open(args.json, "w", encoding="utf-8") as f:
+            json.dump(dict(report, status="FAIL", failures=["measurement_incomplete"], exit_code=1), f)
     visual_samples = []
 
     if os.path.isdir(args.input):
@@ -283,57 +340,22 @@ def cmd_measure(args) -> int:
         "night": (12.0, 40.0, 42.0, 88.0),
         "auto": (34.0, 64.0, 14.0, 56.0),
     }
-    l_lo, l_hi, sh_lo, sh_hi = mood_ranges.get(mood, mood_ranges["auto"])
-    l_st = "OK" if l_lo <= report["L_mean"] <= l_hi else (f"TOO DARK (<{l_lo} for {mood})" if report["L_mean"] < l_lo else f"WASHED OUT (>{l_hi})")
-    sh_st = "OK" if sh_lo <= report["shadow_pct"] <= sh_hi else (f"FLAT (<{sh_lo}%)" if report["shadow_pct"] < sh_lo else f"SHADOW CRUSH (>{sh_hi}%)")
-    still_ok = report.get("still_pct", 0) <= 28.0
-    fast_ok = report.get("fast_pct", 0) <= 45.0
-    pace_st = "OK" if (still_ok and fast_ok) else ("STATIC PACING (still >28%)" if not still_ok else "TOO FAST")
-
-    print(f"\n=== GarryDox v6.0 MEASURED QUALITY LAB (mood={mood}) ===")
-    print(f"  Input: {args.input}")
-    rows = [
-        ("CIE L* Mean", f"{report['L_mean']}", f"{l_lo:.0f} - {l_hi:.0f} ({mood})", l_st),
-        ("Shadow Area %", f"{report['shadow_pct']}%", f"{sh_lo:.0f} - {sh_hi:.0f}% ({mood})", sh_st),
-        ("Milky/Blowout %", f"{report['blowout_pct']}%", "< 5.0%", "OK" if report["blowout_pct"] <= 6.0 else "HAZE (raise bloomThresh >= 1.15)"),
-        ("Edge Ink %", f"{report['ink_pct']}%", ">= 2.2%", "OK" if report["ink_pct"] >= 1.8 else "WEAK INK"),
-        ("Warm / Cool %", f"{report['warm_pct']}% / {report['cool_pct']}%", "Complement >= 8% ea", "OK" if min(report["warm_pct"], report["cool_pct"]) >= 4 else "MONOCHROME RISK"),
-    ]
-    if "beats_per_min" in report:
-        rows.extend([
-            ("0-0.5s Start Flow", f"{report.get('hook_early_0_5s', 0)}", ">= 2.0 (exp. visual delta)", "OK" if report.get("hook_early_0_5s", 0) >= 2.0 else "STATIC START"),
-            ("0-2s Hook Motion", f"{report.get('hook_motion_0_2s', 0)}", ">= 16.0 (exp. visual metric)", "OK" if report.get("hook_motion_0_2s", 0) >= 16.0 else "LOW VISUAL DELTA"),
-            ("Camera Beats/min", f"{report['beats_per_min']}", "45 - 62 bpm", "OK" if 36 <= report["beats_per_min"] <= 68 else "CHECK PACING"),
-            ("Still / Fast %", f"{report['still_pct']}% / {report['fast_pct']}%", "Still <=28% Fast <=38%", pace_st),
-            ("1s Motion Med", f"{report['motion_median_1s']}", ">= 5.5 (refs 6.5-9.9)", "OK" if report["motion_median_1s"] >= 5.5 else "LOW ENERGY"),
-            ("Flat Secs / Hold", f"{report['flat_secs_pct']}% / max {report['max_dead_run_s']}s", "<= 20% / max <= 3s", "OK" if (report["flat_secs_pct"] <= 20.0 and report["max_dead_run_s"] <= 3) else f"DEAD HOLD at {report['flat_seconds'][:8]}"),
-            ("Hard Cuts", f"{report['hard_cuts']}", "0 - 2", "OK" if report["hard_cuts"] <= 3 else "PREFER DISSOLVES"),
-            ("Flicker Stride", f"{report['flicker_stride']}", "None (0 tab errors)", "FAIL_STRIDE" if report["flicker_stride"] else f"OK ({report['flicker_spikes']} spikes)"),
-        ])
-    if "audio_lufs" in report:
-        tp = report.get("audio_true_peak_db", 0.0)
-        lufs_ok = (-16.0 <= report["audio_lufs"] <= -13.0) and (tp <= -1.0)
-        rows.append(("Audio LUFS / TP", f"{report['audio_lufs']} / {tp} dBTP", "-14.5 LUFS, TP <= -1.0", "OK" if lufs_ok else "CHECK LOUDNESS/PEAK"))
-
-    for k, val, tgt, st in rows:
-        print(f"  {k:<18} | {val:<18} | {tgt:<25} | {st}")
+    mode = "stills" if os.path.isdir(args.input) else "preview" if args.visual_only else "final"
+    code = evaluate(report, mood_ranges[mood], mode)
+    print(f"QA {mode} ({mood}) {args.input}")
+    for category in ("gates", "advisory"):
+        for key, (lo, hi) in report[category].items():
+            state = "FAIL" if key in report["failures"] else "WARN" if key in report["warnings"] else "OK"
+            print(f"{state:4} {key:24} {report.get(key, 'missing')} [{lo}, {hi}]")
+    print("blowout_pct (<5)", report["blowout_pct"], "flicker_stride", report.get("flicker_stride"))
+    print(report["status"], "blocking", report["failures"], "advisory", report["warnings"])
 
     if args.json:
         os.makedirs(os.path.dirname(args.json) or ".", exist_ok=True)
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump(report, f, indent=2)
 
-    if report.get("flicker_stride"):
-        print("\nERROR: GPU tab-stride flicker pattern detected! Re-render flagged spans at lower concurrency.", file=sys.stderr)
-        return 3
-    if getattr(args, "strict_motion", False) and (
-        report.get("motion_median_1s", 99.0) < 5.5
-        or report.get("flat_secs_pct", 0.0) > 20.0
-        or report.get("max_dead_run_s", 0) > 3
-    ):
-        print(f"\nERROR: Dead-hold / low motion QC gate failed (flat seconds: {report.get('flat_seconds', [])}).", file=sys.stderr)
-        return 4
-    return 0
+    return code
 
 
 def main() -> int:
@@ -347,11 +369,12 @@ def main() -> int:
 
     p_mea = sub.add_parser("measure")
     p_mea.add_argument("--input", required=True)
-    p_mea.add_argument("--fps", type=int, default=60)
+    p_mea.add_argument("--fps", type=int, default=30, help="Source FPS hint only. Analysis always uses 30 fps.")
     p_mea.add_argument("--mood", choices=["auto", "bright", "interior", "storm", "night"], default="auto")
     p_mea.add_argument("--ffmpeg", default="ffmpeg")
     p_mea.add_argument("--json", default=None)
-    p_mea.add_argument("--strict-motion", action="store_true", help="Exit non-zero if 1s motion median < 5.5, flat > 20%, or dead hold > 3s")
+    p_mea.add_argument("--strict-motion", action="store_true", help="Compatibility option. Motion gates are always enforced.")
+    p_mea.add_argument("--visual-only", action="store_true", help="Silent preview only. Cannot produce a final PASS.")
 
     args = ap.parse_args()
     if args.cmd == "preflight":

@@ -71,7 +71,7 @@ def orange(scene,r=.108):
     shader.inputs["Emission Color"].default_value=(1,.155,.004,1)
     shader.inputs["Emission Strength"].default_value=.26
     add_ink_hull(fruit,.0035)
-    b.ball(make_std_mat("Leaf","#3f9220"),.04,0,r+.016,.06,.025,.014)
+    b.ball(make_std_mat("Leaf","#3f9220"),.037,0,r+.004,.055,.026,.016)
     b.box(make_std_mat("Stem","#674322"),0,0,r,.012,.012,.045)
     for ob in b.finish():
         ob.parent=fruit

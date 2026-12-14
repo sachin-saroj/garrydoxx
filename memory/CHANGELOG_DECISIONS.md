@@ -96,3 +96,7 @@
 ## GarryDoxx Blender production master
 - `[SUPERSEDED]` 2026-12-13: Forced 30-40s duration, 42s cap, accelerated narration and mandatory board or banner templates.
 - `[ACTIVE]` 2026-12-13: Apply both GarryDoxx rules in .agents/rules for every video. Preserve supplied timing, use story-specific acting and environments, and review a corrected motion preview before full rendering unless waived or already approved.
+
+## Final movie QA
+- `[SUPERSEDED]` 2026-12-14: Treat measured pacing and audio as console hints only.
+- `[ACTIVE]` 2026-12-14: Require successful qa_gates.py measure on the actual final MP4 with final PASS JSON. Review advisory warnings and inspect acting separately.

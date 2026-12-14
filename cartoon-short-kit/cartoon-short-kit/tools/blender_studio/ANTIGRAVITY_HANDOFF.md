@@ -7,7 +7,7 @@ Run this on request when opening this repository for production. This is a verif
 - Confirm the repository root, branch, official origin https://github.com/sachin-saroj/garrydoxx.git and status. Read AGENTS.md and both files in .agents/rules/. Run the prescribed memory boot in UTF-8.
 - Fetch origin/main when available. Only fast-forward a clean matching tracking branch. Preserve dirty files, local assets, unpublished episodes, secrets, analytics and other agents' changes. Never reset, stash or delete work automatically. If local work diverges, verify in an isolated fresh checkout of the official repository where possible and say which copy was tested.
 - Record the current commit and remote main SHA. Check the requested commit is an ancestor of the tested source. A prior benchmark or a screenshot cannot verify a newer version.
-- Open the studio README, inspect scripts before execution and confirm Blender 5.3 EEVEE, Python with Pillow, FFmpeg and FFprobe. NumPy is needed only for motion_compare.py. Report missing dependencies and request approval before installing them.
+- Open the studio README, inspect scripts before execution and confirm Blender 5.3 EEVEE, Python with Pillow, FFmpeg and FFprobe. NumPy is required for measured QA and audio mastering. Report missing dependencies and request approval before installing them.
 
 ## 2. Run the technical proof
 
@@ -30,6 +30,11 @@ ffmpeg -v error -xerror -i "$run/Market.mp4" -f null -
 ```
 
 Expect 360 decoded H.264 frames at 576 × 1024, 30 fps, 12 seconds with AAC. Confirm sound timing on the generated file. Check consecutive frames around 106, 119, 132, 148–155, 188, 208, 220, 232–241, 251, 300 and 359. Report what you actually saw and heard, and any limitations. Inspect the prior café and tea workflows for compatibility before relying on them. Use motion_compare.py only as a diagnostic.
+
+Verify the launcher exit code and qa_report.json. A candidate MP4 is diagnostic only. The report identifies the candidate checked immediately before rename. Recheck the delivered file with:
+
+    python "$studio/../qa_gates.py" measure --input "$run/Market.mp4" --json "$run/delivery.json"
+    if ($LASTEXITCODE) { throw "Delivery failed" }
 
 ## 3. Continue future production
 

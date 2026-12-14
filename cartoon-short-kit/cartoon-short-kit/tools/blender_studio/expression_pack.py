@@ -15,7 +15,7 @@ def expression(folder,name,look=(0,0),mood="focus",open_amount=1,garry=False):
         w=61 if garry else 69
         h=round((46 if garry else 79)*open_amount)
         if h<13 or mood=="laugh":
-            d.arc([x-57,cy-30,x+57,cy+52],186,354,fill=INK,width=20)
+            d.arc([x-57,cy-30,x+57,cy+52],182,358,fill=INK,width=30)
         else:
             d.ellipse((x-w,cy-h,x+w,cy+h),fill=WHITE,outline=INK,width=13)
             px=x+int(look[0]*(w-34))
