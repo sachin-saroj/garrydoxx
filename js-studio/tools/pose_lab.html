@@ -22,6 +22,26 @@ function card(w,h,label){
  cv.width=w;cv.height=h;caption.textContent=label;el.append(cv,caption);grid.append(el)
  return cv.getContext('2d')
 }
+if(mode==='turns'){
+ sheet('06    /    Turn study',4)
+ for(const id of ['GD06','GD03','GD04','GD10'])for(const [yaw,label] of [[0,'Front'],[.47,'Three-quarter'],[.74,'Turn'],[1,'Profile']]){
+  const c=card(400,380,cast.find(p=>p.id===id).name+'   /   '+label)
+  c.translate(195,192);c.scale(3.68,3.68);c.translate(0,cast.find(p=>p.id===id).legs+73)
+  drawActor(c,id,.3,{yaw,expr:'curious',blink:0,look:[.42,0]})
+ }
+}
+if(mode==='reach'){
+ sheet('07    /    Reach and release',4)
+ for(const [u,label] of [[.01,'Rest'],[.1,'Look'],[.24,'Lead'],[.38,'Extend'],[.49,'Contact'],[.59,'Close'],[.67,'Release'],[.84,'Recover']]){
+  const c=card(470,510,label),t=u*2.35/cast[5].tempo
+  c.translate(164,479);c.scale(2.85,2.85)
+  c.fillStyle='#34203730';c.beginPath();c.ellipse(0,0,38,3,0,0,7);c.fill()
+  c.fillStyle='#9a5238';c.fillRect(80,-118,18,118);c.strokeStyle='#432330';c.lineWidth=4;c.lineCap='round'
+  c.beginPath();c.moveTo(80,-104);c.lineTo(65,-104);c.lineTo(65,-76);c.lineTo(80,-76);c.stroke()
+  c.lineWidth=2;c.strokeStyle='#f0ac33';c.stroke()
+  drawActor(c,'GD06',t,{action:'Reach',blink:0})
+ }
+}
 if(mode==='cast'){
  sheet('01    /    People & costumes',9)
  for(const p of cast){
@@ -78,7 +98,11 @@ if(mode==='depth'){
  scene.add(sun,new T.HemisphereLight(0xffffff,0xddaeae,1.95))
  const cv=document.createElement('canvas');cv.width=cv.height=1200
  const g=cv.getContext('2d');g.translate(600,1130);g.scale(6.4,6.4)
- const body=drawActor(g,'GD10',0,{hideArms:[true,true],expr:'focused',look:[0,1],bend:.12,headTilt:-.09})
+ function paintChef(yaw){
+  g.clearRect(-300,-300,600,600)
+  return drawActor(g,'GD10',0,{yaw,bodyYaw:0,hideArms:[true,true],expr:'focused',look:[0,1],bend:.12,headTilt:-.09})
+ }
+ const body=paintChef(0)
  const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace
  const plate=new T.Mesh(new T.PlaneGeometry(1.875,1.875),new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.4,side:T.DoubleSide}))
  plate.position.y=.828125;scene.add(plate)
@@ -104,6 +128,7 @@ if(mode==='depth'){
   const angle=[0,-.52,.52,1.05,.12,-.94][i],dist=near?.55:2.91
   const aim=near?new T.Vector3(i===3?.31:-.31,.68,.365):new T.Vector3(0,.811,0)
   cam.position.copy(aim).add(new T.Vector3(Math.sin(angle)*dist,.09,Math.cos(angle)*dist));cam.lookAt(aim);cam.updateMatrixWorld()
+  g.save();g.scale(angle>0?-1:1,1);paintChef(Math.min(1,Math.abs(angle)*.89));g.restore();tex.needsUpdate=true
   const c=card(720,720,label)
   for(const {rig,socket,shoulder,side} of grips){
    const hit=rig.solve({shoulder,socket,pole:new T.Vector3(.65*side,-1,0)})

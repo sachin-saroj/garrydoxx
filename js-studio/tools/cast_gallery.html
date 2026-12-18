@@ -16,7 +16,7 @@ dialog::backdrop{background:#030b1cd9}dialog canvas{max-height:60vh;object-fit:c
 #count{color:#f9c96a}body.sheet #grid{grid-template-columns:repeat(9,1fr);padding:14px;gap:10px}body.sheet nav{display:none}body.sheet header{padding:12px 20px}body.sheet h1{margin:0;font-size:22px}
 </style>
 <header><small>GARRYDOXX &nbsp; / &nbsp; CHARACTER STUDIO</small><h1>Ensemble &nbsp; <span id=count></span></h1>
-<nav><input id=search placeholder="Search role, name or ID" aria-label="Search characters"><label>Action <select id=action></select></label><label>Face <select id=faceSelect><option>Automatic</option></select></label><button id=play>Pause</button><button id=rate>½ speed</button><button id=mirror>Mirror</button></nav></header>
+<nav><input id=search placeholder="Search role, name or ID" aria-label="Search characters"><label>Action <select id=action></select></label><label>Face <select id=faceSelect><option>Automatic</option></select></label><label>Angle <select id=view><option value="">Auto</option><option value="0">Front</option><option value="0.5">Three-quarter</option><option value="1">Profile</option></select></label><button id=play>Pause</button><button id=rate>½ speed</button><button id=mirror>Mirror</button></nav></header>
 <main id=grid></main><dialog id=popup><strong id=selected></strong><canvas id=hero width=760 height=920></canvas><button id=copy>Copy ID</button> <button id=closeBox>Close</button></dialog>
 <script type="module">
 /*PAINTER*/
@@ -29,6 +29,7 @@ function paintCard(canvas,p){
  const c=canvas.getContext('2d'),a=$('action').value,expression=$('faceSelect').value;
  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);
  const v=performance(p.id,a,now);
+ if($('view').value!=='')v.yaw=Number($('view').value);
  if(expression!=='Automatic'){v.expr=expression;v.intensity=1}
  let scl=canvas.height/(a==='Jump'?221:a==='Idle'?180:197);
  c.translate(canvas.width*.5,canvas.height*.93);c.scale(scl,scl);
@@ -55,13 +56,18 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(chosen.id);$
 $('mirror').onclick=()=>{dir*=-1;update()};
 $('play').onclick=()=>{running=!running;$('play').textContent=running?'Pause':'Play'};
 $('rate').onclick=()=>{speed=speed===1?.5:1;$('rate').textContent=speed===1?'½ speed':'Normal speed'};
-for(let k of ['action','faceSelect','search'])$(k).oninput=update;
+for(let k of ['action','faceSelect','view','search'])$(k).oninput=update;
 function tick(ms){if(running){now+=Math.min(.06,(ms-last)/1000)*speed;update()}last=ms;requestAnimationFrame(tick)}
 if(location.hash==='#verify'){
  const canvas=document.createElement('canvas');canvas.width=230;canvas.height=295;
  const c=canvas.getContext('2d');c.translate(115,264);c.scale(1.2,1.2);
  let checks=0;
  for(const person of cast){
+  for(const yaw of [0,.47,.75,1])for(const turn of [1,-1]){
+   const actor=drawActor(c,person.id,.6,{yaw,turn,action:'Reach'});
+   if(!actor.arms.every(a=>Number.isFinite(a.wristAngle)))throw Error(person.id);
+   checks++
+  }
   for(const expr of Object.keys(expressions)){
    drawActor(c,person.id,.1,{expr,blink:0});checks++;
   }

@@ -22,22 +22,27 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
  const elbowBall=mesh(arm,ball,ink);elbowBall.scale.setScalar(.014)
  const links=[ink,ink,cloth,trim,trim].map(m=>mesh(arm,rod,m))
  const wrist=V(-side*(radius+.042),0,0)
- oval(-side*(radius+.017),0,0,.018,.042,.032,leather)
+ oval(-side*(radius+.019),0,0,.018,.038,.029,leather)
+ oval(-side*(radius+.021),.014,-.014,.017,.023,.019,leather)
  oval(wrist.x,0,0,.015,.023,.022,ink)
  const digits=[]
  for(let i=0;i<5;i++){
-  const thumb=i===4,r=thumb?.010:.0084
-  const nodes=Array.from({length:8},()=>oval(0,0,0,r,r,r,leather))
+  const thumb=i===4,r=[.0086,.0088,.0081,.0071,.010][i]
+  const nodes=Array.from({length:12},()=>oval(0,0,0,r,r,r,leather))
   const rods=nodes.slice(1).map(()=>mesh(hand,rod,leather))
   digits.push({r,nodes,rods})
  }
  function curl(amount){
   digits.forEach(({r,nodes,rods},i)=>{
    const thumb=i===4
+   // Sequential closing with a shorter little finger and an opposing thumb.
+   const lag=[.08,.035,.02,0,.14][i]
+   const t=Math.max(0,(amount-lag)/(1-lag)),k=t*t*(3-2*t)
+   const sweep=[2.89,3.04,2.79,2.42,2.15][i]
    nodes.forEach((node,j)=>{
-    const u=j/(nodes.length-1),a=(thumb?-1:1)*u*(thumb?2.13:2.89)*amount
-    const radial=radius+r+.00072+(1-amount)*.025*u
-    node.position.set(-side*Math.cos(a)*radial,thumb?.031-u*.025:.026-i*.0175,Math.sin(a)*radial+(thumb?-1:1)*u*(1-amount)*.068)
+    const u=j/(nodes.length-1),a=(thumb?-1:1)*u*sweep*k
+    const radial=radius+r+.00072+(1-k)*.025*u
+    node.position.set(-side*Math.cos(a)*radial,thumb?.029-u*.019:.026-i*.0175+(1-k)*(.009-i*.006)*u,Math.sin(a)*radial+(thumb?-1:1)*u*(1-k)*[.069,.074,.068,.055,.052][i])
     if(j)align(rods[j-1],nodes[j-1].position,node.position,r)
    })
   })
@@ -51,7 +56,12 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
   socket.updateWorldMatrix(true,false)
   if(socket.getWorldScale(V()).distanceTo(V(1,1,1))>1e-5)throw Error('Socket needs unit world scale')
   const target=socket.getWorldPosition(V()),q=socket.getWorldQuaternion(new T.Quaternion())
-  const delta=wrist.clone().applyQuaternion(q)
+  // Rotate the whole grasp around the handle axis, without changing the contact centre.
+  const incoming=target.clone().sub(shoulder).applyQuaternion(q.clone().invert())
+  const twist=T.MathUtils.clamp(Math.atan2(-side*incoming.z,Math.max(.08,side*incoming.x)),-.50,.50)
+  const orient=angle=>q.clone().multiply(new T.Quaternion().setFromAxisAngle(axis,angle))
+  const spin=orient(twist)
+  const delta=wrist.clone().applyQuaternion(spin)
   const dir=target.clone().add(delta).add(offset).sub(shoulder)
   const dist=dir.length()
   if(!(dist>1e-6))throw Error('Grip at shoulder')
@@ -68,7 +78,7 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
   align(links[2],shoulder,cuff,.024)
   align(links[3],cuff,cuff.clone().lerp(elbow,.065),.025)
   align(links[4],end.clone().lerp(elbow,.1),end.clone().lerp(elbow,.055),.017)
-  hand.position.copy(end).sub(delta);hand.quaternion.copy(q);curl(close)
+  hand.position.copy(end).sub(delta);hand.quaternion.copy(spin);curl(close)
   arm.updateWorldMatrix(true,true)
   const actual=centre.getWorldPosition(V())
   const tips=digits.map(({nodes,r})=>{
@@ -76,7 +86,7 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
    return Math.hypot(Math.hypot(pos.x,pos.z)-radius-r,Math.max(0,Math.abs(pos.y)+r-shape.height/2))
   })
   const gap=actual.distanceTo(target)
-  return {actual,target,elbow,end,tips,gap,locked:close===1&&gap<=.002&&tips.every(x=>Math.abs(x)<=.002)}
+  return {actual,target,elbow,end,tips,gap,twist,locked:close===1&&gap<=.002&&tips.every(x=>Math.abs(x)<=.002)}
  }
  function evidence(id,solution,camera,width,height){
   const screen=v=>{const p=v.clone().project(camera);return [(1+p.x)*width/2,(1-p.y)*height/2]}

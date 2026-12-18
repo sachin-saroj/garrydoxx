@@ -33,3 +33,25 @@ for(const p of cast){
 }
 assert(drift<1e-5)
 console.log({members:cast.length,expressions:Object.keys(expressions).length,actions:actions.length,poses:n,drift})
+// Check measured projection and wrist continuity on the directed grasp.
+let reachSamples=0,maxWristStep=0
+for(const actor of cast){
+ let last
+ for(let i=0;i<=120;i++){
+  const u=i/121
+  const v=performance(actor.id,'Reach',u*2.35/actor.tempo)
+  const hand=skeleton(actor.id,v).arms[1]
+  if(last){
+   const jump=Math.abs(hand.wristAngle-last.wristAngle)
+   maxWristStep=Math.max(jump,maxWristStep)
+   assert(jump<.13)
+   assert(Math.hypot(...hand.projectedElbow.map((x,j)=>x-last.projectedElbow[j]))<6)
+  }
+  if(u>=.49&&u<=.69){
+   assert(Math.hypot(hand.end[0]-65,hand.end[1]+actor.legs+34)<1e-6)
+   reachSamples++
+  }
+  last=hand
+ }
+}
+console.log({reachSamples,maxWristStep})

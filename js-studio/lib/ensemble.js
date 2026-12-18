@@ -160,6 +160,7 @@ export const expressions={
 function face(c,p,o){
  const {oval:E,rect:R,path:P,line:L}=paint(c);
  const f=p.features,h=p.hair,b=p.cloth,a=p.accent;
+ const yaw=o.yaw,edge=smooth((yaw-.45)/.5);
  const hair=['greyBun','grey','gandhi'].includes(h)?'#a49eab':(['bob','crop','pigtails','messy','waves'].includes(h)?'#512f2a':'#302434');
  const long=['braid','flowers','veil','ponytail','waves','jasmine','locks','bob','pigtails','barrister','low','scarf','knot','sport'].includes(h);
  if(long)P('M-26 -3 Q-25 -28 0 -28Q28 -26 27 5 L30 32 Q18 27 15 13 L-17 14Q-19 32 -30 33Z',h==='veil'?b:hair,1.7);
@@ -230,13 +231,30 @@ function face(c,p,o){
  if(h==='pencil'){L(-21,4,-30,-13,2.6,a);L(-30,-13,-31,-15,1)}
  if(h==='phones'){P('M-27 2Q-32 -34 0 -31Q32 -34 27 2',null,3);for(let x of [-26,26])R(x-4,-6,8,16,4,a,1.5)}
  if(['flowers','jasmine','crown'].includes(h))for(let j=0;j<6;j++){E(-22+j*7,-14-6*Math.sin(j*.51),3,3.2,h==='flowers'?gold:white,.7);E(-22+j*7,-14-6*Math.sin(j*.51),1,1,red)}
- if(f.includes('earrings')||f.includes('stud'))for(const x of [-24,24]){E(x,6,2,2,gold,.9);if(f.includes('earrings'))E(x,11,2.8,3,gold,1)}
+ if(yaw>0){
+  c.save();c.globalAlpha*=smooth(yaw*2);
+  const ear=-23+20*yaw;
+  if(!['bald','gandhi','grey','phones'].includes(h)){
+   c.save();c.globalAlpha*=yaw;
+   P('M-23 -11 Q-31 7 -16 19 Q'+(ear-4)+' 16 '+ear+' 6 Q'+(ear-1)+' -5 '+(ear+4)+' -12 Z',hair,1.25);
+   P('M-22 -5 Q-23 3 -18 7',null,1,'#fff3');c.restore()
+  }
+  if(h!=='phones'){E(ear,4,3.6,4.8,'#f4e5db',1.1);L(ear-1,3,ear+.4,5,.9,'#bd8981')}
+  c.globalAlpha*=edge
+  P('M24 -3 Q24 0 27 1 Q30 5 23.8 5',white,1.6)
+  c.restore()
+ }
+ if(f.includes('earrings')||f.includes('stud'))for(const x of (yaw>.45?[-23+20*yaw]:[-24+20*yaw,24])){E(x,6,2,2,gold,.9);if(f.includes('earrings'))E(x,11,2.8,3,gold,1)}
  if(f.includes('beard'))P('M-24 2Q-16 18 -9 12Q-2 7 12 12Q20 14 24 3Q24 26 2 30Q-24 26 -24 2Z',hair,1.2);
  const [brow,tip,open,mw,smile,gape]=o.muscles;
- const offset=2+o.gaze[0]*2;
+ const offset=mix(2+o.gaze[0]*2,17.2,yaw);
+ if(yaw>.1&&/specs|goggles|shades/.test(f))L(-23+20*yaw,1,offset-11,-1,1.2);
  c.save();c.translate(offset,0);
  for(const d of [-1,1]){
-  const x=d*8.25,y=1,gx=x+o.gaze[0]*1.4,gy=y+o.gaze[1]*1.7;
+  const visibility=d>0?1-smooth((yaw-.45)/.30):1;
+  if(visibility<.001)continue;
+  const x=d*(8.25-3.3*yaw),y=1,gx=x+o.gaze[0]*1.4,gy=y+o.gaze[1]*1.7;
+  c.save();c.translate(x,0);c.scale(visibility*(1-.11*yaw),1);c.translate(-x,0);
   E(x+4*d,6,4,2,'#ff999046');
   if(f.includes('freckles'))for(let j=0;j<3;j++)E(x+d*(4+j*1.65),5+j%2*2,.65,.62,'#a2513e');
   const v=open*(1-o.blink);
@@ -251,9 +269,11 @@ function face(c,p,o){
   P('M'+(x-4.4)+' '+(h+tip*d)+' Q'+x+' '+(h-3.1)+' '+(x+4.4)+' '+(h-tip*d)+' Q'+x+' '+(h+1.2)+' '+(x-4.4)+' '+(h+tip*d),ink);
   if(/specs|goggles|shades/.test(f)){
    E(x,y,6.4,5.9,f.includes('shades')?'#292039':'#b5e4f724',1.15);
-   L(-2,0,2,0,1.1);L(x+1,-3,x+3,-1,.95,'#fff9')
+   if(yaw<.66)L(-2,0,2,0,1.1);L(x+1,-3,x+3,-1,.95,'#fff9')
   }
+  c.restore();
  }
+ c.scale(1-.49*yaw,1);
  if(f.includes('bindi'))E(0,-8,1.42,1.42,red);
  const g=Math.max(gape,o.talk*5);
  if(g>.5){
@@ -283,7 +303,7 @@ export function solve(start,goal,a,b,side){
  const t=(a*a-b*b+d*d)/(2*d),h=side*Math.sqrt(Math.max(0,a*a-t*t));
  return {start,joint:[start[0]+x*t-y*h,start[1]+y*t+x*h],end:[start[0]+x*d,start[1]+y*d],miss:Math.abs(want-d)};
 }
-export const actions=['Idle','Walk','Run','Wave','Point','Nod','No','Shrug','Cheer','Flinch','Laugh','Gasp','Bow','Lift','Offer','Jump','Salute','Listen','Think','Clap','Brace','Catch','Inspect','Push'];
+export const actions=['Idle','Walk','Run','Wave','Point','Nod','No','Shrug','Cheer','Flinch','Laugh','Gasp','Bow','Lift','Offer','Jump','Salute','Listen','Think','Clap','Brace','Catch','Inspect','Push','Reach'];
 export function performance(id,action,time){
  const p=member(id),t=time*p.tempo;
  if(!actions.includes(action))throw Error('Unknown action '+action);
@@ -319,8 +339,9 @@ export function performance(id,action,time){
   v.r=[18-swing,-p.legs-(run?18:0)-Math.abs(swing)*.45];
   if(run){
    v.l=[12+swing,-p.legs-25-.43*swing];v.r=[12-swing,-p.legs-25+.43*swing];
-   v.poles=[1,1];v.sideProfile=true;v.frontLeft=true;
+   v.poles=[1,1];v.sideProfile=true;v.frontLeft=true;v.yaw=.82;v.roll=.95*Math.sin(tau*phase);
   }
+  if(!run){v.yaw=.55;v.roll=.65*Math.sin(tau*phase)}
   v.look=[1,0];v.expr=run?'focused':'calm';v.intensity=1;
   return v
  }
@@ -334,6 +355,16 @@ export function performance(id,action,time){
    v.lift=[hop*height,hop*height];v.hipBob=hop*height-crouch*9;
    v.tilt=.14*crouch;reach([-39,y-82-hop*height],[39,y-82-hop*height]);
    v.hands=['fist','fist'];v.expr='delighted';break}
+  case 'Reach':{
+   const lead=beat(.01,.09)-beat(.78,.98),drive=beat(.13,.46)-beat(.70,.94)
+   const arm=beat(.19,.49)-beat(.69,.91),wrap=beat(.49,.56)-beat(.63,.69)
+   const arc=7*Math.sin(arm*Math.PI)
+   v.yaw=.83*(beat(.05,.23)-beat(.74,.97));v.bodyYaw=.55*drive
+   v.tilt=.15*drive-.055*prep;v.headTilt=.13*lead-.19*drive
+   v.pelvisShift=4*drive;v.roll=drive;v.bend=.13*prep
+   v.expr=u<.49?'curious':'focused';v.intensity=lead;v.look=[lead,.38*lead]
+   v.poles=[1,1];v.r=[22+43*arm,y+6-40*arm-arc];v.l=[-22-7*drive,y+5-5*drive]
+   v.hands=['rest','open'];v.curl=wrap+.28*(1-arm);v.wrists=[undefined,Math.PI-(Math.PI-1.55)*arm];break}
   case 'Point':v.gaze=[1,0];v.tilt=.13*w;reach([-22,y-12],[65,y-44]);v.hands[1]='point';v.expr='focused';break;
   case 'Wave':v.hands[1]='open';reach(v.l,[40+9*Math.sin(u*tau*3),y-72]);v.expr='grin';v.headTilt=-.1*w;break;
   case 'Nod':v.headTilt=.14*w;v.bend=.18*w*(.6-.4*Math.cos(u*tau*3));v.expr='relief';break;
@@ -387,6 +418,20 @@ export function performance(id,action,time){
  else if(v.look[0]===.11)v.look=[beat(.035,.115)-beat(.72,.89),0];
  return v
 }
+function directArm(link,v,i){
+  const {start,joint:elbow,end}=link,d=i*2-1;
+  // Draw the elbow in projection as the forearm swings toward camera.
+  const outward=smooth((d*(end[0]-start[0])-6)/14);
+  const projection=smooth((Math.hypot(end[0]-start[0],end[1]-start[1])-1)/16);
+  const joint=blend(blend(start,end,.5),elbow,projection*(v.poles?.[i]===d ? .43+.48*outward : .49));
+  const w=v.wrists?.[i]??(v.hands?.[i]==='point'?0:
+    v.hands?.[i]==='open'?Math.atan2(end[0]-joint[0],Math.max(6,joint[1]-end[1])):
+    Math.atan2(joint[0]-end[0],Math.max(8,end[1]-joint[1])));
+  link.projectedElbow=joint;
+  const mode=v.hands?.[i]||'rest';
+  link.wristAngle=w+(v.wrists?.[i]==null&&(mode==='rest'||mode==='grip'&&v.action==='Lift')?Math.PI:0)
+  return link
+}
 export function skeleton(id,pose={}){
  const p=member(id),{pelvisShift=0,hipBob=0,bend=0,tilt=0,lift=[0,0],feet=[0,0],sideProfile=false}=pose;
  const hip=[pelvisShift,-p.legs+17*bend-hipBob],angle=tilt+.66*bend;
@@ -399,37 +444,51 @@ export function skeleton(id,pose={}){
  const arms=[],legs=[];
  for(let i=0;i<2;i++){
   let d=i*2-1,k=i?'r':'l';
-  const sh=at((sideProfile?i?11:4:14*d)*p.width,-42);
-  const target=pose[k]||[d*22,-p.legs+10];
+  const target=pose[k]||[d*22,-p.legs+7];
+  const sh=at((sideProfile?i?11:4:14*d)*p.width,-42+d*(pose.roll||0)*1.6);
+  // Scapula glides with reach. Do not extend either arm segment.
+  const dx=target[0]-sh[0],dy=target[1]-sh[1],distance=Math.hypot(dx,dy);
+  const glide=3.6*smooth((distance-38)/16);
+  sh[0]+=glide*dx/(distance||1);sh[1]+=glide*dy/(distance||1)-2.3*smooth(-dy/35);
   const pole=pose.poles?.[i]??(i?-1:1);
-  arms.push(solve(sh,target,27.25,26.5,pole));
+  arms.push(directArm(solve(sh,target,27.25,26.5,pole),pose,i));
   legs.push(solve([hip[0]+7*p.width*d,hip[1]],[10*d+feet[i],-lift[i]-4],p.legs*.516,p.legs*.505,pose.action==='Walk'||pose.action==='Run'?-1:-d));
  }
  return {hip,angle,at,arms,legs}
 }
-export function glove(c,mode,side,held,angle){
- const {oval:E,rect:R,line:L,local,path:P}=paint(c);
- const leather='#553b49',lit='#936653';
- c.save();c.scale(side,1);
- const curl=mode==='grip'||mode==='fist';
- R(-3.1,1.35,6.2,2.4,.9,'#f5d598',.85);
- E(0,-.18,3.72,3.68,leather,1.15);
- const digit=(x,y,X,Y,r)=>{L(x,y,X,Y,r+1.02);L(x,y,X,Y,r,leather);L(x-.25,y,X-.25,Y,.43,lit)};
- if(mode==='rest'){digit(-1,0,-1,3.35,1.6);digit(.93,0,1.1,3,1.5)}
- else if(mode==='open'){
-  for(let i=0;i<4;i++)digit(-2.55+1.7*i,-2,-3.7+2.45*i,[-5.7,-7.4,-7,-5.2][i],1.57)
- }else if(mode==='point')digit(1,-2,10,-2,2.13);
- else if(mode==='pinch')digit(1,-2,5.6,-4.4,2);
- if(held){c.save();c.scale(side,1);c.rotate(-angle);held(c);c.restore()}
- if(mode!=='open'&&mode!=='rest'){
-  for(let j=0;j<(mode==='grip'?4:3);j++){
-   const y=j*1.41-2.35;
-   digit(curl?-.65:.28,y,3.1-.25*j,y+.48,1.2);
-  }
+// Palm space points up. Each finger has a knuckle, a middle joint and a tapered tip.
+export function glove(c,mode,side,held,angle=0,closure){
+ const {oval:E,rect:R,path:P}=paint(c)
+ const palm='#694737',shade='#442937',shine='#aa7854'
+ c.save();c.scale(side,1)
+ const rest=mode==='rest',pinch=mode==='pinch',point=mode==='point'
+ const bend=limit(closure??(mode==='open'?0:rest?.32:mode==='grip'?.85:1))
+ const finger=(q,width)=>{
+  const path='M'+q[0]+' Q'+q[1]+' '+q[2]
+  P(path,null,width+1,ink);P(path,null,width,palm)
+  c.save();c.translate(-.15,-.23);P(path,null,width*.31,shine);c.restore()
+  E(...q[2],width*.39,width*.38,'#98694f')
  }
- if(mode==='open')digit(-2,.1,-5,-2.4,2);
- else if(mode==='pinch')digit(-1,1,5.5,-.7,1.9);
- else digit(-2.8,.55,curl?.65:-1,-1.85,2.08);
+ P('M-2.2 3 Q-4 .7 -3.35 -2.1 Q-1 -3.4 2.8 -2.7 Q4 -1 2.2 3Z',shade,1)
+ E(.15,-.25,3.05,2.75,palm)
+ R(-2.55,2.15,5.1,1.68,.65,'#f3bf77',.76)
+ if(held){c.save();c.scale(side,1);c.rotate(-angle);held(c);c.restore()}
+ for(let i=3;i>=0;i--){
+  const base=-2.5+i*1.68,length=[4.45,5.1,4.6,3.28][i]
+  const k=smooth((bend-.035*(3-i))/.88)
+  const x=base*1.49,y=-2-length
+  const flat=[[base,-1.8],[base*1.28,-2.1-length*.6],[x,y]]
+  const row=-2.55+1.35*i
+  const folded=[[2.45,row],[1,row-.34],[-.43+.21*i,row+.14]]
+  let q=flat.map((v,j)=>blend(v,folded[j],k))
+  if(rest)q=[[base,-1.3],[base*.94,-3.4],[base*.83,-3-length*.45]]
+  if(i===0&&point)q=[[1,-2.14],[5.25,-2.9],[8.25,-2.5]]
+  if(i===0&&pinch)q=[[.8,-2.4],[3.65,-5.5],[5.55,-3.22]]
+  finger(q,[1.55,1.52,1.41,1.23][i])
+ }
+ const thumb=pinch?[[-2,.6],[.5,2.2],[5.45,-.72]]:rest?[[-2,1],[-3.8,-.25],[-3.6,-2.8]]:
+  [[-2,1],[-4.55+bend*2.1,.15-bend],[-5.4+bend*5.76,-2.25+.88*bend]]
+ finger(thumb,1.92)
  c.restore()
 }
 export function drawActor(c,id,t,o={}){
@@ -455,30 +514,25 @@ export function drawActor(c,id,t,o={}){
   })
  };
  function arm(i){
-  const {start,joint:elbow,end}=arms[i],d=i*2-1;
-  // Draw the elbow in projection as the forearm swings toward camera.
-  const outward=smooth((d*(end[0]-start[0])-6)/14);
-  const joint=blend(blend(start,end,.5),elbow,v.poles?.[i]===d ? .30+.56*outward : .52);
-  const w=v.wrists?.[i]??(v.hands?.[i]==='point'?0:
-    v.hands?.[i]==='open'?limit(Math.atan2(end[0]-joint[0],joint[1]-end[1]),-.55,.55):
-    limit(Math.atan2(joint[0]-end[0],end[1]-joint[1]),-.85,.85));
+  const {start,end}=arms[i],d=i*2-1;
+  const {projectedElbow:joint,wristAngle:rotation}=arms[i];
   const a=blend(start,joint,.78),b=blend(joint,end,.22);
   P('M'+start+' L'+a+' Q'+joint+' '+b+' L'+end,null,3.2);
   const seam=blend(start,joint,.33);
   L(...start,...seam,5.3,ink);L(...start,...seam,3.2,p.cloth);
   E(...seam,1.8,1.8,p.accent,.65);
-  local(...end,w,()=>glove(c,v.hands?.[i]||'rest',d,i?v.heldR:v.heldL,w))
+  local(...end,rotation,()=>glove(c,v.hands?.[i]||'rest',d,i?v.heldR:v.heldL,rotation,i?v.curl:undefined))
  }
  leg(0);leg(1);
  const front=v.frontLeft||v.heldL||['Clap','Offer','Lift','Laugh','Bow'].includes(v.action);
  const rearRight=v.action==='Run'&&v.frontLeft;
  if(rearRight&&!v.hideArms?.[1])arm(1);
  if(!front&&!v.hideArms?.[0])arm(0);
- local(...hip,angle,()=>coat(c,p,turn),p.width,1);
+ local(...hip,angle,()=>coat(c,p,turn),p.width*(1-.22*limit(v.bodyYaw??v.yaw??(v.sideProfile?1:0))),1);
  const head=at(0,-73),blinkTime=((t*p.tempo+Number(p.id.slice(2))*.384)%3.47);
  local(...head,angle*.51+headTilt,()=>face(c,p,{
   gaze:Array.isArray(look)?look:[look,0],blink:v.blink??Math.max(0,1-Math.abs(blinkTime-1.55)/.082),
-  mood:expr,muscles:blend(expressions.calm,muscle,limit(intensity)),talk,sweat:v.sweat,sway:Math.sin(t*3)*.45+angle
+  yaw:limit(v.yaw??(v.sideProfile?1:0)),mood:expr,muscles:blend(expressions.calm,muscle,limit(intensity)),talk,sweat:v.sweat,sway:Math.sin(t*3)*.45+angle
  }));
  if(v.load&&v.paintLoad)local(...v.load,0,()=>v.paintLoad(c));
  if(front&&!v.hideArms?.[0])arm(0);if(!rearRight&&!v.deferFront&&!v.hideArms?.[1])arm(1);c.restore();

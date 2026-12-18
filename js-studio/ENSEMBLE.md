@@ -15,12 +15,22 @@ Use Node 24, Python with Pillow, FFmpeg and FFprobe on PATH and Chrome installed
 
 Open js-studio/runs/ensemble.html offline. Search by role, click a card to inspect, cycle actions and expressions, mirror, slow down and copy the ID. Append #sheet for a lineup or #verify for the browser drawing exercise. The gallery walks in place for inspection.
 
+## Turn, reach and recover
+
+Use the Angle selector in the gallery. Use yaw from 0 (front) through .47 (three-quarter) to 1 (profile), with turn set to 1 or -1 to choose the facing direction. Use bodyYaw independently for a look over the shoulder. The head, ear, eye visibility and accessory details are drawn on the card. This is a stylized side view with a flat torso. For a camera orbit, direct the relative head yaw per frame and update the texture. Do not rotate the plane edge-on.
+
+Use the Reach action for gaze lead, body preparation, elbow extension, finger closure and release. Its built-in right-hand target in actor coordinates is [65, -member(id).legs - 34], held from .49 to .69 of the cycle. For a custom target, animate r or l before the contact and keep the prop socket fixed during a static hold. An explicit wrists pair is measured in radians, curl controls the right hand from open to closed. Check arms[i].miss, projectedElbow and wristAngle after solving. Review both mirrored poses at final pixel scale.
+
+    python js-studio/tools/pose_sheets.py js-studio/runs/turn-test turns reach hands acting depth
+
+The Reach study is an illustrated contact test. For 3D, solve the actual mesh separately. Configure its local Y along the grip. The hand can swivel up to .50 rad around that axis. Fingers close at staggered times. Avoid any wrist approach that would require a sharp sideways kink and review thumb clearance from the reverse angle.
+
 ## Physical acting and solid handles
 
     node js-studio/tools/test_grip3d.mjs
     python js-studio/tools/pose_sheets.py js-studio/runs/poses
 
-The second command captures five still sheets with local Chrome. Append depth, hands, acting, faces or cast to select sheets. See tools/pose_lab.html for the executable two-handed pot setup. The images are diagnostic poses. Do not infer real-time timing from stills.
+The second command captures seven still sheets with local Chrome. Append turns, reach, depth, hands, acting, faces or cast to select sheets. See tools/pose_lab.html for the executable two-handed pot setup. The images are diagnostic poses. Do not infer real-time timing from stills.
 
 For illustrated movement use act(id, action, seconds) or performance from ensemble.js. Use the actor's tempo when placing an action on a word. Catch and Lift expose a local load centre and accept paintLoad(ctx) for drawing a ball of radius 13 or parcel of half-width 16. Use the actual prop dimensions for new choreography. Keep the support under the parcel until the fingers have closed. Check the supporting leg before launch and both feet in flight for running. Body mechanics are authored poses, not a dynamics simulation.
 
