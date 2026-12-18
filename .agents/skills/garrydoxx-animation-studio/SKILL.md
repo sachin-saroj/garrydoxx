@@ -11,6 +11,8 @@ On a new animation, check the renderer, run the ensemble tests and open the gene
 
 Study real objects and locations. Show the physical mechanism immediately. Design a foreground, working middle ground and believable background. Keep the original narration at its native speed. Plan gaze, preparation, contact, effort, reaction and recovery on the narration timeline. Avoid habitual sway and use the camera to reveal information. Check each gesture with audio muted. Show a short preview before full production.
 
+For hands and legs, run node js-studio/tools/test_grip3d.mjs alongside the pose suite. Review the relevant stills via tools/pose_sheets.py. Use the 3D grip module for round handles and declare spatialGrips in episode.json. Solve from the rendered shoulder to each physical handle. Reposition unreachable props or step closer. Never stretch arms, fake a depth lock with a screen coordinate or relax the tolerance. Direct Catch, Lift, Brace, Push and Inspect around their actual props and inspect the supporting feet.
+
 Use the grip schedule and independent geometry checks in ENSEMBLE.md. Reject missing measurements, skipped displacement tests, foot slide and hand or camera clipping. Report specific failures. Pass technical and human visual review separately. Preserve all original media and previous episodes. Never publish automatically.
 
 If references/local-direction.md exists locally, consult its story, lighting, audio and packaging notes. Its older casting and audit examples are superseded by ENSEMBLE.md. Use the repository proof as the executable example. A clean checkout needs no private add-on for the proof.

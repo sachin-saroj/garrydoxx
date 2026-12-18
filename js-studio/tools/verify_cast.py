@@ -10,11 +10,12 @@ def vector(values, n):
     require(isinstance(values,list) and len(values)==n and all(type(v) in (float,int) and math.isfinite(v) for v in values), 'Missing or invalid coordinates')
     return values
 
-def audit(data, expected, schedule, planted=False):
+def audit(data, expected, schedule, planted=False, spatial=()):
     rows=data['samples']
     require(data['renderer'] and len(rows)==expected and expected>0, 'Missing frames')
     for actor,start,end in schedule:
         require(isinstance(actor,str) and actor and type(start)==type(end)==int and 0<=start<=end<expected,'Bad grip schedule')
+    require(set(spatial).issubset({item[0] for item in schedule}), 'Undeclared spatial grip')
     prev=set()
     tests=total=0
     peak_px=peak_mm=slide=0
@@ -38,6 +39,8 @@ def audit(data, expected, schedule, planted=False):
             tests+=1
         errs=[]
         for actor,v in contacts.items():
+            if actor in spatial or 'tipGaps' in v:
+                require(v.get('locked') is True and all(abs(x)<=.002 for x in vector(v.get('tipGaps'),5)),f'Finger gap {i}')
             total+=1
             gap=1000*math.dist(vector(v['hand'],3),vector(v['anchor'],3))
             px=math.dist(vector(v['screen'],2),vector(v['goal'],2))
@@ -60,7 +63,7 @@ def audit(data, expected, schedule, planted=False):
 def verify(trace,config):
     data=json.loads(Path(trace).read_text(encoding='utf8'))
     cfg=json.loads(Path(config).read_text(encoding='utf8'))
-    return audit(data,cfg['frames'],cfg['grips'],cfg.get('planted',False))
+    return audit(data,cfg['frames'],cfg['grips'],cfg.get('planted',False),cfg.get('spatialGrips',[]))
 
 if __name__=='__main__':
     print(json.dumps(verify(*sys.argv[1:]),indent=2))

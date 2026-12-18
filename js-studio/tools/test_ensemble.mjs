@@ -18,6 +18,7 @@ for(const p of cast){
   for(let f=0;f<96;f++){
    const t=f/30,v=performance(p.id,action,t),rig=skeleton(p.id,{...v,action})
    for(const link of [...rig.legs,...rig.arms])assert([...link.joint,...link.end].every(Number.isFinite))
+   assert(rig.arms.every(link=>link.miss<1e-6),p.id+' '+action+' unreachable at '+f)
    if(['Walk','Run'].includes(action))for(let i=0;i<2;i++){
     const foot=rig.legs[i].end
     if(v.lift[i]<1e-7){

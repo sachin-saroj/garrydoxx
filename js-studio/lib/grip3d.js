@@ -1,0 +1,111 @@
+// Metres. Socket origin is the centre of a straight cylindrical handle, local +Y along its axis.
+// Inject the episode's Three namespace so all geometry uses the same renderer.
+export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sleeve=0x157978}={}){
+ if(![1,-1].includes(side)||radius<.012||radius>.032||!(upper>0&&lower>0))throw Error('Invalid arm dimensions')
+ const V=(...a)=>new T.Vector3(...a),arm=new T.Group(),hand=new T.Group()
+ scene.add(arm);arm.add(hand)
+ const material=color=>new T.MeshStandardMaterial({color,roughness:.68})
+ const ink=material(0x21182a),leather=material(0x633f39),trim=material(0xffbe57),cloth=material(sleeve)
+ const ball=new T.SphereGeometry(1,20,14),rod=new T.CylinderGeometry(1,1,1,16)
+ function mesh(group,geo,mat){
+  const m=new T.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;group.add(m);return m
+ }
+ function oval(x,y,z,w,h,d,mat){
+  const m=mesh(hand,ball,mat);m.position.set(x,y,z);m.scale.set(w,h,d);return m
+ }
+ const axis=V(0,1,0)
+ function align(m,a,b,r){
+  const diff=b.clone().sub(a)
+  m.position.lerpVectors(a,b,.5);m.scale.set(r,diff.length(),r)
+  m.quaternion.setFromUnitVectors(axis,diff.normalize())
+ }
+ const elbowBall=mesh(arm,ball,ink);elbowBall.scale.setScalar(.014)
+ const links=[ink,ink,cloth,trim,trim].map(m=>mesh(arm,rod,m))
+ const wrist=V(-side*(radius+.042),0,0)
+ oval(-side*(radius+.017),0,0,.018,.042,.032,leather)
+ oval(wrist.x,0,0,.015,.023,.022,ink)
+ const digits=[]
+ for(let i=0;i<5;i++){
+  const thumb=i===4,r=thumb?.010:.0084
+  const nodes=Array.from({length:8},()=>oval(0,0,0,r,r,r,leather))
+  const rods=nodes.slice(1).map(()=>mesh(hand,rod,leather))
+  digits.push({r,nodes,rods})
+ }
+ function curl(amount){
+  digits.forEach(({r,nodes,rods},i)=>{
+   const thumb=i===4
+   nodes.forEach((node,j)=>{
+    const u=j/(nodes.length-1),a=(thumb?-1:1)*u*(thumb?2.13:2.89)*amount
+    const radial=radius+r+.00072+(1-amount)*.025*u
+    node.position.set(-side*Math.cos(a)*radial,thumb?.031-u*.025:.026-i*.0175,Math.sin(a)*radial+(thumb?-1:1)*u*(1-amount)*.068)
+    if(j)align(rods[j-1],nodes[j-1].position,node.position,r)
+   })
+  })
+ }
+ const centre=new T.Object3D();hand.add(centre)
+ function solve({shoulder,socket,pole=V(0,-1,0),close=1,offset=V()}){
+  if(close<0||close>1||!Number.isFinite(close))throw Error('Bad finger closure')
+  const shape=socket.geometry?.parameters
+  if(!shape||shape.radiusTop!==radius||shape.radiusBottom!==radius||shape.height<.09)
+   throw Error('Use a matching cylindrical handle mesh, at least 90 mm tall')
+  socket.updateWorldMatrix(true,false)
+  if(socket.getWorldScale(V()).distanceTo(V(1,1,1))>1e-5)throw Error('Socket needs unit world scale')
+  const target=socket.getWorldPosition(V()),q=socket.getWorldQuaternion(new T.Quaternion())
+  const delta=wrist.clone().applyQuaternion(q)
+  const dir=target.clone().add(delta).add(offset).sub(shoulder)
+  const dist=dir.length()
+  if(!(dist>1e-6))throw Error('Grip at shoulder')
+  dir.normalize()
+  const d=T.MathUtils.clamp(dist,Math.abs(upper-lower)+.0001,upper+lower-.0001)
+  const along=(d*d+upper*upper-lower*lower)/(2*d)
+  const normal=pole.clone().addScaledVector(dir,-pole.dot(dir))
+  if(normal.lengthSq()<1e-9)throw Error('Choose a bend pole away from arm axis')
+  const elbow=shoulder.clone().addScaledVector(dir,along).addScaledVector(normal.normalize(),Math.sqrt(Math.max(0,upper*upper-along*along)))
+  const end=shoulder.clone().addScaledVector(dir,d)
+  elbowBall.position.copy(elbow)
+  align(links[0],shoulder,elbow,.014);align(links[1],elbow,end,.012)
+  const cuff=shoulder.clone().lerp(elbow,.43)
+  align(links[2],shoulder,cuff,.024)
+  align(links[3],cuff,cuff.clone().lerp(elbow,.065),.025)
+  align(links[4],end.clone().lerp(elbow,.1),end.clone().lerp(elbow,.055),.017)
+  hand.position.copy(end).sub(delta);hand.quaternion.copy(q);curl(close)
+  arm.updateWorldMatrix(true,true)
+  const actual=centre.getWorldPosition(V())
+  const tips=digits.map(({nodes,r})=>{
+   const pos=socket.worldToLocal(nodes.at(-1).getWorldPosition(V()))
+   return Math.hypot(Math.hypot(pos.x,pos.z)-radius-r,Math.max(0,Math.abs(pos.y)+r-shape.height/2))
+  })
+  const gap=actual.distanceTo(target)
+  return {actual,target,elbow,end,tips,gap,locked:close===1&&gap<=.002&&tips.every(x=>Math.abs(x)<=.002)}
+ }
+ function evidence(id,solution,camera,width,height){
+  const screen=v=>{const p=v.clone().project(camera);return [(1+p.x)*width/2,(1-p.y)*height/2]}
+  const a=screen(solution.actual),b=screen(solution.target)
+  return {id,hand:solution.actual.toArray(),anchor:solution.target.toArray(),screen:a,goal:b,px:Math.hypot(a[0]-b[0],a[1]-b[1]),tipGaps:solution.tips,locked:solution.locked}
+ }
+ function dispose(){
+  scene.remove(arm)
+  for(const item of [ink,cloth,leather,trim,ball,rod])item.dispose()
+ }
+ return {arm,hand,solve,evidence,dispose}
+}
+
+// A real wrist displacement for capture.js negative controls, preserving projected depth.
+export function challengeOffset(T,socket,camera,pixels,width){
+ if(!(width>0))throw Error('Need actual output width')
+ camera.updateMatrixWorld()
+ const anchor=socket.getWorldPosition(new T.Vector3())
+ const screen=anchor.clone().project(camera)
+ screen.x+=2*pixels/width
+ return screen.unproject(camera).sub(anchor)
+}
+
+// Convert a rendered Ensemble shoulder into metres, including a card's parent transforms.
+// origin = canvas coordinates of the planted root. pixels = canvas pixels per rig unit.
+export function shoulderFromCard(T,card,body,index,{origin,pixels,size,turn=1}){
+ const [x,y]=body.arms[index].start
+ const [width,height]=size
+ const {width:w,height:h}=card.geometry.parameters
+ return card.localToWorld(new T.Vector3(((origin[0]+x*turn*pixels)/width-.5)*w,
+  (.5-(origin[1]+y*pixels)/height)*h,0))
+}

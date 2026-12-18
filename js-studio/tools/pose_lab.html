@@ -1,0 +1,116 @@
+<!doctype html><meta charset=utf-8>
+<style>
+body{margin:0;background:#101b30;color:#fcf5e8;font:600 24px 'Segoe UI';padding:30px}
+header{display:flex;justify-content:space-between;align-items:center;margin:0 8px 22px}
+small{letter-spacing:3px;color:#81deca;font-size:14px}
+main{display:grid;gap:14px}
+article{background:linear-gradient(145deg,#fff6db,#edc991);color:#262238;text-align:center;border-radius:18px;overflow:hidden}
+canvas{display:block;width:100%}footer{font-size:17px;background:#ffffff80;padding:10px}
+</style>
+<header><span id=title></span><small>GARRYDOXX &nbsp; / &nbsp; ENSEMBLE</small></header><main></main>
+<script type=module>
+import * as T from '../pilot/vendor/three.module.js'
+import {cast,drawActor,performance as act,expressions,glove} from '../lib/ensemble.js'
+import {createGrip,shoulderFromCard} from '../lib/grip3d.js'
+const mode=location.hash.slice(1), grid=document.querySelector('main')
+function sheet(name,cols){
+ document.querySelector('#title').textContent=name
+ grid.style.gridTemplateColumns='repeat('+cols+',1fr)'
+}
+function card(w,h,label){
+ const el=document.createElement('article'),cv=document.createElement('canvas'),caption=document.createElement('footer')
+ cv.width=w;cv.height=h;caption.textContent=label;el.append(cv,caption);grid.append(el)
+ return cv.getContext('2d')
+}
+if(mode==='cast'){
+ sheet('01    /    People & costumes',9)
+ for(const p of cast){
+  const c=card(324,414,p.id+'  ·  '+p.name)
+  c.translate(162,390);c.scale(2.26,2.26);drawActor(c,p.id,.1,{action:'Idle',blink:0})
+ }
+}
+if(mode==='faces'){
+ sheet('02    /    Expressions',6)
+ for(const [i,expr] of Object.keys(expressions).entries()){
+  const c=card(380,330,expr)
+  c.translate(190,777);c.scale(5,5);drawActor(c,'GD06',0,{expr,blink:0,look:[['suspicious','doubtful','smug'].includes(expr)?1:0,0],sweat:expr==='shocked'?1:0})
+ }
+}
+if(mode==='acting'){
+ sheet('03    /    Body mechanics',5)
+ const rows=[['GD06','Run',[.0,.16,.32,.43,.58]],['GD10','Lift',[.04,.24,.36,.50,.63]],['GD04','Flinch',[.03,.19,.35,.45,.77]],['GD01','Catch',[.12,.20,.31,.40,.65]]]
+ for(const [id,a,phases] of rows)for(const u of phases){
+  const p=cast.find(x=>x.id===id),t=(a==='Run'?u/1.73:u*2.35)/p.tempo
+  const c=card(412,460,a+'   /   '+Math.round(t*30)+'f')
+  c.translate(180,435);c.scale(2.55,2.55)
+  c.fillStyle='#66393433';c.beginPath();c.ellipse(0,0,35,3,0,0,7);c.fill()
+  if(a==='Lift'){
+   c.fillStyle='#86502e';c.fillRect(8,-p.legs+33,40,p.legs-33);c.fillStyle='#bd7645';c.fillRect(6,-p.legs+33,44,3)
+  }
+  drawActor(c,id,t,{action:a,blink:0,paintLoad(ctx){
+   ctx.strokeStyle='#432339';ctx.lineWidth=1.5
+   if(a==='Catch'){
+    ctx.fillStyle='#be333f';ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fill();ctx.stroke()
+    ctx.strokeStyle='#fff5ca';ctx.beginPath();ctx.moveTo(-6,-11);ctx.quadraticCurveTo(4,0,-6,11);ctx.stroke()
+   }else{
+    ctx.fillStyle='#ac4929';ctx.fillRect(-16,-12,32,24);ctx.strokeRect(-16,-12,32,24)
+    ctx.fillStyle='#efbc61';ctx.fillRect(-3,-12,6,24);ctx.fillRect(-16,-9,32,3)
+   }
+  }})
+ }
+}
+if(mode==='hands'){
+ sheet('04    /    Hand silhouettes',3)
+ for(const name of ['rest','open','point','fist','pinch','grip']){
+  const c=card(440,310,name)
+  c.translate(185,175);c.scale(18,18);c.lineCap='round';c.lineWidth=2.8;c.strokeStyle='#211929'
+  c.beginPath();c.moveTo(-4,12);c.lineTo(0,1);c.stroke()
+  glove(c,name,1,name==='grip'?ctx=>{ctx.fillStyle='#be5826';ctx.fillRect(0,-10,2.5,23)}:null,0)
+ }
+}
+if(mode==='depth'){
+ sheet('05    /    Two-handed lift   ·   world-space grip',3)
+ const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+ r.setSize(720,720)
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.02,20)
+ scene.background=new T.Color(0xffedce)
+ const sun=new T.DirectionalLight(0xfff1de,3.1);sun.position.set(-2,4,3)
+ scene.add(sun,new T.HemisphereLight(0xffffff,0xddaeae,1.95))
+ const cv=document.createElement('canvas');cv.width=cv.height=1200
+ const g=cv.getContext('2d');g.translate(600,1130);g.scale(6.4,6.4)
+ const body=drawActor(g,'GD10',0,{hideArms:[true,true],expr:'focused',look:[0,1],bend:.12,headTilt:-.09})
+ const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace
+ const plate=new T.Mesh(new T.PlaneGeometry(1.875,1.875),new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.4,side:T.DoubleSide}))
+ plate.position.y=.828125;scene.add(plate)
+ const pot=new T.Group();scene.add(pot)
+ function tube(x,y,z,a,b,h,col){
+  const m=new T.Mesh(new T.CylinderGeometry(a,b,h,48),new T.MeshStandardMaterial({color:col,metalness:.23,roughness:.39}))
+  m.position.set(x,y,z);pot.add(m);return m
+ }
+ tube(0,0,0,.236,.192,.225,0xb53822);tube(0,.115,0,.25,.25,.022,0xffb744)
+ tube(0,.14,0,.124,.24,.04,0xce4f2b);tube(0,.175,0,.045,.045,.04,0x442437)
+ tube(0,-.114,0,.192,.182,.018,0x482436)
+ const grips=[-1,1].map((side,i)=>{
+  for(const h of [-.077,.077])tube(.26*side,h,0,.017,.017,.124,0xc9924b).rotation.z=Math.PI/2
+  const socket=tube(.31*side,0,0,.021,.021,.17,0xfdb648)
+  const rig=createGrip(T,scene,{side:-side,sleeve:0xb83327})
+  const shoulder=shoulderFromCard(T,plate,body,i,{origin:[600,1130],pixels:6.4,size:[1200,1200]})
+  return {rig,socket,shoulder,side}
+ })
+ for(const [i,label] of ['Front','Left 30°','Right 30°','Near grip','Tilted load','Reverse grip'].entries()){
+  const near=i===3||i===5
+  pot.rotation.set(.04,i===4?.24:0,i===4?-.22:0)
+  pot.position.set(0,.68,.365)
+  const angle=[0,-.52,.52,1.05,.12,-.94][i],dist=near?.55:2.91
+  const aim=near?new T.Vector3(i===3?.31:-.31,.68,.365):new T.Vector3(0,.811,0)
+  cam.position.copy(aim).add(new T.Vector3(Math.sin(angle)*dist,.09,Math.cos(angle)*dist));cam.lookAt(aim);cam.updateMatrixWorld()
+  const c=card(720,720,label)
+  for(const {rig,socket,shoulder,side} of grips){
+   const hit=rig.solve({shoulder,socket,pole:new T.Vector3(.65*side,-1,0)})
+   if(!hit.locked)throw Error('Unreachable grip '+i+' '+hit.gap)
+  }
+  r.render(scene,cam);c.drawImage(r.domElement,0,0)
+ }
+}
+document.body.dataset.done=mode
+</script>

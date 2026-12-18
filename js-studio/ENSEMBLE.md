@@ -15,6 +15,29 @@ Use Node 24, Python with Pillow, FFmpeg and FFprobe on PATH and Chrome installed
 
 Open js-studio/runs/ensemble.html offline. Search by role, click a card to inspect, cycle actions and expressions, mirror, slow down and copy the ID. Append #sheet for a lineup or #verify for the browser drawing exercise. The gallery walks in place for inspection.
 
+## Physical acting and solid handles
+
+    node js-studio/tools/test_grip3d.mjs
+    python js-studio/tools/pose_sheets.py js-studio/runs/poses
+
+The second command captures five still sheets with local Chrome. Append depth, hands, acting, faces or cast to select sheets. See tools/pose_lab.html for the executable two-handed pot setup. The images are diagnostic poses. Do not infer real-time timing from stills.
+
+For illustrated movement use act(id, action, seconds) or performance from ensemble.js. Use the actor's tempo when placing an action on a word. Catch and Lift expose a local load centre and accept paintLoad(ctx) for drawing a ball of radius 13 or parcel of half-width 16. Use the actual prop dimensions for new choreography. Keep the support under the parcel until the fingers have closed. Check the supporting leg before launch and both feet in flight for running. Body mechanics are authored poses, not a dynamics simulation.
+
+For contact in depth, use lib/grip3d.js. New episode cast.js exposes createGrip, shoulderFromCard and challengeOffset. Place the actor on a centred PlaneGeometry with hideArms enabled only for replaced limbs. Solve after updating camera and prop transforms, before rendering. Pass each actual straight cylindrical handle mesh at unit world scale. The solver expects local Y along the handle, radius 12–32 mm and length at least 90 mm. Use one instance per arm. Keep the scene root untransformed. Orient each mesh around its axis to match the wrist. Keep the pole away from the reach axis. Avoid pushing a smaller actor beyond reach. Reblock the approach, stance or prop distance if a grip fails.
+
+    // During setup. T is the same Three namespace used by the episode.
+    const arm = createGrip(T, scene, {side:-1, radius:.021, sleeve:0xb83327})
+    // During draw(f, offsetPx=0). Canvas origin and scale must match the drawing.
+    const shoulder = shoulderFromCard(T, plate, body, 1, {
+      origin:[600,1130], pixels:6.4, size:[1200,1200], turn:1
+    })
+    const offset = challengeOffset(T, handle, camera, offsetPx, width)
+    const hit = arm.solve({shoulder, socket:handle, pole:new T.Vector3(.65,-1,0), close:1, offset})
+    const entry = arm.evidence('chef.right',hit,camera,width,height)
+
+Return entry in contacts during the scheduled hold. Declare spatialGrips with these IDs alongside grips in episode.json. Use actual output pixel dimensions. The 12 px test must move the arm, leaving the mesh fixed. Use close from zero to one to animate wrapping. On exit release before moving the handle. Dispose the rig when the scene is discarded. Check all five tip distances and independent handle-centre alignment. This solver covers round handles only. A sheet, phone, fabric, tapered grip or flexible wrapper needs its own contact model. Do not certify one using a proxy cylinder.
+
 ## Direct the performance
 
 Select by role, age, silhouette, era and goal. Record each cast ID, costume, dominant hand, gaze target, beat and reaction in the brief. Read cast, expressions and actions directly from js-studio/lib/ensemble.js. Extend that library when a role actually needs new art. Keep Garry separate. Never default an unknown ID to the driver. The template below assumes canvas y increases downward, ground at groundY, time t in seconds.

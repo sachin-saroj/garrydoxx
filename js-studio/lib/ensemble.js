@@ -283,7 +283,7 @@ export function solve(start,goal,a,b,side){
  const t=(a*a-b*b+d*d)/(2*d),h=side*Math.sqrt(Math.max(0,a*a-t*t));
  return {start,joint:[start[0]+x*t-y*h,start[1]+y*t+x*h],end:[start[0]+x*d,start[1]+y*d],miss:Math.abs(want-d)};
 }
-export const actions=['Idle','Walk','Run','Wave','Point','Nod','No','Shrug','Cheer','Flinch','Laugh','Gasp','Bow','Lift','Offer','Jump','Salute','Listen','Think','Clap'];
+export const actions=['Idle','Walk','Run','Wave','Point','Nod','No','Shrug','Cheer','Flinch','Laugh','Gasp','Bow','Lift','Offer','Jump','Salute','Listen','Think','Clap','Brace','Catch','Inspect','Push'];
 export function performance(id,action,time){
  const p=member(id),t=time*p.tempo;
  if(!actions.includes(action))throw Error('Unknown action '+action);
@@ -291,27 +291,36 @@ export function performance(id,action,time){
  const phase=walking?t*freq:t/2.35,u=phase%1;
  const beat=(a,b)=>smooth((u-a)/(b-a));
  const w=beat(.13,.38)-beat(.72,.97),prep=Math.sin(Math.PI*beat(.03,.24)),pulse=Math.sin(u*tau),s=Math.sin(t*3.7);
- const v={x:0,hipBob:0,pelvisShift:0,tilt:s*.012,headTilt:-.035*s,bend:0,feet:[0,0],lift:[0,0],angles:[0,0],
-  l:[-23,-p.legs+9+s],r:[23,-p.legs+9-s],hands:['rest','rest'],expr:'calm',intensity:w,look:[.11,0]};
+ const v={action,x:0,hipBob:0,pelvisShift:0,tilt:s*.012,headTilt:-.035*s,bend:0,feet:[0,0],lift:[0,0],angles:[0,0],
+  l:[-23,-p.legs+6+s],r:[23,-p.legs+6-s],hands:['rest','rest'],expr:'calm',intensity:w,look:[.11,0]};
  const reach=(l,r,k=w)=>{v.l=blend(v.l,l,k);v.r=blend(v.r,r,k)};
  if(walking){
-  const span=run?43:28;
+  const span=Math.min(run?39:27,p.legs*(run?.91:.65));
+  const support=run?.37:.5;
+  v.pelvisShift=1.35*Math.sin(tau*phase);
+  v.headTilt=-.04*Math.cos(phase*tau);
+  v.hands=run?['fist','fist']:['rest','rest'];
   v.x=2*span*phase;
   for(let i=0;i<2;i++){
-   const a=(phase+i*.5)%1,b=limit((a-.5)*2);
-   v.feet[i]=a<.5?span*(.5-a*2):span*(smooth(b)-.5);
+   const a=(phase+i*.5)%1,b=limit((a-support)/(1-support));
+   // Zero world velocity at toe off and landing. The planted leg carries the root.
+   v.feet[i]=span*(support-2*a+2*smooth(b))-(2*i-1)*(run?8:4);
    v.lift[i]=(run?20:9)*Math.sin(b*Math.PI)**2;
-   v.angles[i]=.37*Math.sin(b*tau);
+   v.angles[i]=.42*Math.sin(b*tau)*Math.sin(b*Math.PI);
   }
   v.hipBob=(run?4:2)*Math.sin(phase*tau*2-Math.PI*.5);
   for(let i=0;i<2;i++){
-   const dx=v.feet[i]+(2*i-1)*(10-7*p.width);
+   const dx=v.feet[i]-v.pelvisShift+(2*i-1)*(10-7*p.width);
    v.hipBob=Math.min(v.hipBob,Math.sqrt((p.legs*1.021-.02)**2-dx**2)+4+v.lift[i]-p.legs);
   }
-  v.tilt=run?.19:.05;
-  const swing=(run?27:18)*Math.cos(phase*tau);
-  v.l=[-18-swing,-p.legs-(run?18:0)-Math.abs(swing)*.45];
-  v.r=[18+swing,-p.legs-(run?18:0)-Math.abs(swing)*.45];
+  v.tilt=(run?.18:.045)+.018*Math.sin(tau*phase);
+  const swing=(run?31:18)*Math.cos((phase+.06)*tau);
+  v.l=[-18+swing,-p.legs-(run?18:0)-Math.abs(swing)*.45];
+  v.r=[18-swing,-p.legs-(run?18:0)-Math.abs(swing)*.45];
+  if(run){
+   v.l=[12+swing,-p.legs-25-.43*swing];v.r=[12-swing,-p.legs-25+.43*swing];
+   v.poles=[1,1];v.sideProfile=true;v.frontLeft=true;
+  }
   v.look=[1,0];v.expr=run?'focused':'calm';v.intensity=1;
   return v
  }
@@ -337,12 +346,42 @@ export function performance(id,action,time){
   case 'Gasp':v.intensity=beat(.02,.04)-beat(.8,.96);v.tilt=-.21*w;v.hands=['open','open'];reach([-32,y-54],[27,y-55]);v.expr='shocked';v.sweat=w;break;
   case 'Laugh':v.tilt=-.13*w;v.headTilt=-.18*w;v.hipBob=w*Math.sin(u*tau*6)*2;reach([-10,y-21],[16,y-14]);v.expr='laugh';break;
   case 'Bow':v.bend=w*.8;v.expr='relief';reach([27,y-12],[32,y-12]);break;
-  case 'Lift':v.bend=.95*(beat(.06,.36)-beat(.4,.73));v.expr='focused';v.look=[.84,1-w*.4];reach([16,-7],[46,-7],beat(.08,.38)-beat(.4,.82));break;
+  case 'Lift':{
+   const squat=beat(.08,.32)-beat(.42,.59)+beat(.73,.86)-beat(.88,.99);
+   const up=beat(.42,.59)-beat(.73,.86);
+   v.bend=.94*squat;v.pelvisShift=-7*squat-3*up;v.tilt=-.13*up;
+   v.expr='focused';v.look=[.84,1-up*.75];v.headTilt=-.18*squat;
+   const level=y+21-32*up;v.load=[28,level];reach([12,level],[44,level],beat(.12,.33)-beat(.87,.99));
+   if(u>.32&&u<.88)v.hands=['grip','grip'];break}
+  case 'Brace':case 'Catch':case 'Push':case 'Inspect':{
+   const j=beat(.28,.39)-beat(.53,.80),catching=action==='Catch';
+   v.look=[1,action==='Inspect'?.7:.18];v.intensity=beat(.04,.08)-beat(.8,.94);
+   v.poles=[-1,1];v.hands=['open','open'];v.frontLeft=true;
+   if(action==='Inspect'){
+    v.expr='suspicious';v.headTilt=-.19*w;v.tilt=.15*w;v.r=[23,y+8];reach(v.l,[36,y-37]);v.hands[1]='pinch';
+   }else if(action==='Push'){
+    v.expr='focused';v.bend=.26*w;v.pelvisShift=5*w;v.tilt=.23*w;v.feet=[-10,9];reach([47,y-34],[70,y-35]);
+   }else{
+    v.expr=catching?(u<.29?'alarm':'focused'):'worried';v.tilt=-.25*j;v.bend=.52*j;
+    v.headTilt=.17*j;v.pelvisShift=-6*j;v.feet=[-6,6];
+    if(catching){
+     v.load=[29-12*j+60*(1-beat(.02,.28))+94*beat(.8,.98),y-30+10*j-18*beat(.8,.98)];
+     reach([16-12*j,v.load[1]],[42-12*j,v.load[1]],beat(.08,.24)-beat(.8,.98));
+    }else reach([-28,y-42+11*j],[50-21*j,y-37+11*j],beat(.08,.24)-beat(.7,.95));
+    if(catching&&u>.28&&u<.8)v.hands=['grip','grip'];
+   }break}
+
   case 'Offer':v.tilt=.075*w;v.expr='curious';reach([20,y-29],[54,y-29]);v.look=[.94,.36];break;
   case 'Salute':v.expr='focused';reach(v.l,[27,y-78]);break;
   case 'Listen':v.headTilt=.15*w;reach(v.l,[31,y-58]);v.expr='curious';break;
-  case 'Think':v.headTilt=-.17*w;v.expr='suspicious';reach([-6,y-19],[12,y-51]);break;
+  case 'Think':v.headTilt=-.17*w;v.expr='suspicious';reach([-6,y-19],[18,y-51]);break;
   case 'Clap':{let d=4+21*Math.sin(u*tau*3)**2;reach([-d,y-35],[d,y-35]);v.hands=['open','open'];v.expr='delighted';break}
+ }
+ if(['Point','Wave','Offer','Salute','Gasp','Shrug'].includes(action)){
+  v.tilt+=-.07*prep+.038*Math.sin(Math.PI*beat(.36,.48));
+  v.pelvisShift=2.4*w-2*prep;v.bend+=.12*prep;
+  v.headTilt+=.08*(beat(.07,.18)-beat(.65,.87));
+  v.intensity=beat(.06,.09)-beat(.80,.93);
  }
  if(v.gaze)v.look=v.gaze;
  else if(v.look[0]===.11)v.look=[beat(.035,.115)-beat(.72,.89),0];
@@ -351,6 +390,11 @@ export function performance(id,action,time){
 export function skeleton(id,pose={}){
  const p=member(id),{pelvisShift=0,hipBob=0,bend=0,tilt=0,lift=[0,0],feet=[0,0],sideProfile=false}=pose;
  const hip=[pelvisShift,-p.legs+17*bend-hipBob],angle=tilt+.66*bend;
+ for(let i=0;i<2;i++){
+  const dx=(i*2-1)*(10-7*p.width)+feet[i]-hip[0];
+  const max=p.legs*1.021-.02;
+  if(Math.abs(dx)<max)hip[1]=Math.max(hip[1],-4-lift[i]-Math.sqrt(max*max-dx*dx))
+ }
  const at=(x,y)=>[hip[0]+x*Math.cos(angle)-y*Math.sin(angle),hip[1]+x*Math.sin(angle)+y*Math.cos(angle)];
  const arms=[],legs=[];
  for(let i=0;i<2;i++){
@@ -363,16 +407,30 @@ export function skeleton(id,pose={}){
  }
  return {hip,angle,at,arms,legs}
 }
-function glove(c,mode,side,held,angle){
- const {oval:E,rect:R,line:L,local}=paint(c);
- // Props paint between the fingers and thumb. Never mirror a label with the hand.
- E(0,0,4,4.4,ink);E(-.4,-.5,3,3.4,'#483447');
- if(mode==='open')for(let i=-1.5;i<2;i++)L(i*1.6,0,i*2.45,-7.5+Math.abs(i),2.05);
- if(mode==='point')L(0,-1,10*side,-2,2.65);
- if(mode==='fist')R(-4.4,-4.4,8.8,8,2.4,'#473044',1.25);
- if(held)local(0,0,-angle,()=>held(c));
- E(-side*2,-1.4,2.15,2.9,'#654352',1,side*.82);
- if(mode!=='open')for(let j=0;j<3;j++)L(0,j*1.45-1,side*(3-j*.26),j*1.35-1,.85,'#b08c86');
+export function glove(c,mode,side,held,angle){
+ const {oval:E,rect:R,line:L,local,path:P}=paint(c);
+ const leather='#553b49',lit='#936653';
+ c.save();c.scale(side,1);
+ const curl=mode==='grip'||mode==='fist';
+ R(-3.1,1.35,6.2,2.4,.9,'#f5d598',.85);
+ E(0,-.18,3.72,3.68,leather,1.15);
+ const digit=(x,y,X,Y,r)=>{L(x,y,X,Y,r+1.02);L(x,y,X,Y,r,leather);L(x-.25,y,X-.25,Y,.43,lit)};
+ if(mode==='rest'){digit(-1,0,-1,3.35,1.6);digit(.93,0,1.1,3,1.5)}
+ else if(mode==='open'){
+  for(let i=0;i<4;i++)digit(-2.55+1.7*i,-2,-3.7+2.45*i,[-5.7,-7.4,-7,-5.2][i],1.57)
+ }else if(mode==='point')digit(1,-2,10,-2,2.13);
+ else if(mode==='pinch')digit(1,-2,5.6,-4.4,2);
+ if(held){c.save();c.scale(side,1);c.rotate(-angle);held(c);c.restore()}
+ if(mode!=='open'&&mode!=='rest'){
+  for(let j=0;j<(mode==='grip'?4:3);j++){
+   const y=j*1.41-2.35;
+   digit(curl?-.65:.28,y,3.1-.25*j,y+.48,1.2);
+  }
+ }
+ if(mode==='open')digit(-2,.1,-5,-2.4,2);
+ else if(mode==='pinch')digit(-1,1,5.5,-.7,1.9);
+ else digit(-2.8,.55,curl?.65:-1,-1.85,2.08);
+ c.restore()
 }
 export function drawActor(c,id,t,o={}){
  const p=member(id),v=o.action?{...performance(id,o.action,t),...o}:o;
@@ -389,7 +447,10 @@ export function drawActor(c,id,t,o={}){
   P('M'+start+' L'+a+' Q'+knee+' '+b+' L'+end,null,2.85);
   local(end[0],end[1],v.angles?.[i]||0,()=>{
    R(-3.3,-6.5,6.5,7,1,ink);L(-2.7,-5.5,2.6,-5.5,1.15,p.accent);
-   R(-4,-3.9,12,7.225,2.9,['school','jersey','cricket','track'].includes(p.cut)?white:'#493043',1.35);
+   const sport=['school','jersey','cricket','track'].includes(p.cut);
+   c.scale(v.action==='Walk'||v.action==='Run'?1:i?1:-1,1);
+   P('M-3.6 -4.5 Q0 -3 2 -4.4 L4 -2 Q9 -1 8 2.7 Q4 3.6 -3.6 3.2Z',sport?white:'#523545',1.3);
+   P('M-3.5 2.7H7.8',null,1.35,ink);
    L(-3,2.15,6,2.15,1.05,p.accent);L(1,-2.5,3,-1,.84,white)
   })
  };
@@ -398,7 +459,9 @@ export function drawActor(c,id,t,o={}){
   // Draw the elbow in projection as the forearm swings toward camera.
   const outward=smooth((d*(end[0]-start[0])-6)/14);
   const joint=blend(blend(start,end,.5),elbow,v.poles?.[i]===d ? .30+.56*outward : .52);
-  const w=v.wrists?.[i]??limit(Math.atan2(joint[0]-end[0],end[1]-joint[1]),-.75,.75);
+  const w=v.wrists?.[i]??(v.hands?.[i]==='point'?0:
+    v.hands?.[i]==='open'?limit(Math.atan2(end[0]-joint[0],joint[1]-end[1]),-.55,.55):
+    limit(Math.atan2(joint[0]-end[0],end[1]-joint[1]),-.85,.85));
   const a=blend(start,joint,.78),b=blend(joint,end,.22);
   P('M'+start+' L'+a+' Q'+joint+' '+b+' L'+end,null,3.2);
   const seam=blend(start,joint,.33);
@@ -408,14 +471,17 @@ export function drawActor(c,id,t,o={}){
  }
  leg(0);leg(1);
  const front=v.frontLeft||v.heldL||['Clap','Offer','Lift','Laugh','Bow'].includes(v.action);
- if(!front)arm(0);
+ const rearRight=v.action==='Run'&&v.frontLeft;
+ if(rearRight&&!v.hideArms?.[1])arm(1);
+ if(!front&&!v.hideArms?.[0])arm(0);
  local(...hip,angle,()=>coat(c,p,turn),p.width,1);
  const head=at(0,-73),blinkTime=((t*p.tempo+Number(p.id.slice(2))*.384)%3.47);
  local(...head,angle*.51+headTilt,()=>face(c,p,{
   gaze:Array.isArray(look)?look:[look,0],blink:v.blink??Math.max(0,1-Math.abs(blinkTime-1.55)/.082),
   mood:expr,muscles:blend(expressions.calm,muscle,limit(intensity)),talk,sweat:v.sweat,sway:Math.sin(t*3)*.45+angle
  }));
- if(front)arm(0);if(!v.deferFront)arm(1);c.restore();
+ if(v.load&&v.paintLoad)local(...v.load,0,()=>v.paintLoad(c));
+ if(front&&!v.hideArms?.[0])arm(0);if(!rearRight&&!v.deferFront&&!v.hideArms?.[1])arm(1);c.restore();
  function sole({end}){return [end[0],end[1]+4]}
  return {paintFront(){c.save();c.lineCap=c.lineJoin='round';c.scale(turn,1);arm(1);c.restore()},head,hip,arms,legs,handL:arms[0].end,handR:arms[1].end,footL:sole(legs[0]),footR:sole(legs[1])}
 }

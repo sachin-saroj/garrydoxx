@@ -23,3 +23,19 @@ for fault in ['missing','camera','depth','wrist','slide','skip','circular','inco
     except (KeyError,ValueError): continue
     raise AssertionError(fault)
 print('Eight invalid traces rejected')
+
+# The legacy trace is planar. Exercise only the schema checks with synthetic digit evidence.
+fixture=deepcopy(data)
+for row in fixture['samples']:
+    for c in row['contacts']:
+        c.update(locked=True,tipGaps=[.00072]*5)
+def spatial(trace):
+    return audit(trace,config['frames'],config['grips'],True,['GD10','GD06'])
+spatial(fixture)
+for patch in [dict(locked=False),dict(tipGaps=None),dict(tipGaps=[0,0,0,0,.003]),dict(tipGaps=[0]*4)]:
+    trace=deepcopy(fixture)
+    trace['samples'][67]['contacts'][0].update(patch)
+    try: spatial(trace)
+    except ValueError: continue
+    raise AssertionError(patch)
+print('Four invalid spatial traces rejected')
