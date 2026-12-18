@@ -6,7 +6,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def do_GET(self):
         name=self.path.lstrip('/')
-        if name not in ('tools/pose_lab.html','lib/grip3d.js','lib/ensemble.js','pilot/vendor/three.module.js','pilot/vendor/three.core.js'):
+        if name not in ('tools/pose_lab.html','tools/prop_samples.js','lib/grip3d.js','lib/volume.js','lib/surface.js','lib/ensemble.js','pilot/vendor/three.module.js','pilot/vendor/three.core.js'):
             self.send_error(404)
             return
         data=(root/name).read_bytes()
@@ -16,7 +16,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 def render(out,keys):
-    dims={'turns':(1220,1410),'reach':(1440,982),'depth':(1500,1170),'hands':(1140,720),'acting':(1500,1590),'faces':(1440,1100),'cast':(1710,1800)}
+    dims={'solidcast':(1710,1920),'volume':(1350,1180),'objects':(1440,1160),'turns':(1220,1410),'reach':(1440,982),'depth':(1500,1170),'hands':(1140,720),'acting':(1500,1590),'faces':(1440,1100),'cast':(1710,1800)}
     out.mkdir(exist_ok=True,parents=True)
     with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         threading.Thread(target=server.serve_forever,daemon=True).start()

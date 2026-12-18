@@ -80,7 +80,7 @@ function paint(c){
  function local(x,y,angle,fn,sx=1,sy=sx){c.save();c.translate(x,y);c.rotate(angle);c.scale(sx,sy);fn();c.restore()}
  return {oval,rect,path,line,local};
 }
-function coat(c,p,turn){
+export function coat(c,p,turn=1){
  const {rect:R,oval:E,path:P,line:L}=paint(c),a=p.accent,b=p.cloth,k=p.cut;
  const hem=['sari','ikat','dance','kurta','law','shawl'].includes(k)?6:0;
  const shape=p.width>1.1?'M-11 -52 Q-20 -51 -22 -20 Q-25 4 0 2 Q25 4 22 -20 Q20 -51 11 -52Z':
@@ -523,19 +523,19 @@ export function drawActor(c,id,t,o={}){
   E(...seam,1.8,1.8,p.accent,.65);
   local(...end,rotation,()=>glove(c,v.hands?.[i]||'rest',d,i?v.heldR:v.heldL,rotation,i?v.curl:undefined))
  }
- leg(0);leg(1);
+ if(!v.headOnly){leg(0);leg(1)}
  const front=v.frontLeft||v.heldL||['Clap','Offer','Lift','Laugh','Bow'].includes(v.action);
  const rearRight=v.action==='Run'&&v.frontLeft;
- if(rearRight&&!v.hideArms?.[1])arm(1);
- if(!front&&!v.hideArms?.[0])arm(0);
- local(...hip,angle,()=>coat(c,p,turn),p.width*(1-.22*limit(v.bodyYaw??v.yaw??(v.sideProfile?1:0))),1);
+ if(!v.headOnly&&rearRight&&!v.hideArms?.[1])arm(1);
+ if(!v.headOnly&&!front&&!v.hideArms?.[0])arm(0);
+ if(!v.headOnly)local(...hip,angle,()=>coat(c,p,turn),p.width*(1-.22*limit(v.bodyYaw??v.yaw??(v.sideProfile?1:0))),1);
  const head=at(0,-73),blinkTime=((t*p.tempo+Number(p.id.slice(2))*.384)%3.47);
  local(...head,angle*.51+headTilt,()=>face(c,p,{
   gaze:Array.isArray(look)?look:[look,0],blink:v.blink??Math.max(0,1-Math.abs(blinkTime-1.55)/.082),
   yaw:limit(v.yaw??(v.sideProfile?1:0)),mood:expr,muscles:blend(expressions.calm,muscle,limit(intensity)),talk,sweat:v.sweat,sway:Math.sin(t*3)*.45+angle
  }));
- if(v.load&&v.paintLoad)local(...v.load,0,()=>v.paintLoad(c));
- if(front&&!v.hideArms?.[0])arm(0);if(!rearRight&&!v.deferFront&&!v.hideArms?.[1])arm(1);c.restore();
+ if(!v.headOnly&&v.load&&v.paintLoad)local(...v.load,0,()=>v.paintLoad(c));
+ if(!v.headOnly&&front&&!v.hideArms?.[0])arm(0);if(!v.headOnly&&!rearRight&&!v.deferFront&&!v.hideArms?.[1])arm(1);c.restore();
  function sole({end}){return [end[0],end[1]+4]}
  return {paintFront(){c.save();c.lineCap=c.lineJoin='round';c.scale(turn,1);arm(1);c.restore()},head,hip,arms,legs,handL:arms[0].end,handR:arms[1].end,footL:sole(legs[0]),footR:sole(legs[1])}
 }

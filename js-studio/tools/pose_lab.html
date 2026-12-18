@@ -11,7 +11,9 @@ canvas{display:block;width:100%}footer{font-size:17px;background:#ffffff80;paddi
 <script type=module>
 import * as T from '../pilot/vendor/three.module.js'
 import {cast,drawActor,performance as act,expressions,glove} from '../lib/ensemble.js'
-import {createGrip,shoulderFromCard} from '../lib/grip3d.js'
+import {sampleProp} from './prop_samples.js'
+import {createActor3D} from '../lib/volume.js'
+import {createGrip} from '../lib/grip3d.js'
 const mode=location.hash.slice(1), grid=document.querySelector('main')
 function sheet(name,cols){
  document.querySelector('#title').textContent=name
@@ -88,7 +90,7 @@ if(mode==='hands'){
   glove(c,name,1,name==='grip'?ctx=>{ctx.fillStyle='#be5826';ctx.fillRect(0,-10,2.5,23)}:null,0)
  }
 }
-if(mode==='depth'){
+if(['solidcast','volume','depth','objects'].includes(mode)){
  sheet('05    /    Two-handed lift   ·   world-space grip',3)
  const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
  r.setSize(720,720)
@@ -96,16 +98,43 @@ if(mode==='depth'){
  scene.background=new T.Color(0xffedce)
  const sun=new T.DirectionalLight(0xfff1de,3.1);sun.position.set(-2,4,3)
  scene.add(sun,new T.HemisphereLight(0xffffff,0xddaeae,1.95))
- const cv=document.createElement('canvas');cv.width=cv.height=1200
- const g=cv.getContext('2d');g.translate(600,1130);g.scale(6.4,6.4)
- function paintChef(yaw){
-  g.clearRect(-300,-300,600,600)
-  return drawActor(g,'GD10',0,{yaw,bodyYaw:0,hideArms:[true,true],expr:'focused',look:[0,1],bend:.12,headTilt:-.09})
- }
- const body=paintChef(0)
- const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace
- const plate=new T.Mesh(new T.PlaneGeometry(1.875,1.875),new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.4,side:T.DoubleSide}))
- plate.position.y=.828125;scene.add(plate)
+ if(mode==='solidcast'){
+  sheet('10    /    All 54 garments   ·   Three.js',9)
+  r.setSize(288,416);cam.aspect=288/416;cam.updateProjectionMatrix()
+  for(const p of cast){
+   const a=createActor3D(T,scene,p.id)
+   cam.position.set(1.32,.94,2.82);cam.lookAt(0,.85,0);cam.updateMatrixWorld()
+   a.update(0,{blink:0,look:[.3,0]},cam);r.render(scene,cam)
+   card(288,416,p.id+' · '+p.name).drawImage(r.domElement,0,0);a.dispose()
+  }
+ }else if(mode==='volume'){
+  sheet('08    /    Solid garment   ·   shoulder orbit',3)
+  for(const id of ['GD06','GD01']){
+   const actor=createActor3D(T,scene,id)
+   for(const [a,title] of [[0,'Front'],[.84,'48°'],[1.55,'Side']]){
+    cam.position.set(2.96*Math.sin(a),1.12,2.96*Math.cos(a));cam.lookAt(0,.813,0);cam.updateMatrixWorld()
+    actor.update(0,{expr:'focused',look:[.2,.25],blink:0},cam)
+    const c=card(720,720,id+'   /   '+title)
+    r.render(scene,cam);c.drawImage(r.domElement,0,0)
+   }
+   actor.dispose()
+  }
+ }else if(mode==='objects'){
+  sheet('09    /    Contact on six rigid objects',3)
+  for(const type of ['Phone','Bottle','Ball','Mug','Sachet','Tool']){
+   const {group,socket,profile}=sampleProp(T,type)
+   scene.add(group)
+   const rig=createGrip(T,scene,{side:-1,profile,sleeve:0x208777})
+   group.rotation.z=-.16
+   const hit=rig.solve({socket,shoulder:new T.Vector3(.3,.115,-.31),pole:new T.Vector3(1,-1,0)})
+   if(!hit.locked)throw Error(type+' gap '+hit.tips+' penetration '+hit.penetration)
+   const x=type==='Mug'?-.036:.014
+   cam.position.set(x+(type==="Ball"?-.22:.17),type==="Ball"?.21:.088,.465);cam.lookAt(x,.01,0);cam.updateMatrixWorld()
+   r.render(scene,cam);card(720,720,type).drawImage(r.domElement,0,0)
+   rig.dispose();scene.remove(group)
+  }
+ }else{
+ const actor=createActor3D(T,scene,'GD10')
  const pot=new T.Group();scene.add(pot)
  function tube(x,y,z,a,b,h,col){
   const m=new T.Mesh(new T.CylinderGeometry(a,b,h,48),new T.MeshStandardMaterial({color:col,metalness:.23,roughness:.39}))
@@ -118,24 +147,24 @@ if(mode==='depth'){
   for(const h of [-.077,.077])tube(.26*side,h,0,.017,.017,.124,0xc9924b).rotation.z=Math.PI/2
   const socket=tube(.31*side,0,0,.021,.021,.17,0xfdb648)
   const rig=createGrip(T,scene,{side:-side,sleeve:0xb83327})
-  const shoulder=shoulderFromCard(T,plate,body,i,{origin:[600,1130],pixels:6.4,size:[1200,1200]})
-  return {rig,socket,shoulder,side}
+  return {rig,socket,index:i,side}
  })
  for(const [i,label] of ['Front','Left 30°','Right 30°','Near grip','Tilted load','Reverse grip'].entries()){
   const near=i===3||i===5
   pot.rotation.set(.04,i===4?.24:0,i===4?-.22:0)
   pot.position.set(0,.68,.365)
-  const angle=[0,-.52,.52,1.05,.12,-.94][i],dist=near?.55:2.91
+  const angle=[0,-.52,.52,1.05,.12,-.94][i],dist=near?.55:3.15
   const aim=near?new T.Vector3(i===3?.31:-.31,.68,.365):new T.Vector3(0,.811,0)
   cam.position.copy(aim).add(new T.Vector3(Math.sin(angle)*dist,.09,Math.cos(angle)*dist));cam.lookAt(aim);cam.updateMatrixWorld()
-  g.save();g.scale(angle>0?-1:1,1);paintChef(Math.min(1,Math.abs(angle)*.89));g.restore();tex.needsUpdate=true
+  const {shoulders}=actor.update(0,{hideArms:[true,true],expr:'focused',look:[0,1],bend:.12,headTilt:-.09},cam)
   const c=card(720,720,label)
-  for(const {rig,socket,shoulder,side} of grips){
-   const hit=rig.solve({shoulder,socket,pole:new T.Vector3(.65*side,-1,0)})
+  for(const {rig,socket,index,side} of grips){
+   const hit=rig.solve({shoulder:shoulders[index],socket,pole:new T.Vector3(.65*side,-1,0)})
    if(!hit.locked)throw Error('Unreachable grip '+i+' '+hit.gap)
   }
   r.render(scene,cam);c.drawImage(r.domElement,0,0)
  }
+}
 }
 document.body.dataset.done=mode
 </script>

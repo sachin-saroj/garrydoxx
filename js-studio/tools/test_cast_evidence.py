@@ -32,10 +32,10 @@ for row in fixture['samples']:
 def spatial(trace):
     return audit(trace,config['frames'],config['grips'],True,['GD10','GD06'])
 spatial(fixture)
-for patch in [dict(locked=False),dict(tipGaps=None),dict(tipGaps=[0,0,0,0,.003]),dict(tipGaps=[0]*4)]:
+for patch in [dict(profile="wrap",penetration=.003),dict(profile="pinch"),dict(locked=False),dict(tipGaps=None),dict(tipGaps=[0,0,0,0,.003]),dict(tipGaps=[0]*4)]:
     trace=deepcopy(fixture)
     trace['samples'][67]['contacts'][0].update(patch)
     try: spatial(trace)
     except ValueError: continue
     raise AssertionError(patch)
-print('Four invalid spatial traces rejected')
+print('Six invalid spatial traces rejected')

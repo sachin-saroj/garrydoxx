@@ -31,7 +31,7 @@ Look for Ref-1.mp4 through Ref-6.mp4 in the repository's Ricks Clips_s Reference
 
 Before modelling, choose each character's job, age, status, era, geography, motivation, relationship and emotional starting point. Vary head and body proportions, height, hairline, facial hair, eyebrows, clothing silhouette, accessories, posture, gestures, pace and gait. Check the lineup at phone size and in silhouette without colour. Give crowds distinct designs and tasks.
 
-For human roles choose GD01 through GD54 from js-studio/ENSEMBLE.md and lib/ensemble.js. Use member(id) and drawActor(). Keep one design per role. Driver, student, waiter, cook, clerk and traveller are starting points. Extend the library when the story needs a new character. A philosopher might have a worn robe and relaxed posture, a king layered textiles and measured gestures, a scammer calculated glances, a shopkeeper rolled sleeves and defensive hands, an engineer period workwear and precise movement. Avoid hoodie clones.
+For human roles choose GD01 through GD54 from js-studio/ENSEMBLE.md and lib/ensemble.js. Use member(id) and createActor3D() in production. Reserve drawActor() for gallery and head rendering. Test actual contact meshes with round, wrap or pinch. Keep one design per role. Driver, student, waiter, cook, clerk and traveller are starting points. Extend the library when the story needs a new character. A philosopher might have a worn robe and relaxed posture, a king layered textiles and measured gestures, a scammer calculated glances, a shopkeeper rolled sleeves and defensive hands, an engineer period workwear and precise movement. Avoid hoodie clones.
 
 ## 6. Garry
 

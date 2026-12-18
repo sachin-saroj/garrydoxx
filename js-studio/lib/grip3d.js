@@ -1,7 +1,10 @@
+import {graspSurface} from './surface.js'
 // Metres. Socket origin is the centre of a straight cylindrical handle, local +Y along its axis.
 // Inject the episode's Three namespace so all geometry uses the same renderer.
-export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sleeve=0x157978}={}){
+export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sleeve=0x157978,profile='round'}={}){
  if(![1,-1].includes(side)||radius<.012||radius>.032||!(upper>0&&lower>0))throw Error('Invalid arm dimensions')
+ if(!['round','wrap','pinch'].includes(profile))throw Error('Unknown grip profile')
+ let surface,key,previousGeometry
  const V=(...a)=>new T.Vector3(...a),arm=new T.Group(),hand=new T.Group()
  scene.add(arm);arm.add(hand)
  const material=color=>new T.MeshStandardMaterial({color,roughness:.68})
@@ -22,9 +25,9 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
  const elbowBall=mesh(arm,ball,ink);elbowBall.scale.setScalar(.014)
  const links=[ink,ink,cloth,trim,trim].map(m=>mesh(arm,rod,m))
  const wrist=V(-side*(radius+.042),0,0)
- oval(-side*(radius+.019),0,0,.018,.038,.029,leather)
- oval(-side*(radius+.021),.014,-.014,.017,.023,.019,leather)
- oval(wrist.x,0,0,.015,.023,.022,ink)
+ const pad1=oval(-side*(radius+.019),0,0,.018,.038,.029,leather)
+ const pad2=oval(-side*(radius+.021),.014,-.014,.017,.023,.019,leather)
+ const heel=oval(wrist.x,0,0,.015,.023,.022,ink)
  const digits=[]
  for(let i=0;i<5;i++){
   const thumb=i===4,r=[.0086,.0088,.0081,.0071,.010][i]
@@ -43,22 +46,36 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
     const u=j/(nodes.length-1),a=(thumb?-1:1)*u*sweep*k
     const radial=radius+r+.00072+(1-k)*.025*u
     node.position.set(-side*Math.cos(a)*radial,thumb?.029-u*.019:.026-i*.0175+(1-k)*(.009-i*.006)*u,Math.sin(a)*radial+(thumb?-1:1)*u*(1-k)*[.069,.074,.068,.055,.052][i])
+    if(surface){
+     const goal=surface.finger(i,u,r)
+     node.position.copy(goal).addScaledVector(V(-side*.02,0,(thumb?-.045:.045)*(profile==='pinch'?-1:1)),u*(1-k))
+    }
     if(j)align(rods[j-1],nodes[j-1].position,node.position,r)
    })
   })
  }
  const centre=new T.Object3D();hand.add(centre)
- function solve({shoulder,socket,pole=V(0,-1,0),close=1,offset=V()}){
+ function solve({shoulder,socket,pole=V(0,-1,0),close=1,offset=V(),origin=V()}){
   if(close<0||close>1||!Number.isFinite(close))throw Error('Bad finger closure')
   const shape=socket.geometry?.parameters
-  if(!shape||shape.radiusTop!==radius||shape.radiusBottom!==radius||shape.height<.09)
+  if(profile==='round'&&(!shape||shape.radiusTop!==radius||shape.radiusBottom!==radius||shape.height<.09||origin.lengthSq()>0))
    throw Error('Use a matching cylindrical handle mesh, at least 90 mm tall')
   socket.updateWorldMatrix(true,false)
   if(socket.getWorldScale(V()).distanceTo(V(1,1,1))>1e-5)throw Error('Socket needs unit world scale')
-  const target=socket.getWorldPosition(V()),q=socket.getWorldQuaternion(new T.Quaternion())
+  if(profile!=='round'){
+   const next=[...origin.toArray(),socket.geometry.attributes.position.version,socket.geometry.index?.version].join('/')
+   if(key!==next||previousGeometry!==socket.geometry){
+    surface=graspSurface(T,socket,side,profile,origin.clone())
+    key=next;previousGeometry=socket.geometry
+   }
+   const x=surface.span
+   pad1.position.x=-side*(x+.019);pad2.position.x=-side*(x+.021)
+   wrist.x=heel.position.x=-side*(x+.042)
+  }
+  const target=socket.localToWorld(origin.clone()),q=socket.getWorldQuaternion(new T.Quaternion())
   // Rotate the whole grasp around the handle axis, without changing the contact centre.
   const incoming=target.clone().sub(shoulder).applyQuaternion(q.clone().invert())
-  const twist=T.MathUtils.clamp(Math.atan2(-side*incoming.z,Math.max(.08,side*incoming.x)),-.50,.50)
+  const twist=surface?0:T.MathUtils.clamp(Math.atan2(-side*incoming.z,Math.max(.08,side*incoming.x)),-.50,.50)
   const orient=angle=>q.clone().multiply(new T.Quaternion().setFromAxisAngle(axis,angle))
   const spin=orient(twist)
   const delta=wrist.clone().applyQuaternion(spin)
@@ -81,17 +98,29 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
   hand.position.copy(end).sub(delta);hand.quaternion.copy(spin);curl(close)
   arm.updateWorldMatrix(true,true)
   const actual=centre.getWorldPosition(V())
+  let penetration=0
   const tips=digits.map(({nodes,r})=>{
+   if(surface){
+    let gap,prev
+    for(const n of nodes){
+     const pt=socket.worldToLocal(n.getWorldPosition(V())).sub(origin)
+     gap=surface.closest(pt).distance-r
+     penetration=Math.max(penetration,-gap)
+     if(prev)penetration=Math.max(penetration,r-surface.closest(prev.lerp(pt,.5)).distance)
+     prev=pt
+    }
+    return gap
+   }
    const pos=socket.worldToLocal(nodes.at(-1).getWorldPosition(V()))
    return Math.hypot(Math.hypot(pos.x,pos.z)-radius-r,Math.max(0,Math.abs(pos.y)+r-shape.height/2))
   })
   const gap=actual.distanceTo(target)
-  return {actual,target,elbow,end,tips,gap,twist,locked:close===1&&gap<=.002&&tips.every(x=>Math.abs(x)<=.002)}
+  return {actual,target,elbow,end,tips,gap,twist,penetration,locked:penetration<=.002&&close===1&&gap<=.002&&tips.every(x=>Math.abs(x)<=.002)}
  }
  function evidence(id,solution,camera,width,height){
   const screen=v=>{const p=v.clone().project(camera);return [(1+p.x)*width/2,(1-p.y)*height/2]}
   const a=screen(solution.actual),b=screen(solution.target)
-  return {id,hand:solution.actual.toArray(),anchor:solution.target.toArray(),screen:a,goal:b,px:Math.hypot(a[0]-b[0],a[1]-b[1]),tipGaps:solution.tips,locked:solution.locked}
+  return {id,hand:solution.actual.toArray(),anchor:solution.target.toArray(),screen:a,goal:b,px:Math.hypot(a[0]-b[0],a[1]-b[1]),tipGaps:solution.tips,profile,penetration:solution.penetration,locked:solution.locked}
  }
  function dispose(){
   scene.remove(arm)
@@ -101,10 +130,10 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
 }
 
 // A real wrist displacement for capture.js negative controls, preserving projected depth.
-export function challengeOffset(T,socket,camera,pixels,width){
+export function challengeOffset(T,socket,camera,pixels,width,origin=new T.Vector3()){
  if(!(width>0))throw Error('Need actual output width')
  camera.updateMatrixWorld()
- const anchor=socket.getWorldPosition(new T.Vector3())
+ const anchor=socket.localToWorld(origin.clone())
  const screen=anchor.clone().project(camera)
  screen.x+=2*pixels/width
  return screen.unproject(camera).sub(anchor)

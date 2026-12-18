@@ -17,7 +17,7 @@ Open js-studio/runs/ensemble.html offline. Search by role, click a card to inspe
 
 ## Turn, reach and recover
 
-Use the Angle selector in the gallery. Use yaw from 0 (front) through .47 (three-quarter) to 1 (profile), with turn set to 1 or -1 to choose the facing direction. Use bodyYaw independently for a look over the shoulder. The head, ear, eye visibility and accessory details are drawn on the card. This is a stylized side view with a flat torso. For a camera orbit, direct the relative head yaw per frame and update the texture. Do not rotate the plane edge-on.
+Use the Angle selector in the gallery. Use yaw from 0 (front) through .47 (three-quarter) to 1 (profile), with turn set to 1 or -1 to choose the facing direction. Use bodyYaw independently for a look over the shoulder. The head, ear, eye visibility and accessory details are drawn on the card. The gallery is a 2D casting aid. For production use createActor3D below. Its garment is a solid mesh. Its illustrated head tracks the camera for front and side views. Author a separate rear design before crossing behind a character.
 
 Use the Reach action for gaze lead, body preparation, elbow extension, finger closure and release. Its built-in right-hand target in actor coordinates is [65, -member(id).legs - 34], held from .49 to .69 of the cycle. For a custom target, animate r or l before the contact and keep the prop socket fixed during a static hold. An explicit wrists pair is measured in radians, curl controls the right hand from open to closed. Check arms[i].miss, projectedElbow and wristAngle after solving. Review both mirrored poses at final pixel scale.
 
@@ -30,27 +30,40 @@ The Reach study is an illustrated contact test. For 3D, solve the actual mesh se
     node js-studio/tools/test_grip3d.mjs
     python js-studio/tools/pose_sheets.py js-studio/runs/poses
 
-The second command captures seven still sheets with local Chrome. Append turns, reach, depth, hands, acting, faces or cast to select sheets. See tools/pose_lab.html for the executable two-handed pot setup. The images are diagnostic poses. Do not infer real-time timing from stills.
+The second command captures ten still sheets with local Chrome. Append solidcast, volume, objects, turns, reach, depth, hands, acting, faces or cast to select sheets. See tools/pose_lab.html for the executable two-handed pot setup. The images are diagnostic poses. Do not infer real-time timing from stills.
 
 For illustrated movement use act(id, action, seconds) or performance from ensemble.js. Use the actor's tempo when placing an action on a word. Catch and Lift expose a local load centre and accept paintLoad(ctx) for drawing a ball of radius 13 or parcel of half-width 16. Use the actual prop dimensions for new choreography. Keep the support under the parcel until the fingers have closed. Check the supporting leg before launch and both feet in flight for running. Body mechanics are authored poses, not a dynamics simulation.
 
-For contact in depth, use lib/grip3d.js. New episode cast.js exposes createGrip, shoulderFromCard and challengeOffset. Place the actor on a centred PlaneGeometry with hideArms enabled only for replaced limbs. Solve after updating camera and prop transforms, before rendering. Pass each actual straight cylindrical handle mesh at unit world scale. The solver expects local Y along the handle, radius 12–32 mm and length at least 90 mm. Use one instance per arm. Keep the scene root untransformed. Orient each mesh around its axis to match the wrist. Keep the pole away from the reach axis. Avoid pushing a smaller actor beyond reach. Reblock the approach, stance or prop distance if a grip fails.
+## Production body and object contact
 
-    // During setup. T is the same Three namespace used by the episode.
-    const arm = createGrip(T, scene, {side:-1, radius:.021, sleeve:0xb83327})
-    // During draw(f, offsetPx=0). Canvas origin and scale must match the drawing.
-    const shoulder = shoulderFromCard(T, plate, body, 1, {
-      origin:[600,1130], pixels:6.4, size:[1200,1200], turn:1
-    })
-    const offset = challengeOffset(T, handle, camera, offsetPx, width)
-    const hit = arm.solve({shoulder, socket:handle, pole:new T.Vector3(.65,-1,0), close:1, offset})
-    const entry = arm.evidence('chef.right',hit,camera,width,height)
+Start every new human shot with createActor3D from lib/volume.js. See tools/pose_lab.html modes volume, solidcast and depth. The first two show closed torso meshes. The last is a working two-hand pot example. The original cake episode and 2D selector are historical diagnostics. Do not use their planar body for new orbit shots. Use the episode's own Three namespace, a lit scene in metres and an untransformed scene root. Aim the camera before update. Move actor.root for world placement. Use twist and pitch in radians for torso turns. The head remains illustrated. Update the actor once per frame, including when only the camera moves. Dispose the actor and each grip after use.
 
-Return entry in contacts during the scheduled hold. Declare spatialGrips with these IDs alongside grips in episode.json. Use actual output pixel dimensions. The 12 px test must move the arm, leaving the mesh fixed. Use close from zero to one to animate wrapping. On exit release before moving the handle. Dispose the rig when the scene is discarded. Check all five tip distances and independent handle-centre alignment. This solver covers round handles only. A sheet, phone, fabric, tapered grip or flexible wrapper needs its own contact model. Do not certify one using a proxy cylinder.
+    // New cast.js exports these helpers. Import them directly for older JS episodes.
+    import {createActor3D} from './lib/volume.js'
+    import {createGrip,challengeOffset} from './lib/grip3d.js'
+    const actor = createActor3D(T, scene, 'GD06')
+    const arm = createGrip(T, scene, {side:-1, profile:'pinch', sleeve:0x187b91})
+    // During draw(f, offsetPx=0), phone is the visible rigid phone mesh.
+    const {shoulders} = actor.update(f/30, {
+      hideArms:[false,true], twist:.12, expr:'focused', look:[.5,.6]
+    }, camera)
+    const offset = challengeOffset(T, phone, camera, offsetPx, width)
+    const hit = arm.solve({shoulder:shoulders[1],socket:phone,close:1,offset})
+    const entry = arm.evidence('courier.right',hit,camera,width,height)
+
+Declare spatialGrips with these IDs alongside grips. Measure contact in actual output pixels. Use close 0 to 1 for finger motion and move the wrist with offset during approach and release. Submit contacts only during scheduled holds. Keep the prop fixed during a 12 px fault test. Author the actual approach, effort and recovery. Idle hands are simple shapes. Hide only the replaced limb. For each arm use its own rig, elbow pole and real contact geometry.
+
+* round uses the exact matching straight Y cylinder and configured radius. This retains the older handle solver.
+* wrap uses mesh triangle intersections for curved handles, tapered bottles, balls and non-round tool shafts. Anchor inside the intended grasp region, local Y along the handle. Avoid other surfaces along the grasp rays. Split a compound object into visible parts. Pass its actual handle mesh.
+* pinch places fingers behind a thin mesh and the thumb on the front (+Z). See tools/prop_samples.js for phone and rigid sachet examples. Local X spans the width. Set side for the approaching hand.
+* Use static unit-scale solids with outward normals. Bake transforms into geometry. Set origin in local metres if the grasp is off-centre. Ensure the grasp region surrounds the origin at all five finger heights. For a custom origin, pass that same vector as the sixth argument to challengeOffset. Inspect close-ups for palm, forearm and adjacent part collisions. Finger sampling does not certify the entire hand. Flexible packets, liquid, skinned props and arbitrary concave regions require additional work.
+
+    node js-studio/tools/test_volume.mjs
+    python js-studio/tools/pose_sheets.py js-studio/runs/body-review volume objects depth solidcast
 
 ## Direct the performance
 
-Select by role, age, silhouette, era and goal. Record each cast ID, costume, dominant hand, gaze target, beat and reaction in the brief. Read cast, expressions and actions directly from js-studio/lib/ensemble.js. Extend that library when a role actually needs new art. Keep Garry separate. Never default an unknown ID to the driver. The template below assumes canvas y increases downward, ground at groundY, time t in seconds.
+The drawActor example below is for 2D inspection only. Select by role, age, silhouette, era and goal. Record each cast ID, costume, dominant hand, gaze target, beat and reaction in the brief. Read cast, expressions and actions directly from js-studio/lib/ensemble.js. Extend that library when a role actually needs new art. Keep Garry separate. Never default an unknown ID to the driver. The template below assumes canvas y increases downward, ground at groundY, time t in seconds.
 
     import {drawActor, performance as act} from './lib/ensemble.js'
     const id='GD06', pose=act(id,'Walk',t), turn=-1

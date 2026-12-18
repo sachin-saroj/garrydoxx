@@ -308,7 +308,7 @@ def main():
                 dest = ep / f
                 dest.parent.mkdir(exist_ok=True)
                 if f == 'cast.js':
-                    dest.write_text("export {cast,member,actions,expressions,drawActor,skeleton,performance as act} from './lib/ensemble.js'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport const c=document.querySelector('canvas').getContext('2d')\nc.scale(1.5,1.5)\n", encoding='utf8')
+                    dest.write_text("export {cast,member,actions,expressions,drawActor,skeleton,performance as act} from './lib/ensemble.js'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport {createActor3D} from './lib/volume.js'\nexport const c=document.querySelector('canvas').getContext('2d')\nc.scale(1.5,1.5)\n", encoding='utf8')
                 else:
                     shutil.copyfile(source / f, dest)
             (ep / 'episode.json').write_text(

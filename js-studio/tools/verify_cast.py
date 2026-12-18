@@ -40,6 +40,9 @@ def audit(data, expected, schedule, planted=False, spatial=()):
         errs=[]
         for actor,v in contacts.items():
             if actor in spatial or 'tipGaps' in v:
+                if v.get('profile') in ('wrap','pinch'):
+                    depth=v.get('penetration')
+                    require(type(depth) in (float,int) and 0<=depth<=.002,f'Finger surface penetration {i}')
                 require(v.get('locked') is True and all(abs(x)<=.002 for x in vector(v.get('tipGaps'),5)),f'Finger gap {i}')
             total+=1
             gap=1000*math.dist(vector(v['hand'],3),vector(v['anchor'],3))
