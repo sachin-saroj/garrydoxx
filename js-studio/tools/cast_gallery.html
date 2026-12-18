@@ -1,0 +1,80 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>GarryDoxx • Casting room</title>
+<style>
+*{box-sizing:border-box}body{background:#0d1428;color:#fff6e6;margin:0;font:15px system-ui}
+header{padding:22px 4%;position:sticky;top:0;background:#0d1428f5;z-index:2;border-bottom:1px solid #33405a}
+h1{margin:0 0 14px;letter-spacing:-1px}small{color:#7ddec4;letter-spacing:2px;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+input,select,button{font:inherit;background:#1a2844;color:white;border:1px solid #354566;border-radius:10px;padding:9px;cursor:pointer}
+select:focus,button:hover,button:focus{border-color:#7ddec4}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:14px;padding:22px 4%}
+.card{padding:0 0 14px;overflow:hidden;border-radius:19px;background:linear-gradient(#274679,#465f89 82%,#1c2d50 83%);position:relative}
+.card span{display:block;color:#c8d3ed;font-size:13px}canvas{width:100%;display:block}
+.card em{position:absolute;top:9px;left:11px;font:600 11px monospace;color:#94bdd4}
+dialog{width:min(460px,96%);background:#162545;color:white;border:1px solid #486090;border-radius:18px;text-align:center}
+dialog::backdrop{background:#030b1cd9}dialog canvas{max-height:60vh;object-fit:contain}
+#count{color:#f9c96a}body.sheet #grid{grid-template-columns:repeat(9,1fr);padding:14px;gap:10px}body.sheet nav{display:none}body.sheet header{padding:12px 20px}body.sheet h1{margin:0;font-size:22px}
+</style>
+<header><small>GARRYDOXX &nbsp; / &nbsp; CHARACTER STUDIO</small><h1>Ensemble &nbsp; <span id=count></span></h1>
+<nav><input id=search placeholder="Search role, name or ID" aria-label="Search characters"><label>Action <select id=action></select></label><label>Face <select id=faceSelect><option>Automatic</option></select></label><button id=play>Pause</button><button id=rate>½ speed</button><button id=mirror>Mirror</button></nav></header>
+<main id=grid></main><dialog id=popup><strong id=selected></strong><canvas id=hero width=760 height=920></canvas><button id=copy>Copy ID</button> <button id=closeBox>Close</button></dialog>
+<script type="module">
+/*PAINTER*/
+const $=id=>document.getElementById(id),sheet=location.hash==='#sheet';
+if(sheet)document.body.className='sheet';
+let now=.1,last=window.performance.now(),running=!sheet,speed=1,dir=1,chosen;
+for(const k of actions)$('action').add(new Option(k));
+for(const k of Object.keys(expressions))$('faceSelect').add(new Option(k));
+function paintCard(canvas,p){
+ const c=canvas.getContext('2d'),a=$('action').value,expression=$('faceSelect').value;
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);
+ const v=performance(p.id,a,now);
+ if(expression!=='Automatic'){v.expr=expression;v.intensity=1}
+ let scl=canvas.height/(a==='Jump'?221:a==='Idle'?180:197);
+ c.translate(canvas.width*.5,canvas.height*.93);c.scale(scl,scl);
+ c.fillStyle='#02091966';c.beginPath();c.ellipse(1,0,25,3.1,0,0,tau);c.fill();
+ drawActor(c,p.id,now,{...v,turn:dir,action:a});
+}
+const cells=cast.map(p=>{
+ const b=document.createElement('button');b.className='card';
+ b.innerHTML='<em>'+p.id+'</em><canvas width="336" height="420"></canvas><b>'+p.name+'</b><span>'+p.role+'</span>';
+ b.onclick=()=>{chosen=p;$('selected').textContent=p.name+'  /  '+p.role+'  /  '+p.id;$('popup').showModal();$('copy').textContent='Copy ID';paintCard($('hero'),p)};
+ $('grid').appendChild(b);return [b,p,b.querySelector('canvas')]
+});
+function update(){
+ let n=0;
+ for(let [b,p,el] of cells){
+  b.hidden=![p.id,p.name,p.role,p.cut,p.hair].join(' ').toLowerCase().includes($('search').value.toLowerCase());
+  if(!b.hidden){n++;paintCard(el,p)}
+ }
+ $('count').textContent=n+' people';
+ if($('popup').open)paintCard($('hero'),chosen)
+}
+$('closeBox').onclick=()=>$('popup').close();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(chosen.id);$('copy').textContent='Copied'}catch{$('copy').textContent=chosen.id}};
+$('mirror').onclick=()=>{dir*=-1;update()};
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'Pause':'Play'};
+$('rate').onclick=()=>{speed=speed===1?.5:1;$('rate').textContent=speed===1?'½ speed':'Normal speed'};
+for(let k of ['action','faceSelect','search'])$(k).oninput=update;
+function tick(ms){if(running){now+=Math.min(.06,(ms-last)/1000)*speed;update()}last=ms;requestAnimationFrame(tick)}
+if(location.hash==='#verify'){
+ const canvas=document.createElement('canvas');canvas.width=230;canvas.height=295;
+ const c=canvas.getContext('2d');c.translate(115,264);c.scale(1.2,1.2);
+ let checks=0;
+ for(const person of cast){
+  for(const expr of Object.keys(expressions)){
+   drawActor(c,person.id,.1,{expr,blink:0});checks++;
+  }
+  for(const action of actions)for(const t of [.18,.59,1.05,1.6]){
+   drawActor(c,person.id,t,{action});checks++;
+  }
+ }
+ document.body.className='sheet';$('grid').replaceChildren();$('count').textContent=checks+' drawings verified';
+ for(const expr of Object.keys(expressions)){
+  const b=document.createElement('button'),el=document.createElement('canvas');b.className='card';
+  el.width=300;el.height=300;b.append(el,expr);$('grid').appendChild(b);
+  const ctx=el.getContext('2d');ctx.translate(150,495);ctx.scale(3.05,3.05);
+  drawActor(ctx,'GD06',0,{expr,blink:0});
+ }
+}else{update();if(!sheet)requestAnimationFrame(tick)}
+</script>

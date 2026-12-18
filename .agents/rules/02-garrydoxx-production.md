@@ -56,10 +56,10 @@ Never infer success from a function name. Verify actual builds and renders. Repo
 
 ## 26. Delivery
 
-For a completed Short deliver the playable MP4, editable Blender project, preserved narration, source, representative frames, matching thumbnail, cast sheet, asset/licence notes, measured checks, remaining limitations and exact paths as applicable. Summarize shared improvements. Do not publish, schedule, send externally, modify published work or analytics, or push new changes without user authorization.
+For a completed Short deliver the playable MP4, editable JS project, preserved narration, source, representative frames, matching thumbnail, cast sheet, asset/licence notes, measured checks, remaining limitations and exact paths as applicable. Summarize shared improvements. Do not publish, schedule, send externally, modify published work or analytics, or push new changes without user authorization.
 
 ## 27. First setup and regression checks
 
-When onboarding a new production checkout or validating a significant engine change, inspect workspace and memory, verify the Git baseline, review available references, check Garry and all six roles, verify movement and contact, run the studio README tea motion example and casting sheet when dependencies permit, inspect the results, fix relevant reusable faults and report tested capabilities and blockers. Reuse verified results for unchanged setups. Do not repeat onboarding for each task. Wait for a story, script, narration or explicit production request before beginning a new episode.
+For setup or renderer changes follow js-studio/WORKFLOW.md. Verify pilot replay, renderer identity and new episode source isolation. Report any differences before approval.
 
 Choose the character's intention before the pose, the object's physical behaviour before contact, the location before dressing it and the emotional beat before moving the camera.

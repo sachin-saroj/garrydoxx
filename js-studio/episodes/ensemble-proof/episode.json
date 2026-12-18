@@ -1,0 +1,20 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "ensemble-proof",
+  "frames": 225,
+  "fps": 30,
+  "seed": 164,
+  "grips": [
+    [
+      "GD10",
+      0,
+      73
+    ],
+    [
+      "GD06",
+      67,
+      224
+    ]
+  ],
+  "planted": true
+}
