@@ -20,3 +20,6 @@ For hands and legs, run node js-studio/tools/test_grip3d.mjs alongside the pose 
 Use the grip schedule and independent geometry checks in ENSEMBLE.md. Reject missing measurements, skipped displacement tests, foot slide and hand or camera clipping. Report specific failures. Pass technical and human visual review separately. Preserve all original media and previous episodes. Never publish automatically.
 
 If references/local-direction.md exists locally, consult its story, lighting, audio and packaging notes. Its older casting and audit examples are superseded by ENSEMBLE.md. Use the repository proof as the executable example. A clean checkout needs no private add-on for the proof.
+
+## Required location review
+Read js-studio/WORLD.md before designing any new scene. Use js-studio/lib/world.js and lib/locations3d.js as shared tools. Author the actual location around the story and change structural layout, depth, use, weather and lighting across episodes. Keep worlds in episode.json, report measured world focus per frame, inspect world-review.json plus actual wide, action and reverse frames. Reject generic shapes, placeholder skies, repeated rooms, glare, hidden action and empty foreground. Prop counts and passing tests alone cannot approve art. The diagnostic stills are never production templates.

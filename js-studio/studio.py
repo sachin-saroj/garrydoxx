@@ -308,18 +308,21 @@ def main():
                 dest = ep / f
                 dest.parent.mkdir(exist_ok=True)
                 if f == 'cast.js':
-                    dest.write_text("export {cast,member,actions,expressions,drawActor,skeleton,performance as act} from './lib/ensemble.js'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport {createActor3D} from './lib/volume.js'\nexport const c=document.querySelector('canvas').getContext('2d')\nc.scale(1.5,1.5)\n", encoding='utf8')
+                    dest.write_text("// world-review-v1\nexport {cast,member,actions,expressions,drawActor,skeleton,performance as act} from './lib/ensemble.js'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport {createActor3D} from './lib/volume.js'\nexport const c=document.querySelector('canvas').getContext('2d')\nc.scale(1.5,1.5)\n", encoding='utf8')
                 else:
                     shutil.copyfile(source / f, dest)
             (ep / 'episode.json').write_text(
-                json.dumps(dict(engine=ENGINE, slug=a.episode, frames=225, fps=30, seed=164), indent=2),
+                json.dumps(dict(engine=ENGINE, slug=a.episode, frames=225, fps=30, seed=164, worlds={}), indent=2),
                 encoding='utf-8',
             )
             print('Before rendering, declare grips in episode.json as [actor, firstFrame, lastFrame] entries. Use [] for scenes without grips. See ENSEMBLE.md.')
+            print('Plan worlds and return camera focus evidence per WORLD.md before episode encoding.')
             print('Created', ep, 'Author film.js and market.js for this story before preview.')
             return
         source = ep
         config = json.loads((ep / 'episode.json').read_text(encoding='utf-8'))
+        if 'world-review-v1' in (ep / 'cast.js').read_text(encoding='utf8'):
+            need(isinstance(config.get('worlds'), dict) and config['worlds'], 'missing location plan per WORLD.md')
         count = config.get('frames')
         seed = config.get('seed', 164)
         need(
@@ -479,6 +482,8 @@ def main():
 
         # Copy representative stills & audit.json
         (out / 'audit.json').write_text(json.dumps({'renderer': gpu_renderer, 'samples': all_samples}), encoding='utf-8')
+        from tools.world_review import verify as verify_world
+        verify_world(config, all_samples, assembled, out)
         from tools.verify_cast import verify
         result = verify(out / 'audit.json', ep / 'episode.json')
         (out / 'cast-review.json').write_text(json.dumps(result, indent=2), encoding='utf8')

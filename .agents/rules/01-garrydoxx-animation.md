@@ -84,3 +84,6 @@ Direct actor, camera and world independently. Use secondary activity such as ste
 ## Screen-space contact
 
 Review the final camera at full and half speed. Inspect projected wrist turns, grip points throughout the hold, feet, crowd, readable props and face occlusion. Use different grip profiles for wrappers, phones and vessels.
+
+## Required location review
+Read js-studio/WORLD.md before designing any new scene. Use js-studio/lib/world.js and lib/locations3d.js as shared tools. Author the actual location around the story and change structural layout, depth, use, weather and lighting across episodes. Keep worlds in episode.json, report measured world focus per frame, inspect world-review.json plus actual wide, action and reverse frames. Reject generic shapes, placeholder skies, repeated rooms, glare, hidden action and empty foreground. Prop counts and passing tests alone cannot approve art. The diagnostic stills are never production templates.

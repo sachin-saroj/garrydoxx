@@ -1,0 +1,23 @@
+<!doctype html><style>body{margin:0}</style><canvas></canvas><script type="module">
+import * as T from '../pilot/vendor/three.module.js'
+import {cinema} from '../lib/world.js'
+import {hillside,interior} from '../lib/locations3d.js'
+import {createActor3D} from '../lib/volume.js'
+const canvas=document.querySelector('canvas'),renderer=new T.WebGLRenderer({canvas,preserveDrawingBuffer:true})
+renderer.setSize(540,960)
+const [locationName,angle]=location.hash.slice(1).split('-'),inside=locationName!=='hill',office=locationName==='office'
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(47,9/16,.04,120)
+const set=inside?interior(T,scene,{office,mirror:office?-1:1}):hillside(T,scene)
+const film=cinema(T,renderer,scene,inside?{inside,sun:[office?4:-4,4,-6],power:4,density:.018,exposure:office?1.57:1.48,aperture:3}:{sun:[3,6,2],density:.029,exposure:1.24})
+const soft=new T.DirectionalLight(0xfff3dc,office?1.36:inside?1.05:.48)
+soft.position.set(2,3,4);scene.add(soft)
+const actor=createActor3D(T,scene,inside?office?'GD14':'GD10':'GD06')
+actor.root.position.set(office?-.31:inside?.25:0,0,0)
+const second=angle==='b'
+cam.position.set(second?(office?-1.14:1.23):office?-.23:inside?.14:.38,second?1.62:inside?1.21:.83,second?2.6:inside?3.53:3.81)
+cam.lookAt(office?.024:inside?-.06:0,inside?1.18:1.34,0)
+cam.updateMatrixWorld()
+set.animate(second?1:0)
+const pose=actor.update(0,{expr:'focused',look:[-.45,.14],blink:0},cam)
+film.render(cam,pose.head)
+</script>
