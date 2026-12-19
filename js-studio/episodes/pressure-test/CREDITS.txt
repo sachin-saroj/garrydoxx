@@ -1,0 +1,9 @@
+GarryDoxx • Popcorn pressure test
+Music — “A Very Brady Special” by Kevin MacLeod (incompetech.com).
+https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1900060
+Creative Commons Attribution 4.0 International https://creativecommons.org/licenses/by/4.0/
+Excerpt starting at 00:02, edited for duration, level, equalization and dynamics.
+Sound effects and room tone — Barty-Bart, lavender.pet collection and wyzowl via
+https://github.com/Robj1925/free-sfx-library/blob/813cc8a0956de622a273504a2d173e1462894e3b/LICENSE-NOTES.md
+Reported as CC0 by the collection. See cues.json for source paths, timing and edit identifiers.
+Include the music credit, source, licence link and edit notice with any public upload.

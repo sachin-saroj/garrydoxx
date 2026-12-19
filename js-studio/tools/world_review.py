@@ -24,6 +24,25 @@ LEGACY={'ensemble-proof','pani-puri-99k','plot-beehive-tax','train-sandbox-physi
     f'{prefix}-{suffix}' for prefix in ('ink','ink2','test')
     for suffix in ('a-kirana-chik','b-street-traffic','c-kitchen-pour','d-acting-garry')}
 
+def composition(row):
+    regions=row.get('regions')
+    if not isinstance(regions,list) or not regions or not isinstance(row.get('shot'),str) or not row['shot'].strip():
+        raise ValueError('Missing camera beat or story subject')
+    seen=set()
+    faces=[]
+    for r in regions:
+        if not isinstance(r,dict) or not r.get('id') or r['id'] in seen or r.get('kind') not in ('face','object'):
+            raise ValueError('Missing or duplicate story subject')
+        seen.add(r['id'])
+        x,y,w,h=(r.get(k) for k in ('x','y','rx','ry'))
+        if not all(type(v) in (int,float) and math.isfinite(v) for v in (x,y,w,h)) or min(w,h)<=0 or min(x-w,y-h,1-x-w,1-y-h)<.035:
+            raise ValueError('Story subject outside safe frame')
+        if r['kind']=='face':
+            for a,b,u,v in faces:
+                if math.hypot((x-a)/(w+u),(y-b)/(h+v))<1.03:
+                    raise ValueError('Overlapping faces')
+            faces.append((x,y,w,h))
+
 def validate(config, samples=()):
     if 'worlds' not in config and config.get('slug') in LEGACY:
         return None
@@ -44,6 +63,8 @@ def validate(config, samples=()):
         z=m.get('focus')
         if type(z) not in (float,int) or not math.isfinite(z) or z<=0:
             raise ValueError(f"Invalid focus at frame {row.get('f')}")
+        if config.get('slug') not in LEGACY:
+            composition(row)
         seen.add(m['id'])
     return seen
 

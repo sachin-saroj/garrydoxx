@@ -1,0 +1,42 @@
+# Camera, blocking and audio
+
+Keep the GarryDoxx renderer, original voice timing and WORLD.md and ENSEMBLE.md contracts. Use episodes/pressure-test as the integrated, wordless example. Its shot timing and music belong to this joke. Never duplicate that kitchen or score by default.
+
+## Direct a beat
+
+1. Mark the visible cause, consequence, witness eyeline, target object, grip and release frames, screen direction, camera travel and sound before dressing the set. Block bodies on separate depth planes with walkable routes. Leave negative space on the side of travel. Give each character a job and a delayed response. Position furniture and practical lights around actual sight lines. Show enough geography to understand the stakes.
+2. Import direction from ./lib/direction.js. Initialise direction(T,camera,shots) once. Use adjacent inclusive frames with a unique id, start, end, from and to arrays of seven numbers (camera xyz, aim xyz, vertical FOV degrees), and optional horizontal arc in metres. Call stage.frame(f) before actor.update. Use one motivated move per beat. Keep cuts on the action or eyeline, preserve direction. Avoid generic shakes and arbitrary speed targets. For an insert cut explicitly to its object, then back to the actor. Update camera matrices before measuring any follow offset.
+3. After blocking, call stage.inspect on the visible story subjects with unique id, kind face or object, actual world point and positive radius in metres. Include the witness in a two-shot. Pass the actual opaque obstacles, including moving props, excluding the subject itself. The ray checks centres. The conservative screen circles cannot see hair, hands, thin edges or partial occlusion. Check decoded frames for those. Use clearance.probe with actor boxes and actual blocking meshes. Handle floors by foot height separately. Physical noncollision alone cannot protect composition.
+4. Return shot and regions from these calls in every draw result alongside world, camera, clearance and grip evidence. New world checks reject missing targets, cropped circles and overlapping face circles. Run node js-studio/tools/test_direction.mjs and python js-studio/tools/test_world.py. Inspect the full move on mute and at half speed, including first and last frame of every shot and the worst occlusion. Correct any unmotivated hold, clipping, wrong gaze, disappearing asset, sliding foot or camera jump. Protect important action from the Shorts UI and captions beyond the 3.5 percent basic margin.
+
+## Score the story
+
+Keep the narration at native speed. Choose an emotional progression and actual surface for each beat. Audition three appropriate music cues against speech. Silence is valid. Use location ambience, sourced object sounds and restrained accents. Trim leading silence, match material, distance and room reflections. Place transients on visible contacts. Vary real takes for repeated hits. Avoid piercing stock pings, constant swishes, exaggerated bass and mechanically repeated pops. Duck music under speech and leave room before the payoff. Check the final AAC on phone speakers and headphones where available. Measure loudness and peaks after mux. Aim around -14 LUFS integrated and below -1 dBTP where appropriate.
+
+Run from js-studio. The full index is catalogue/audio.csv. Local audio, the integrity report and usage history live in runs/soundbank, kept out of git. Preserve this cache during cleanup. The seed list in catalogue/studio-bank.json records files checked on the author's machine, not proof of installation elsewhere.
+
+    python tools/soundbank.py list --kind fx --query "rustle|paper"
+    python tools/soundbank.py fetch --kind ambience
+    python tools/soundbank.py fetch --kind music --query "casual-afternoon|hot-spring-town"
+    python tools/check_soundbank.py
+    python tools/soundbank.py pick --kind music --query "piano|town|afternoon" --limit 3
+    python tools/soundbank.py pick --kind fx --query "metal_hit|metal_sheet" --limit 4
+    python tools/score.py original-voice.m4a runs/my-episode/cues.json runs/my-episode/mix.m4a
+    python tools/soundbank.py record --cues runs/my-episode/cues.json
+
+For score.py use a JSON array with hash, frame (integer at 30fps), gain (dB from -60 to -3), seconds (trim duration), optional seek (seconds), licence, attribution and reason per cue. The separate wordless benchmark has its own mix script. Do not feed its cue log to the voice mixer. Verify AAC timing, gain and credits before delivery. Use source tracks long enough for the requested trim.
+
+Only fetch what is needed with owner download authorization. To rebuild the checked subset on another workstation use python tools/soundbank.py fetch --seed-bank then run check_soundbank.py. Check validates pinned file identity and decodes up to the first second. Audition actual clips before selection. Pick excludes the last 60 logged IDs and unverified downloads. Choose by ear, not randomly. Save each actual library cue's hash, source path, licence URL, attribution, frame, gain, edit notes and reason in a JSON array. Record the accepted mix, not rejected takes. Never reset history to force a match. This is a selection aid, not automatic sound recognition.
+
+## Rights and reproducibility
+
+- SFX, ambience and 25 music beds come from https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b . Its CATALOG.csv metadata is CC0. See its LICENSE-NOTES.md, individual licenses and each original author. Collection claims include CC0, public domain and Unlicense.
+- 302 music entries are limited to the freepd.com folder at https://github.com/SoundSafari/CC0-1.0-Music/tree/655388f987eacf6d08d73080fcc3e727f267bfde/freepd.com . Treat every entry as a candidate. Check the exact recording with its creator before publishing. If unclear skip it. Check Content ID separately. Different encodes and alternate titles can share a composition.
+- For the benchmark, include episodes/pressure-test/CREDITS.txt with any upload. The composer lists CC BY 4.0, despite the collection label. Keep the credit, licence link and edit disclosure. The author-approved local cache is separate from the catalogue. No third-party sound files are committed.
+
+## Recreate this test only
+
+    python tools/popcorn_mix.py runs/pop.m4a
+    python studio.py episode --episode pressure-test --audio runs/pop.m4a --out runs/pop-proof --chunk-size 120
+
+The mix script fetches ten pinned audio assets if missing. It requires NumPy and FFmpeg. Attach the credits to distributions. The shot is a visual and Foley test without narration, subtitles or an upload request.

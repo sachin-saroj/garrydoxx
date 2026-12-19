@@ -1,0 +1,34 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "pressure-test",
+  "frames": 240,
+  "fps": 30,
+  "seed": 735,
+  "worlds": {
+    "kitchen": {
+      "place": "Home popcorn kitchen",
+      "action": "Lid rattles then launches",
+      "foreground": "Teak island with fruit",
+      "midground": "Chef and stove",
+      "distance": "Apartments across the courtyard",
+      "key": "Late sun through left window",
+      "variation": "Copper pan and flying kernels staged downstage"
+    }
+  },
+  "grips": [
+    [
+      "pot0",
+      0,
+      239
+    ],
+    [
+      "pot1",
+      0,
+      239
+    ]
+  ],
+  "spatialGrips": [
+    "pot0",
+    "pot1"
+  ]
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "asset": "freepd.com/A Very Brady Special.mp3",
+    "hash": "065fc4b2b0ff38663aa9491e19f37e19814de460",
+    "frame": 0,
+    "gain": -10,
+    "pitch": 1
+  },
+  {
+    "asset": "sounds/barty-motion-graphics/ambience/fs-426767-apartment-room-tone-wav.ogg",
+    "hash": "ef77f82b969af2ce90cfdda45536a50e228fc2699e2894e97a59939a325c14e4",
+    "frame": 0,
+    "gain": -29,
+    "pitch": 1
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_03.ogg",
+    "hash": "9daf6e7e1fc1871acfb063cb25ce050faab559ee6c42fed84bf18a4067f26a4d",
+    "frame": 6,
+    "gain": -23,
+    "pitch": 1
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_02.ogg",
+    "hash": "9074c0828727bd00834cabcaaf5b8cbff2cfad7b45676b95d86c0919e444f8b1",
+    "frame": 13,
+    "gain": -23,
+    "pitch": 1.04
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_03.ogg",
+    "hash": "9daf6e7e1fc1871acfb063cb25ce050faab559ee6c42fed84bf18a4067f26a4d",
+    "frame": 20,
+    "gain": -23,
+    "pitch": 0.94
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_02.ogg",
+    "hash": "9074c0828727bd00834cabcaaf5b8cbff2cfad7b45676b95d86c0919e444f8b1",
+    "frame": 27,
+    "gain": -23,
+    "pitch": 0.85
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_03.ogg",
+    "hash": "9daf6e7e1fc1871acfb063cb25ce050faab559ee6c42fed84bf18a4067f26a4d",
+    "frame": 83,
+    "gain": -23,
+    "pitch": 1.08
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_02.ogg",
+    "hash": "9074c0828727bd00834cabcaaf5b8cbff2cfad7b45676b95d86c0919e444f8b1",
+    "frame": 90,
+    "gain": -20,
+    "pitch": 0.89
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_03.ogg",
+    "hash": "9daf6e7e1fc1871acfb063cb25ce050faab559ee6c42fed84bf18a4067f26a4d",
+    "frame": 97,
+    "gain": -20,
+    "pitch": 1.06
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_02.ogg",
+    "hash": "9074c0828727bd00834cabcaaf5b8cbff2cfad7b45676b95d86c0919e444f8b1",
+    "frame": 104,
+    "gain": -20,
+    "pitch": 1
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_sheet_01.ogg",
+    "hash": "114002a50404928b5e257d1d188d1da5f197c251868ef37182e9aba15bca7a72",
+    "frame": 110,
+    "gain": -10,
+    "pitch": 1.08
+  },
+  {
+    "asset": "sounds/sfx-kit/pops/pop-small-in.wav",
+    "hash": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769",
+    "frame": 111,
+    "gain": -15.0,
+    "pitch": 1.07
+  },
+  {
+    "asset": "sounds/sfx-kit/pops/pop-small-out.wav",
+    "hash": "2f5dfa14cca1e64b1a4007a7f16a9fb648edb24cde4c499c312f4cb2a5d7ec66",
+    "frame": 112,
+    "gain": -15.54,
+    "pitch": 1.187
+  },
+  {
+    "asset": "sounds/barty-motion-graphics/pop/fs-824189-pop-in-sfx.ogg",
+    "hash": "5807f8fc52bd799bec333697bb3a09d770c7ba8d56556d0723d3410d5fb56d3e",
+    "frame": 114,
+    "gain": -16.08,
+    "pitch": 1.304
+  },
+  {
+    "asset": "sounds/sfx-kit/pops/pop-small-in.wav",
+    "hash": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769",
+    "frame": 115,
+    "gain": -16.62,
+    "pitch": 1.421
+  },
+  {
+    "asset": "sounds/sfx-kit/pops/pop-small-out.wav",
+    "hash": "2f5dfa14cca1e64b1a4007a7f16a9fb648edb24cde4c499c312f4cb2a5d7ec66",
+    "frame": 118,
+    "gain": -17.16,
+    "pitch": 1.538
+  },
+  {
+    "asset": "sounds/barty-motion-graphics/pop/fs-824189-pop-in-sfx.ogg",
+    "hash": "5807f8fc52bd799bec333697bb3a09d770c7ba8d56556d0723d3410d5fb56d3e",
+    "frame": 119,
+    "gain": -17.7,
+    "pitch": 1.07
+  },
+  {
+    "asset": "sounds/sfx-kit/pops/pop-small-in.wav",
+    "hash": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769",
+    "frame": 123,
+    "gain": -18.240000000000002,
+    "pitch": 1.187
+  },
+  {
+    "asset": "sounds/sfx-kit/pops/pop-small-out.wav",
+    "hash": "2f5dfa14cca1e64b1a4007a7f16a9fb648edb24cde4c499c312f4cb2a5d7ec66",
+    "frame": 124,
+    "gain": -18.78,
+    "pitch": 1.304
+  },
+  {
+    "asset": "sounds/barty-motion-graphics/pop/fs-824189-pop-in-sfx.ogg",
+    "hash": "5807f8fc52bd799bec333697bb3a09d770c7ba8d56556d0723d3410d5fb56d3e",
+    "frame": 129,
+    "gain": -19.32,
+    "pitch": 1.421
+  },
+  {
+    "asset": "sounds/sfx-kit/pops/pop-small-in.wav",
+    "hash": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769",
+    "frame": 134,
+    "gain": -19.86,
+    "pitch": 1.538
+  },
+  {
+    "asset": "sounds/sfx-kit/pops/pop-small-out.wav",
+    "hash": "2f5dfa14cca1e64b1a4007a7f16a9fb648edb24cde4c499c312f4cb2a5d7ec66",
+    "frame": 145,
+    "gain": -20.4,
+    "pitch": 1.07
+  },
+  {
+    "asset": "sounds/barty-motion-graphics/pop/fs-824189-pop-in-sfx.ogg",
+    "hash": "5807f8fc52bd799bec333697bb3a09d770c7ba8d56556d0723d3410d5fb56d3e",
+    "frame": 149,
+    "gain": -20.94,
+    "pitch": 1.187
+  },
+  {
+    "asset": "sounds/sfx-kit/pops/pop-small-in.wav",
+    "hash": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769",
+    "frame": 157,
+    "gain": -21.48,
+    "pitch": 1.304
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_01.ogg",
+    "hash": "ee00fa26ec72a2bd05adc71a4edf6627db2adedc6f0416ef6788c4790c1d2724",
+    "frame": 112,
+    "gain": -19,
+    "pitch": 1.28
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_01.ogg",
+    "hash": "ee00fa26ec72a2bd05adc71a4edf6627db2adedc6f0416ef6788c4790c1d2724",
+    "frame": 118,
+    "gain": -19,
+    "pitch": 1.65
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_01.ogg",
+    "hash": "ee00fa26ec72a2bd05adc71a4edf6627db2adedc6f0416ef6788c4790c1d2724",
+    "frame": 128,
+    "gain": -19,
+    "pitch": 1.14
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_01.ogg",
+    "hash": "ee00fa26ec72a2bd05adc71a4edf6627db2adedc6f0416ef6788c4790c1d2724",
+    "frame": 146,
+    "gain": -19,
+    "pitch": 1.54
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_close_01.ogg",
+    "hash": "f504b912782760ff3ec25814db6c27bd2d884a94cda2a94d0ffbec921ab478b6",
+    "frame": 137,
+    "gain": -11,
+    "pitch": 1.18
+  },
+  {
+    "asset": "sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_03.ogg",
+    "hash": "9daf6e7e1fc1871acfb063cb25ce050faab559ee6c42fed84bf18a4067f26a4d",
+    "frame": 142,
+    "gain": -18,
+    "pitch": 1.02
+  }
+]

@@ -21,7 +21,7 @@ Import cinema and workshop from './lib/world.js', hillside and interior from './
     set.animate(f/30)
     const world = {id:'pass', ...film.render(camera, actorPose.head)}
     c.drawImage(renderer.domElement, 0, 0, 540, 960) // logical canvas, then captions
-    // return {f,world,...otherEvidence}
+    // return {f,world,shot,regions,...otherEvidence} per DIRECTING.md
 
 For a custom place use workshop(T,scene,seed) and its mesh, box, tube, ring, batch, finish and tex helpers, plus authored assets. Unit box and cylinder helpers create base forms; finish edges and build functional detail for anything near camera. Use set.height(x,z) on hillside. Workshop takes ownership of supplied materials and geometry. Clone shared materials first. Call set.dispose() and film.dispose() when retiring the scene. Keep separate scenes for locations. Measure performance before long renders. Shadow maps, depth texture and half-float targets require a compatible WebGL2 path. Check the output on the target GPU.
 
