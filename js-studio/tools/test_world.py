@@ -28,5 +28,6 @@ with TemporaryDirectory() as temp:
     reject(cfg,{'world':{'id':'unknown','focus':1}})
     Image.new('RGB',(540,960),'white').save(frame)
     reject(cfg,row)
-    verify({},[{}],p,p)
-    print('One valid frame, legacy replay, seven negative controls passed')
+    reject({'slug':'new-project'}, {})
+    verify({'slug':'ensemble-proof'},[{}],p,p)
+    print('One valid frame, legacy replay, eight negative controls passed')

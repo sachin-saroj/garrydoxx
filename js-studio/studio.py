@@ -321,8 +321,8 @@ def main():
             return
         source = ep
         config = json.loads((ep / 'episode.json').read_text(encoding='utf-8'))
-        if 'world-review-v1' in (ep / 'cast.js').read_text(encoding='utf8'):
-            need(isinstance(config.get('worlds'), dict) and config['worlds'], 'missing location plan per WORLD.md')
+        from tools.world_review import validate as validate_world
+        validate_world(config)
         count = config.get('frames')
         seed = config.get('seed', 164)
         need(
@@ -443,6 +443,7 @@ def main():
 
             if not a.no_checkpoints and checkpoint_valid(cp_dir, cp_key, start, end, (width, height)):
                 audit = json.loads((cp_dir / 'audit.json').read_text(encoding='utf-8'))
+                validate_world(config, audit['samples'])
                 gpu_renderer = audit.get('renderer', gpu_renderer)
                 for f in range(start, end + 1):
                     fname = f'{f:03d}.jpg'
@@ -458,6 +459,7 @@ def main():
                 safe_rmtree(stage_dir)
             stage_dir.mkdir(parents=True)
             audit = render_shot(source, m['source'], a.audio, shot, count, width, height, episode, stage_dir / 'frames')
+            validate_world(config, audit['samples'])
             gpu_renderer = audit.get('renderer', gpu_renderer)
             (stage_dir / 'audit.json').write_text(json.dumps(audit), encoding='utf-8')
             (stage_dir / 'manifest.json').write_text(json.dumps({

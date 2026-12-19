@@ -19,27 +19,43 @@ def measure(path):
                 darkPct=round(sum(hist[:25])/576,2),whitePct=round(sum(hist[249:])/576,2),
                 flatTilePct=round(100*sum(t<5 for t in tiles)/len(tiles),1))
 
-def verify(config, samples, frames, out):
-    if 'worlds' not in config:  # Preserve the original pilot and legacy replay.
-        return
-    plans=config['worlds']
+# Historical project IDs only. Changing cast.js must never opt new slugs out.
+LEGACY={'ensemble-proof','pani-puri-99k','plot-beehive-tax','train-sandbox-physics'} | {
+    f'{prefix}-{suffix}' for prefix in ('ink','ink2','test')
+    for suffix in ('a-kirana-chik','b-street-traffic','c-kitchen-pour','d-acting-garry')}
+
+def validate(config, samples=()):
+    if 'worlds' not in config and config.get('slug') in LEGACY:
+        return None
+    plans=config.get('worlds')
     if not isinstance(plans,dict) or not plans:
         raise ValueError('Plan each set in episode.json worlds, see WORLD.md')
-    seen=set()
-    report={}
-    for i,row in enumerate(samples):
-        m=row.get('world') or {}
-        name=m.get('id')
-        if name not in plans:
-            raise ValueError(f'Unplanned world at frame {i}')
-        plan=plans[name]
-        fields=['place','action','foreground','midground','distance','key','variation']
+    fields=['place','action','foreground','midground','distance','key','variation']
+    for name,plan in plans.items():
+        if not isinstance(name,str) or not name.strip() or not isinstance(plan,dict):
+            raise ValueError('Invalid location')
         if any(not isinstance(plan.get(f),str) or not plan[f].strip() for f in fields) or len({plan[f].strip().lower() for f in fields})<len(fields):
             raise ValueError(f'Incomplete place, staging, light or variation for {name}')
+    seen=set()
+    for row in samples:
+        m=row.get('world')
+        if not isinstance(m,dict) or not isinstance(m.get('id'),str) or m['id'] not in plans:
+            raise ValueError(f"Unplanned world at frame {row.get('f')}")
         z=m.get('focus')
         if type(z) not in (float,int) or not math.isfinite(z) or z<=0:
-            raise ValueError(f'Invalid camera focus at frame {i}')
-        seen.add(name)
+            raise ValueError(f"Invalid focus at frame {row.get('f')}")
+        seen.add(m['id'])
+    return seen
+
+def verify(config, samples, frames, out):
+    seen=validate(config,samples)
+    if seen is None:
+        return
+    plans=config['worlds']
+    report={}
+    for i,row in enumerate(samples):
+        name=row['world']['id']
+        z=row['world']['focus']
         if i==0 or i==len(samples)-1 or i%15==0 or samples[i-1]['world']['id']!=name:
             report[i]=dict(id=name,focus=z,**measure(frames/f'{i:03d}.jpg'))
     if seen!=set(plans):

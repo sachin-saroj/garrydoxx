@@ -20,15 +20,16 @@ Import cinema and workshop from './lib/world.js', hillside and interior from './
     // per frame, after blocking, before captions
     set.animate(f/30)
     const world = {id:'pass', ...film.render(camera, actorPose.head)}
-    // draw renderer.domElement into the episode canvas; return {f,world,...otherEvidence}
+    c.drawImage(renderer.domElement, 0, 0, 540, 960) // logical canvas, then captions
+    // return {f,world,...otherEvidence}
 
-For a custom place use workshop(T,scene,seed) and its mesh, box, tube, ring, batch, finish and tex helpers, plus authored assets. Unit box and cylinder helpers create base forms; finish edges and build functional detail for anything near camera. Use set.height(x,z) on hillside. Call set.dispose() and film.dispose() when retiring the scene. Keep separate scenes for locations. Measure performance before long renders. Shadow maps, depth texture and half-float targets require a compatible WebGL2 path. Check the output on the target GPU.
+For a custom place use workshop(T,scene,seed) and its mesh, box, tube, ring, batch, finish and tex helpers, plus authored assets. Unit box and cylinder helpers create base forms; finish edges and build functional detail for anything near camera. Use set.height(x,z) on hillside. Workshop takes ownership of supplied materials and geometry. Clone shared materials first. Call set.dispose() and film.dispose() when retiring the scene. Keep separate scenes for locations. Measure performance before long renders. Shadow maps, depth texture and half-float targets require a compatible WebGL2 path. Check the output on the target GPU.
 
 New studio.py new episodes initialise worlds in episode.json. Fill it before episode encoding. Use one unique key per set. Example:
 
     "worlds":{"pass":{"place":"Monsoon pass outside Munnar","action":"Rider stops at washed-out bend","foreground":"Wet fence posts","midground":"Broken drain and tea rows","distance":"Cloud tops across two ridges","key":"Late sun through western gap","variation":"Switchback replaces the straight avenue"}}
 
-Keep worlds and the measured per-frame world.id and world.focus (positive camera-space metres) on every new episode. Legacy replays without worlds remain compatible and have no world audit. Never delete the field to bypass review. For an existing episode receiving a new set, migrate it. A custom camera pass must calculate its own focus from the camera inverse transform. world-review.json samples first, last, changes of set and every 15 frames. Flat tiles, luma and contrast are diagnostics. They cannot certify composition, exclude hidden props, or prove authenticity. Blank samples or missing evidence stop the new episode encode.
+Keep worlds and the measured per-frame world.id and world.focus (positive camera-space metres) on every new episode. Only the historical IDs listed in tools/world_review.py without worlds remain compatible and have no world audit. Never delete the field to bypass review. For an existing episode receiving a new set, migrate it. A custom camera pass must calculate its own focus from the camera inverse transform. world-review.json samples first, last, changes of set and every 15 frames. Flat tiles, luma and contrast are diagnostics. They cannot certify composition, exclude hidden props, or prove authenticity. Blank samples or missing evidence stop the new episode encode.
 
 ## Before approval
 

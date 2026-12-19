@@ -120,7 +120,8 @@ export function interior(T,scene,{seed=9,office=false,mirror=1,wall=office?0xbac
  for(const x of [-2.33,-1.4,-.47])box(x,2,-2.87,.085,2.15,.23,wood)
  for(const y of [1.03,2.53,3.04])box(-1.4,y,-2.84,2,.085,.3,wood)
  for(let j=0;j<(office?11:4);j++)box(-1.4,2.98-j*.074,-2.78,1.82,.036,.108,panel).rotation.x=.49
- scene.background=new T.Color(0x87defb)
+ const prior=scene.background,skyColor=new T.Color(0x87defb)
+ scene.background=skyColor
  for(let j=0;j<7;j++){
   const x=-6+j*1.45,h=1+rand()*1.35
   box(x,h/2,-6,1.42,h,1,j%2?0xec985d:0xe7b87f)
@@ -252,5 +253,5 @@ export function interior(T,scene,{seed=9,office=false,mirror=1,wall=office?0xbac
   }
  }
  root.scale.x=mirror
- return {...w,animate(t){if(fan)fan.rotation.y=t*2}}
+ return {...w,dispose(){if(scene.background===skyColor)scene.background=prior;w.dispose()},animate(t){if(fan)fan.rotation.y=t*2}}
 }
