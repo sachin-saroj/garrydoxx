@@ -65,6 +65,10 @@ export function createActor3D(T,scene,id){
  head.scale.set(.96,.96,1);chest.add(head);head.position.y=.73
  const limbs=[-1,1].map(side=>{
   const socket=new T.Object3D();chest.add(socket)
+  // A fitted sleeve head stays on the garment when IK replaces the resting arm.
+  const yoke=mesh(socket,sphere,p.cloth)
+  yoke.position.x=-side*.026*p.width
+  yoke.scale.set(.052*p.width,.031,.033)
   const leg=[mesh(root,cyl,ink),mesh(root,cyl,ink)],shoe=mesh(root,sphere,ink)
   const sole=mesh(root,sphere,p.accent),toeCap=mesh(root,sphere,/jersey|school|track/.test(p.cut)?0xfff6e8:0x543638)
   const arm=[mesh(root,cyl,ink),mesh(root,cyl,ink),mesh(root,cyl,p.cloth)]

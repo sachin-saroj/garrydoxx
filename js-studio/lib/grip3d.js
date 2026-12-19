@@ -23,11 +23,12 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
   m.quaternion.setFromUnitVectors(axis,diff.normalize())
  }
  const elbowBall=mesh(arm,ball,ink);elbowBall.scale.setScalar(.014)
+ const cap=mesh(arm,ball,cloth);cap.scale.setScalar(.024)
  const links=[ink,ink,cloth,trim,trim].map(m=>mesh(arm,rod,m))
  const wrist=V(-side*(radius+.042),0,0)
  const pad1=oval(-side*(radius+.019),0,0,.018,.038,.029,leather)
  const pad2=oval(-side*(radius+.021),.014,-.014,.017,.023,.019,leather)
- const heel=oval(wrist.x,0,0,.015,.023,.022,ink)
+ const heel=oval(wrist.x,0,0,.016,.017,.016,leather)
  const digits=[]
  for(let i=0;i<5;i++){
   const thumb=i===4,r=[.0086,.0088,.0081,.0071,.010][i]
@@ -89,12 +90,13 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
   if(normal.lengthSq()<1e-9)throw Error('Choose a bend pole away from arm axis')
   const elbow=shoulder.clone().addScaledVector(dir,along).addScaledVector(normal.normalize(),Math.sqrt(Math.max(0,upper*upper-along*along)))
   const end=shoulder.clone().addScaledVector(dir,d)
+  cap.position.copy(shoulder)
   elbowBall.position.copy(elbow)
   align(links[0],shoulder,elbow,.014);align(links[1],elbow,end,.012)
   const cuff=shoulder.clone().lerp(elbow,.43)
   align(links[2],shoulder,cuff,.024)
   align(links[3],cuff,cuff.clone().lerp(elbow,.065),.025)
-  align(links[4],end.clone().lerp(elbow,.1),end.clone().lerp(elbow,.055),.017)
+  align(links[4],end.clone().lerp(elbow,.089),end.clone().lerp(elbow,.046),.015)
   hand.position.copy(end).sub(delta);hand.quaternion.copy(spin);curl(close)
   arm.updateWorldMatrix(true,true)
   const actual=centre.getWorldPosition(V())
