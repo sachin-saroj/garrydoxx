@@ -19,6 +19,45 @@ Use a fresh output directory outside the source tree. Set CHROME to a trusted lo
 
 The second command is silent by default. On the original machine add --audio with the local approved sound.m4a path to compare the pilot mix. Audio and generated media stay outside Git. Record Node, browser, GPU, renderer, output dimensions and any change in the 225-frame sequence. An exact JPEG mismatch returns a nonzero exit even when GPU differences are tiny. Keep run.json, inspect changed frames, compare the hand/corner coordinates and crowd timing against motion.json and review the movie. Report exact differences and visual acceptability separately. Do not replace baselines to force success. Stop on unexplained differences.
 
+## Hook Gate (Mandatory — Before Preview/Render)
+
+Run this editorial + visual-hook gate **before** building `market.js`/`film.js` or rendering any preview (`hook_gate.py` delegates to `story_gate.py`, single source of truth):
+
+```powershell
+python js-studio/tools/hook_gate.py js-studio/episodes/<slug>/plan.json
+```
+
+Use `js-studio/episodes/_template/plan.json` as the schema baseline. Every new episode plan MUST clear all checks below (`exit 0` clean pass, `exit 2` allowed with warnings after review, `exit 1` BLOCKED — fix plan before preview):
+
+1. **Concrete subject + 2s paradox:** One event-first incident (*"Ek aadmi/cheez, ek jagah, ek ajeeb ghatna"*); internal twist lenses only. Must show a visually renderable hero object/person/place (`concrete_subject_in_frame: true`) + detectable contradiction in 0–2s (`paradox_detected_in_2s: true`), `<= 14` words.
+2. **Triple Hook (0–3s):** `triple_hook` must specify all three: **`context`** (immediate audio + visual + caption same event promise), **`lean`** (curiosity direction), and **`snapback`** (contrarian turn/twist tension — always truthful, never invented).
+3. **Natural Hinglish lock:** Audio, title, hook, description, and captions stay in Roman-Hindi/Hinglish for India (93%+ viewers). No pure-English clone titles, no literal `"You see,"` translations (use *"Dekho hua kya..."* / *"Asli baat yahan hai..."* or cut straight into action), and **no `$` mixed with `Lakh/Crore/Rupee`** — use Indian currency (`₹`, `Lakh`, `Crore`, `Rupee`) consistently.
+4. **Forbidden explainer phrases (hard block in hook):** `hidden logic`, `kyun hota hai`, `case study`, `how companies`, `the truth about`, `explained`, `secret behind`, `why this works`.
+5. **Frame 0 mid-action + second beat `<= 2.5s`:** `frame0_mid_action: true` (no establishing shot, empty set, text card, or fade-from-black), `camera_moving_at_frame0: true` (motivated pan/zoom/push — no random jitter), and `second_visual_beat_sec <= 2.5` (reveal, impact, glow, or follow-object by frame 75 @ 30fps). *Note: plan JSON only gates design — confirm visually in the 6–10s preview render.*
+6. **Story-Frame thumbnail:** `thumbnail_hero_object: true` (1 clear lit object + optional scale figure, readable at `120px`), `thumbnail_text` **`0–2` words max** (`> 2` words = BLOCKED). No giant `₹` poster text or question titles.
+7. **Physical-image ending:** `ending_type` must be `"physical_image"`. Last `2–4s` cuts on a sharp visual image/reaction — no summary, moral, `"isliye yaad rakho"`, or `"like/subscribe/comment"` CTA inside the story ending.
+8. **Shot rhythm diagnostic (guide, not quota):** Target `55–65s` total with `~3–5s` average shot length (`12–16` beat-motivated shots). Every cut must follow a story beat — **never** add fake choppy hard cuts just to hit a number.
+9. **Anti-duplicate check:** Also pass `python "cartoon-short-kit\cartoon-short-kit\tools\memory_sync.py" check-topic "<keywords>"` before committing the episode.
+
+## Fact-Check Gate (Mandatory — Before Final Render/Upload)
+
+Every episode making real-world claims (`claim_type: "real_event"` or `"real_system"`) MUST carry:
+- `fact_check_status: "verified"` (`"pending"` blocks render/upload inside `story_gate.py` / `hook_gate.py`).
+- `research_evidence_path` pointing to an existing `js-studio/episodes/<slug>/RESEARCH_EVIDENCE.md` separating documented facts (with real sources) from `dramatized_for_story` details and any `needs_verification` notes.
+- Missing evidence file or `"pending"` status = **render BLOCKED**.
+
+## Preview Visual QA Gate (Mandatory — Between Preview & Final Render)
+
+Metadata gates alone CANNOT approve Frame 0 motion, camera push, `<= 2.5s` second visual beat, or audio-visual-caption sync. After rendering the `6–10s` preview, run:
+
+```powershell
+python js-studio/tools/preview_hook_qa.py <slug> --video <preview.mp4>
+```
+
+This extracts keyframes at `0.0s`, `1.0s`, `second_visual_beat_sec`, and `2.5s` + builds `contact_sheet.jpg` and `js-studio/episodes/<slug>/preview_qa/PREVIEW_QA_REPORT.md`. **Final render is blocked until every checklist item is `Y` with human sign-off.** If no preview MP4 exists yet, the script outputs `MANUAL_SIGNOFF_REQUIRED` with exact render commands (never fake frames or PASS results).
+
+---
+
 ## Episode plan
 
 1. Bind original voice, mark word timing, research facts and define a visible consequence for each beat. Record actor and move IDs, object ownership, visible proof, expected contact range and sound. Use the local skill's scripts/studio.py plan and observe with episode-specific evidence. Never treat planned character briefs or synthetic fixtures as production assets.

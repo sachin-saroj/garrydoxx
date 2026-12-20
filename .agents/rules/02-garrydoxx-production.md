@@ -9,7 +9,7 @@ Applies to video work together with 01-garrydoxx-animation.md. Follow the user's
 
 ## 17. Story
 
-Find the strongest truthful visual hook. Build relatable stakes, a goal, conflict, escalation, discovery, reversal, payoff and a concise ending as the material permits. Use conversational Hinglish, Indian humour and natural pauses. Avoid generic lectures, repetitive introductions and engagement begging. Verify facts and separate dramatization from evidence. Never invent events, witnesses, research, statistics or twists. Do not force a rival, concept board, title banner, loop or fixed duration into every story.
+Lead with an **event-first kahani** (*"ek insaan, ek jagah, ek ajeeb cheez jo hui"*), never an editorial category, trivia question, or textbook lecture. Any hidden trap, physics rule, or mind flaw belongs inside the story as the **climax payoff / twist**, not the framing. Open mid-action with one concrete detail (no greeting, no year-dump, no *"kya aapko pata hai?"*). Drive beats using **ABT (`Par` / `Isliye`)** cause-and-effect — relatable stakes, sensible mockery or resistance, hero looking wrong before the turn, escalation in threes, a voiced viewer question, visual payoff + plain everyday analogy, and a sharp sting/consequence ending (no goodbye, moral lecture, or forced concept board). Use conversational Hinglish, Indian humour and natural pauses; keep new scripts tight (`~40–58 s` natural pace) rather than rushing long lectures. Verify facts and separate dramatization from evidence. Never invent events, witnesses, research, statistics or twists, and never bolt a forced fictional skit onto a dry textbook fact. Do not force a rival, concept board, title banner, loop or fixed duration into every story.
 
 ## 18. Narration and sound
 

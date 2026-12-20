@@ -1,0 +1,75 @@
+{
+  "slug": "elevator-placebo-button",
+  "title": "Lift Ka Close Button 30 Saal Se Kaam Nahi Karta",
+  "language": "hinglish",
+  "claim_type": "real_system",
+  "fact_check_status": "verified",
+  "research_evidence_path": "js-studio/episodes/elevator-placebo-button/RESEARCH_EVIDENCE.md",
+  "internal_twist_lens": "everyday_design_and_physics",
+  "event_summary": "Rush hour mein log lift ka close button zor se dabate rehte hain, jabki kai passenger lifts mein woh 1990s se normal riders ke liye disconnected rehta hai.",
+  "hook_0_3s": "Is office lift ka close button 30 saal se nakli hai.",
+  "triple_hook": {
+    "context": "Subah rush hour mein chamakta stainless steel lift CLOSE button.",
+    "lean": "Passengers usse 14 baar tap karte hain taaki darwaza jaldi band ho.",
+    "snapback": "1990s ke baad kai lifts mein normal riders ke liye woh button disconnected hota hai."
+  },
+  "concrete_subject_in_frame": true,
+  "concrete_subject_name": "Glowing stainless steel elevator close-door button panel",
+  "paradox_detected_in_2s": true,
+  "frame0_mid_action": true,
+  "camera_moving_at_frame0": true,
+  "frame0_visual": "Thumb rapidly jabbing the worn CLOSE button mid-click while camera pushes in tight on the glowing rim.",
+  "second_visual_beat_sec": 1.9,
+  "second_visual_beat_desc": "Steel faceplate flips translucent revealing two taped loose copper wires behind the button.",
+  "thumbnail_text": "NAKLI?",
+  "thumbnail_hero_object": true,
+  "thumbnail_scale_figure": true,
+  "ending_type": "physical_image",
+  "ending_text": "Maintenance technician snaps open the steel panel — two taped-off loose copper wires dangle silently behind the glowing button while a commuter keeps tapping it faster.",
+  "duration_sec": 60,
+  "shot_count": 14,
+  "thumbnail": {
+    "hero_object": "Close-up of worn shiny elevator close-door button with scratched paint",
+    "scale_figure": "Small deadpan Garry capybara beside the keypad looking up",
+    "text": "NAKLI?",
+    "word_count": 1
+  },
+  "description_lines": {
+    "hook": "Subah 9 baje office lift mein ek banda 14 baar close button daba chuka tha — aur darwaza phir bhi apni marzi se band hua.",
+    "context": "1990 ke accessibility rules ke baad kai passenger lifts mein close button sirf firefighters ki key ke liye zinda rakha jaata hai."
+  },
+  "hashtags": ["#GarryDox", "#Shorts", "#Hinglish", "#Elevator", "#Kahani"],
+  "pinned_comment": "Aap lift mein ghus kar kitni baar close button dabate ho? Sach batana!",
+  "script_beats": [
+    {
+      "t": "0-2s",
+      "beat": "hook",
+      "narration": "Is office lift ka close button 30 saal se nakli hai."
+    },
+    {
+      "t": "2-4s",
+      "beat": "context",
+      "narration": "Dekho hua kya — subah rush mein ek uncle ne usse 14 baar thok diya."
+    },
+    {
+      "t": "4-25s",
+      "beat": "setup_mockery",
+      "narration": "Woh late ho rahe the. Peeche khada intern has pada — bhai woh button sirf gussa nikaalne ke liye hai. Uncle ne ghoor kar bola, arey zor se dabao toh jaldi band hota hai! Unhone phir teen baar tap kiya, aur darwaza band ho gaya. Uncle jeet ke muskuraye."
+    },
+    {
+      "t": "25-40s",
+      "beat": "escalation_wait_turn",
+      "narration": "Agle din intern ne stopwatch laga liya. Bina dabaye 6 second. 10 baar dabane ke baad bhi exact 6 second. Wait — toh yeh button laga hi kyun hai? 1990 ke baad safety rules ne doors ko jaldi band hone se rok diya."
+    },
+    {
+      "t": "40-55s",
+      "beat": "analogy_reveal",
+      "narration": "Asli baat yeh hai: normal logo ke liye yeh wire disconnected hota hai — sirf firefighter apni key daal ke isse on karte hain. Baaki logon ke liye yeh bilkul traffic horn jaisa hai, jisse signal hara nahi hota par haath ko sukoon milta hai."
+    },
+    {
+      "t": "55-60s",
+      "beat": "physical_ending",
+      "narration": "Technician ne panel khola — peeche do tute hue taar latak rahe the, aur upar button tab bhi chamak raha tha."
+    }
+  ]
+}

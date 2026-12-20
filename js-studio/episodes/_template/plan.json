@@ -1,0 +1,75 @@
+{
+  "slug": "_template",
+  "title": "Is Aadmi Ne Ek Ajeeb Cheez Ki — Sabko Laga Pagal Hai",
+  "language": "hinglish",
+  "claim_type": "fictionalized",
+  "fact_check_status": "not_applicable",
+  "research_evidence_path": "",
+  "internal_twist_lens": "mind_flaw_or_loophole",
+  "event_summary": "Ek insaan, ek jagah, ek ajeeb ghatna — jiska asli twist climax mein visual reaction se dikhta hai.",
+  "hook_0_3s": "Is aadmi ne khali kamre ke beech ek laal button chipka diya.",
+  "triple_hook": {
+    "context": "Khali concrete deewar pe chamakta laal button — audio, visual aur caption teenon ek hi object dikhate hain.",
+    "lean": "Poori office line usse baar-baar dabane ke liye rukti hai.",
+    "snapback": "Par jab peeche jhaanka, wahan koi wire hi nahi tha."
+  },
+  "concrete_subject_in_frame": true,
+  "concrete_subject_name": "Laal button on bare concrete wall",
+  "paradox_detected_in_2s": true,
+  "frame0_mid_action": true,
+  "camera_moving_at_frame0": true,
+  "frame0_visual": "Hand mid-press slamming onto the glowing red button; camera pushes tight on the button rim as finger lands.",
+  "second_visual_beat_sec": 1.8,
+  "second_visual_beat_desc": "Camera whips around the metal box rim revealing bare empty concrete behind it.",
+  "thumbnail_text": "",
+  "thumbnail_hero_object": true,
+  "thumbnail_scale_figure": true,
+  "ending_type": "physical_image",
+  "ending_text": "Camera pulls back as the unplugged wire swings gently behind the glowing red button.",
+  "duration_sec": 60,
+  "shot_count": 14,
+  "thumbnail": {
+    "hero_object": "Close-up of lone glowing red button",
+    "scale_figure": "Small deadpan Garry capybara looking up beside it",
+    "text": "",
+    "word_count": 0
+  },
+  "description_lines": {
+    "hook": "Usne bas ek button lagaya tha — par poori line uske aage ruk gayi.",
+    "context": "Dekho hua kya jab kisi ne check kiya ki uske peeche wire kahan jaata hai."
+  },
+  "hashtags": ["#GarryDox", "#Shorts", "#Hinglish", "#Kahani"],
+  "pinned_comment": "Agar aap us line mein hote toh kitni baar button dabate?",
+  "script_beats": [
+    {
+      "t": "0-2s",
+      "beat": "hook",
+      "narration": "Is aadmi ne khali kamre ke beech ek laal button chipka diya."
+    },
+    {
+      "t": "2-4s",
+      "beat": "context",
+      "narration": "Dekho hua kya — yeh bina kisi wire ka dabba tha."
+    },
+    {
+      "t": "4-25s",
+      "beat": "setup_mockery",
+      "narration": "Office wale has pade. Guard ne bola bhai yeh kahan se aaya? Par subah 9 baje sabse pehle wahi khud usse dabane pahuncha."
+    },
+    {
+      "t": "25-40s",
+      "beat": "escalation_wait_turn",
+      "narration": "Ek hafte mein line lambi ho gayi. Wait — jab ek naya ladka peeche jhanka, wahan deewar khali thi."
+    },
+    {
+      "t": "40-55s",
+      "beat": "analogy_reveal",
+      "narration": "Asli baat yeh hai: dimaag ko result se zyada control ka ehsaas chahiye — jaise traffic mein horn bajane se signal hara nahi hota."
+    },
+    {
+      "t": "55-60s",
+      "beat": "physical_ending",
+      "narration": "Panel khula — aur bina wire wala button shaanti se chamak raha tha."
+    }
+  ]
+}

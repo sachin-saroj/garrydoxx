@@ -1,0 +1,75 @@
+{
+  "slug": "cardboard-police-highway",
+  "title": "Highway Pe Khadi Police Ki Gaadi Cardboard Ki Hai",
+  "language": "hinglish",
+  "claim_type": "real_system",
+  "fact_check_status": "verified",
+  "research_evidence_path": "js-studio/episodes/cardboard-police-highway/RESEARCH_EVIDENCE.md",
+  "internal_twist_lens": "mind_flaw_or_loophole",
+  "event_summary": "Ek highway par speed kam karne ke liye asli police car ke badle painted cardboard cutout khada kiya gaya — teen din sab dar ke slow chale, chauthe din baarish aur hawa ne uska bhanda phod diya.",
+  "hook_0_3s": "Is highway pe khadi police ki gaadi sirf cardboard hai.",
+  "triple_hook": {
+    "context": "Highway mod ke kinare khadi white-blue police patrol car.",
+    "lean": "Teen din tak SUVs aur trucks usse dekh kar zor se brake maarte rahe.",
+    "snapback": "Par side se dekho — peeche sirf patla gatta aur ek lakdi ka stand hai."
+  },
+  "concrete_subject_in_frame": true,
+  "concrete_subject_name": "Flat painted cardboard police patrol car cutout propped on wooden struts beside highway",
+  "paradox_detected_in_2s": true,
+  "frame0_mid_action": true,
+  "camera_moving_at_frame0": true,
+  "frame0_visual": "Fast sedan nose-diving under brake smoke toward a roadside police car as camera whips around its edge.",
+  "second_visual_beat_sec": 2.1,
+  "second_visual_beat_desc": "Camera orbit exposes razor-thin brown cardboard backing held up by a crooked wooden prop stick.",
+  "thumbnail_text": "GATTAA?",
+  "thumbnail_hero_object": true,
+  "thumbnail_scale_figure": true,
+  "ending_type": "physical_image",
+  "ending_text": "A sharp wind gust flips the wet cardboard police cutout flat into the roadside mud as a bright red sedan splashes puddle water straight across the painted officer's smiling face.",
+  "duration_sec": 60,
+  "shot_count": 15,
+  "thumbnail": {
+    "hero_object": "Side-angled view of painted police car revealing razor-thin cardboard backing and wooden prop stick",
+    "scale_figure": "Small deadpan Garry capybara checking behind the cutout",
+    "text": "GATTAA?",
+    "word_count": 1
+  },
+  "description_lines": {
+    "hook": "Us mod pe teen din tak har car ne brake maara — chauthe din ek tez hawa chali aur sabki hasi nikal gayi.",
+    "context": "Duniya ke kai highways par asli speed traps se pehle dummy police cutouts try kiye jaate hain — jab tak mausam pol na khole."
+  },
+  "hashtags": ["#GarryDox", "#Shorts", "#Hinglish", "#HighwayStory", "#Kahani"],
+  "pinned_comment": "Agar aapko raat ko highway pe aisa cutout dikhe toh brake maaroge ya straight nikal jaoge?",
+  "script_beats": [
+    {
+      "t": "0-2s",
+      "beat": "hook",
+      "narration": "Is highway pe khadi police ki gaadi sirf cardboard hai."
+    },
+    {
+      "t": "2-4s",
+      "beat": "context",
+      "narration": "Dekho hua kya — us mod par roz gaadiyan 110 ki speed se udti thi."
+    },
+    {
+      "t": "4-25s",
+      "beat": "setup_mockery",
+      "narration": "Station ke paas extra patrol car nahi thi. Ek junior ne bola — ek bada printout khada kar dete hain! Senior has pada, bhai public chalaan se darti hai, gatte se nahi. Phir bhi agle subah jhadi ke paas ek flat police car aur muskurata officer khada tha."
+    },
+    {
+      "t": "25-40s",
+      "beat": "escalation_wait_turn",
+      "narration": "Pehle din, har SUV ne zor se brake maara. Doosre din, truck wale bhi 60 par aa gaye. Teesre din speed lagbhag aadhi ho gayi. Wait — jab chauthe din shaam ko tez baarish aur aandhi aayi, kya hua?"
+    },
+    {
+      "t": "40-55s",
+      "beat": "analogy_reveal",
+      "narration": "Asli baat yeh hai: dimaag khatra confirm karne se pehle hi react karta hai — bilkul khet mein khade putle ki tarah, jo chidiya ko tab tak darata hai jab tak hawa uska chehra neeche na gira de."
+    },
+    {
+      "t": "55-60s",
+      "beat": "physical_ending",
+      "narration": "Ek jhonka aaya — gatta keechad mein gir gaya, aur laal gaadi paani udaati hui us muskurate chehre ke upar se nikal gayi."
+    }
+  ]
+}

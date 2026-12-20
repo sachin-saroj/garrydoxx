@@ -4,6 +4,13 @@ Keep the GarryDoxx renderer, original voice timing and WORLD.md and ENSEMBLE.md 
 
 ## Direct a beat
 
+0. **Hook Gate & Frame 0 Visual Lock (Mandatory before blocking):**
+   - Pass `python js-studio/tools/hook_gate.py js-studio/episodes/<slug>/plan.json` (see `WORKFLOW.md`).
+   - **Frame 0 mid-action:** Concrete hero object visible, motivated camera already moving (pan/zoom/push — zero random shake).
+   - **No slow openers:** ZERO establishing shot, empty set, text card, fade-from-black, or idle slow push at `0.0s`.
+   - **Second visual beat `<= 2.5s` (frame 75 @ 30fps):** Deliver a visible reveal, impact, glow, or follow-object beat.
+   - **Triple-channel match:** Audio, visual, and on-screen caption MUST promise the exact same event in `0–3s`.
+   - Target `55–65 s` total with `~3–5 s` beat-motivated shots (rhythm guide, never a fake cut quota). End on a sharp `physical_image` / visual reaction — zero summary, moral, or CTA.
 1. Mark the visible cause, consequence, witness eyeline, target object, grip and release frames, screen direction, camera travel and sound before dressing the set. Block bodies on separate depth planes with walkable routes. Leave negative space on the side of travel. Give each character a job and a delayed response. Position furniture and practical lights around actual sight lines. Show enough geography to understand the stakes.
 2. Import direction from ./lib/direction.js. Initialise direction(T,camera,shots) once. Use adjacent inclusive frames with a unique id, start, end, from and to arrays of seven numbers (camera xyz, aim xyz, vertical FOV degrees), and optional horizontal arc in metres. Call stage.frame(f) before actor.update. Use one motivated move per beat. Keep cuts on the action or eyeline, preserve direction. Avoid generic shakes and arbitrary speed targets. For an insert cut explicitly to its object, then back to the actor. Update camera matrices before measuring any follow offset.
 3. After blocking, call stage.inspect on the visible story subjects with unique id, kind face or object, actual world point and positive radius in metres. Include the witness in a two-shot. Pass the actual opaque obstacles, including moving props, excluding the subject itself. The ray checks centres. The conservative screen circles cannot see hair, hands, thin edges or partial occlusion. Check decoded frames for those. Use clearance.probe with actor boxes and actual blocking meshes. Handle floors by foot height separately. Physical noncollision alone cannot protect composition.
@@ -40,3 +47,19 @@ Only fetch what is needed with owner download authorization. To rebuild the chec
     python studio.py episode --episode pressure-test --audio runs/pop.m4a --out runs/pop-proof --chunk-size 120
 
 The mix script fetches ten pinned audio assets if missing. It requires NumPy and FFmpeg. Attach the credits to distributions. The shot is a visual and Foley test without narration, subtitles or an upload request.
+
+## Local review and release
+
+For a new episode, use the shared direction module and call stage.frame and stage.inspect with actual visible targets. Include actor heads in the lines of sight to inserts. Mouse through the first, action, release and last frame of each shot. Check that the background tells the viewer where the story takes place and that a second visit shows a consequence. A repeated set or board requires an explicit visual review. A high mesh count or a motion score alone cannot approve a scene.
+
+For a full episode, show a representative proof first and honour the existing preview approval rule. Run studio.py into a fresh review directory outside final. Keep candidate.mp4 in review until the owner approves the exact cut. A technical failure or missing approval blocks promotion. Never copy a candidate by hand to bypass the checks.
+
+From js-studio, the local promotion command is
+
+    python tools/delivery_guard.py episodes/SLUG runs/REVIEW ../shorts/SLUG/final/SLUG.mp4
+
+Supply visual-review.json inside the review directory only after review. Include movie_sha256 from run.json, reviewer, the actual approved boolean and a shots object mapping each measured camera shot ID to a specific observation. Record the review as text in location_variety, explanatory_boards, grip_visibility, audio_rights and normal_speed_playback. These are human judgments. Never populate them from counts or infer user approval. The tool repeats measured QA and refuses a failed cut, missing evidence, stale approval or an existing destination. It never posts online. Historical replays remain separate.
+
+
+## Performance revision 4
+Before blocking or resuming an episode read PERFORMANCE.md. Apply its performance evidence and opening lock at render and release. For pepsi-vs-john also read PEPSI-REVIEW.md.

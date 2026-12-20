@@ -1,0 +1,75 @@
+{
+  "slug": "pen-cap-hole-lifesaver",
+  "title": "Is ₹5 Ke Pen Ke Dhakkan Mein Chhed Jaanbujhkar Hai",
+  "language": "hinglish",
+  "claim_type": "real_event",
+  "fact_check_status": "verified",
+  "research_evidence_path": "js-studio/episodes/pen-cap-hole-lifesaver/RESEARCH_EVIDENCE.md",
+  "internal_twist_lens": "everyday_design_and_physics",
+  "event_summary": "1991 mein Bic ne apni classic ballpoint pen ke cap mein chhota chhed daala — logon ne isse ink sukhane wala defect samjha, par isne choking emergencies mein saans ka raasta zinda rakha.",
+  "hook_0_3s": "Is ₹5 ke pen ka dhakkan jaanbujhkar chhed kar becha gaya.",
+  "triple_hook": {
+    "context": "Neela transparent ballpoint pen cap aur uske tip pe chhota suraakh.",
+    "lean": "Logon ko laga company ne plastic bachaya ya ink sukhane ki galti kar di.",
+    "snapback": "Asal mein 1991 mein engineers ne woh chhed jaan bachane ke liye daala tha."
+  },
+  "concrete_subject_in_frame": true,
+  "concrete_subject_name": "Transparent plastic ballpoint pen cap with tiny top pinhole",
+  "paradox_detected_in_2s": true,
+  "frame0_mid_action": true,
+  "camera_moving_at_frame0": true,
+  "frame0_visual": "Macro camera pushing into blue pen cap mid-snap onto desk with sunlight streaking right through the top hole.",
+  "second_visual_beat_sec": 1.8,
+  "second_visual_beat_desc": "Bright airflow ribbon shoots cleanly through the pinhole revealing it is open end-to-end.",
+  "thumbnail_text": "",
+  "thumbnail_hero_object": true,
+  "thumbnail_scale_figure": true,
+  "ending_type": "physical_image",
+  "ending_text": "Tight macro of the blue pen cap held up against bright daylight — a crisp narrow ribbon of air whistles straight through the pinhole while an untouched solid cap drops out of frame.",
+  "duration_sec": 62,
+  "shot_count": 15,
+  "thumbnail": {
+    "hero_object": "Oversized blue ballpoint pen cap showing the tiny top hole backlit by sunlight",
+    "scale_figure": "Small deadpan Garry capybara peeking through the beam of light",
+    "text": "",
+    "word_count": 0
+  },
+  "description_lines": {
+    "hook": "₹5 wale pen ka dhakkan upar se khula kyun chhoda gaya tha? Logon ne factory ki galti samjha — asli wajah sunkar chauk jaoge.",
+    "context": "1991 mein ballpoint pen caps mein airflow hole add kiya gaya taaki galti se nigalne par bhi saans band na ho."
+  },
+  "hashtags": ["#GarryDox", "#Shorts", "#Hinglish", "#DesignStory", "#Kahani"],
+  "pinned_comment": "Aapko bachpan mein lagta tha yeh chhed ink sukhane ke liye hai ya kuch aur?",
+  "script_beats": [
+    {
+      "t": "0-2s",
+      "beat": "hook",
+      "narration": "Is ₹5 ke pen ka dhakkan jaanbujhkar chhed kar becha gaya."
+    },
+    {
+      "t": "2-4s",
+      "beat": "context",
+      "narration": "Dekho hua kya — 1991 mein engineers ne khud uska upar ka hissa kaat diya."
+    },
+    {
+      "t": "4-25s",
+      "beat": "setup_mockery",
+      "narration": "Dukaandaar aur students sab gussa ho gaye. Ek teacher ne kaha — bhai yeh kaisi sasti galti hai, poori ink sukh jayegi! Kisi ne kaha company ne plastic bachane ke liye chhed kar diya. Har koi solid cap dhoondh raha tha."
+    },
+    {
+      "t": "25-40s",
+      "beat": "escalation_wait_turn",
+      "narration": "Par complaint letters aate rahe, aur company ne design bilkul nahi hataya. Wait — agar ink bachani nahi thi, toh yeh millimeter bhar ka suraakh kyun? Kyunki school aur office mein sabko ek kharaab aadat thi — pen ka dhakkan muh mein chabana."
+    },
+    {
+      "t": "40-56s",
+      "beat": "analogy_reveal",
+      "narration": "Asli baat yeh hai: agar solid cap galti se gale mein atak jaye, toh saans poori tarah band. Par is tiny chhed se hawa aati-jaati rehti hai — bilkul ek patli straw ki tarah, jo doctor ke pahunchne tak jaan bacha leti hai."
+    },
+    {
+      "t": "56-62s",
+      "beat": "physical_ending",
+      "narration": "Ek neela dhakkan dhoop ke saamne ruka — aur us chhote chhed se saaf hawa aur roshni aar-paar guzar gayi."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "slug": "missing-13th-floor",
+  "title": "Is Building Mein 12 Ke Baad Seedha 14 Aata Hai",
+  "language": "hinglish",
+  "claim_type": "real_system",
+  "fact_check_status": "verified",
+  "research_evidence_path": "js-studio/episodes/missing-13th-floor/RESEARCH_EVIDENCE.md",
+  "internal_twist_lens": "mind_flaw_or_loophole",
+  "event_summary": "Ek builder aur kai hotels lift buttons se floor 13 gayab kar dete hain taaki buyers bhaag na jayein — jabki 14th floor asli mein 13th slab par hi khada hota hai.",
+  "hook_0_3s": "Is 20-manzila building ke lift mein 13 number gayab hai.",
+  "triple_hook": {
+    "context": "Tower lift ka brass button strip: 11, 12, aur seedha 14.",
+    "lean": "Brokers aur hotels 13th floor ka naam hata dete hain taaki buyers bhaag na jayein.",
+    "snapback": "Par cement ki 13vi chhat aaj bhi wahin khadi hai — sirf uspe 14 chipka hai."
+  },
+  "concrete_subject_in_frame": true,
+  "concrete_subject_name": "Vertical brass elevator floor keypad jumping from 12 straight to 14",
+  "paradox_detected_in_2s": true,
+  "frame0_mid_action": true,
+  "camera_moving_at_frame0": true,
+  "frame0_visual": "Finger sliding up lit brass buttons 11 to 12 and halting abruptly at 14; tight vertical tilt follows finger.",
+  "second_visual_beat_sec": 2.0,
+  "second_visual_beat_desc": "Flash glow highlights the empty brass gap between 12 and 14 where 13 should sit.",
+  "thumbnail_text": "13 GAYAB",
+  "thumbnail_hero_object": true,
+  "thumbnail_scale_figure": true,
+  "ending_type": "physical_image",
+  "ending_text": "Exterior camera tilts up concrete slabs counting 11, 12, 13 — the 13th slab lights up showing a proud homeowner hanging a shiny '14' nameplate on his door.",
+  "duration_sec": 58,
+  "shot_count": 14,
+  "thumbnail": {
+    "hero_object": "Brass elevator button strip showing 12, blank gap, then 14",
+    "scale_figure": "Small deadpan Garry capybara pointing one finger at the gap",
+    "text": "13 GAYAB",
+    "word_count": 2
+  },
+  "description_lines": {
+    "hook": "Naye flat ke lift mein button dabaya — 11, 12, aur seedha 14!",
+    "context": "Kai luxury towers aur hotels 13th floor ka naam hata dete hain taaki buyers bhaag na jayein — par building ka concrete ginti nahi bhoolta."
+  },
+  "hashtags": ["#GarryDox", "#Shorts", "#Hinglish", "#Architecture", "#Kahani"],
+  "pinned_comment": "Aap 13th floor pe flat saste mein le loge ya builder ka 14 wala board dekh ke khush ho jaoge?",
+  "script_beats": [
+    {
+      "t": "0-2s",
+      "beat": "hook",
+      "narration": "Is 20-manzila building ke lift mein 13 number gayab hai."
+    },
+    {
+      "t": "2-4s",
+      "beat": "context",
+      "narration": "Dekho hua kya — ek naya buyer penthouse dekhne aaya tha."
+    },
+    {
+      "t": "4-25s",
+      "beat": "setup_mockery",
+      "narration": "Broker ne bola yeh lucky 14th floor hai, view top class! Buyer ke saath aaye bhatije ne button gina aur has pada — uncle, ek floor kahan gaya? Broker ne chupke se kaha, purane buyers 13 sunte hi deal cancel kar dete the. Pichhle saal teen flats khaali pade rahe."
+    },
+    {
+      "t": "25-40s",
+      "beat": "escalation_wait_turn",
+      "narration": "Phir builder ne paint brush uthaya. Lift ke button badle, seedhiyon ka board badla, brochure badla. Wait — toh kya usne beech mein hawa chhod di? Nahi bhai, bilkul nahi!"
+    },
+    {
+      "t": "40-53s",
+      "beat": "analogy_reveal",
+      "narration": "Asli baat yeh hai: cement ki 13vi chhat aaj bhi wahin hai — sirf uspe 14 ka sticker chipka hai. Bilkul aise hi jaise marksheet pe fail ko 'compartment' likh dene se marks badal nahi jaate."
+    },
+    {
+      "t": "53-58s",
+      "beat": "physical_ending",
+      "narration": "Bahar se camera ne chhat gini — 11, 12, 13... aur usi khidki ke darwaze par chamak raha tha plate: 14."
+    }
+  ]
+}
