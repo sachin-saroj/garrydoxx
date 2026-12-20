@@ -1,0 +1,10 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "test-b-street-traffic",
+  "frames": 225,
+  "fps": 30,
+  "seed": 204,
+  "shots": [
+    { "id": "shot_01_street", "start": 0, "end": 224 }
+  ]
+}

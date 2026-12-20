@@ -1,0 +1,14 @@
+{
+    "engine":  "garrydoxx-js-webgl-1",
+    "slug":  "ink2-d-acting-garry",
+    "frames":  240,
+    "fps":  30,
+    "seed":  404,
+    "shots":  [
+                  {
+                      "id":  "shot_01_living",
+                      "start":  0,
+                      "end":  239
+                  }
+              ]
+}

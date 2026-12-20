@@ -1,0 +1,55 @@
+frame,shot,event_type,reason
+0,S01,first_frame,Opening scale contrast soda vs jet + reenactment label
+0,S01,cut_in,Start of S01 in L02_ad_stage
+153,S01,cut_out,End of S01
+154,S02,cut_in,Start of S02 in L01_office
+332,S02,cut_out,End of S02
+333,S03,cut_in,Start of S03 in L01_office
+464,S03,cut_out,End of S03
+465,S04,cut_in,Start of S04 in L03_room
+656,S04,cut_out,End of S04
+657,S05,cut_in,Start of S05 in L02_ad_stage
+855,S05,cut_out,End of S05
+856,S06,cut_in,Start of S06 in L03_room
+1041,S06,cut_out,End of S06
+1042,S07,cut_in,Start of S07 in L03_room
+1141,S07,cut_out,End of S07
+1142,S08,cut_in,Start of S08 in L02_ad_stage
+1222,S08,cut_out,End of S08
+1223,S09,cut_in,Start of S09 in L03_room
+1371,S09,cut_out,End of S09
+1372,S10,cut_in,Start of S10 in L01_office
+1498,S10,cut_out,End of S10
+1499,S11,cut_in,Start of S11 in L01_office
+1619,S11,cut_out,End of S11
+1620,S12,cut_in,Start of S12 in L01_office
+1792,S12,cut_out,End of S12
+1793,S13,cut_in,Start of S13 in L04_courtroom
+1848,S13,cut_out,End of S13
+1849,S14,cut_in,Start of S14 in L04_courtroom
+2048,S14,cut_out,End of S14
+2049,S15,cut_in,Start of S15 in L02_ad_stage
+2118,S15,cut_out,End of S15
+2119,S16,cut_in,Start of S16 in L03_room
+2247,S16,cut_out,End of S16
+174,S02,grip_lock,12px negative-control & lock start: manager_can
+224,S02,grip_hold,Mid-hold inspection: manager_can
+275,S02,grip_release,Clean release: manager_can
+342,S03,grip_lock,12px negative-control & lock start: john_brochure
+388,S03,grip_hold,Mid-hold inspection: john_brochure
+435,S03,grip_release,Clean release: john_brochure
+864,S06,grip_lock,12px negative-control & lock start: john_page
+916,S06,grip_hold,Mid-hold inspection: john_page
+968,S06,grip_release,Clean release: john_page
+1255,S09,grip_lock,12px negative-control & lock start: john_cheque
+1309,S09,grip_hold,Mid-hold inspection: john_cheque
+1364,S09,grip_release,Clean release: john_cheque
+1545,S11,grip_lock,12px negative-control & lock start: manager_return
+1578,S11,grip_hold,Mid-hold inspection: manager_return
+1612,S11,grip_release,Clean release: manager_return
+1715,S12,grip_lock,12px negative-control & lock start: john_dossier
+1752,S12,grip_hold,Mid-hold inspection: john_dossier
+1790,S12,grip_release,Clean release: john_dossier
+2140,S16,grip_lock,12px negative-control & lock start: john_folder
+2177,S16,grip_hold,Mid-hold inspection: john_folder
+2215,S16,grip_release,Clean release: john_folder

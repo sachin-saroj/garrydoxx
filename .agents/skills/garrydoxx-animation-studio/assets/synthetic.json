@@ -1,0 +1,80 @@
+{
+  "episode": "synthetic-example",
+  "fps": 30,
+  "source": "synthetic example only",
+  "samples": [
+    {
+      "frame": 12,
+      "id": "lift",
+      "actor": "C033",
+      "move": "M049",
+      "owner": "C033.right",
+      "target": "wrapper5",
+      "visible": true,
+      "visible_ids": [
+        "wrapper5"
+      ],
+      "gap_mm": 0.8,
+      "penetration_mm": 0,
+      "foot_slide_mm": 0.1
+    },
+    {
+      "frame": 13,
+      "id": "lift",
+      "actor": "C033",
+      "move": "M049",
+      "owner": "C033.right",
+      "target": "wrapper5",
+      "visible": true,
+      "visible_ids": [
+        "wrapper5"
+      ],
+      "gap_mm": 0.8,
+      "penetration_mm": 0,
+      "foot_slide_mm": 0.1
+    },
+    {
+      "frame": 14,
+      "id": "lift",
+      "actor": "C033",
+      "move": "M049",
+      "owner": "C033.right",
+      "target": "wrapper5",
+      "visible": true,
+      "visible_ids": [
+        "wrapper5"
+      ],
+      "gap_mm": 0.8,
+      "penetration_mm": 0,
+      "foot_slide_mm": 0.1
+    },
+    {
+      "frame": 55,
+      "id": "queue",
+      "actor": "C033",
+      "move": "M001",
+      "owner": "self",
+      "target": "C033",
+      "visible": true,
+      "visible_ids": [
+        "C033",
+        "extra1",
+        "extra2"
+      ]
+    },
+    {
+      "frame": 56,
+      "id": "queue",
+      "actor": "C033",
+      "move": "M001",
+      "owner": "self",
+      "target": "C033",
+      "visible": true,
+      "visible_ids": [
+        "C033",
+        "extra1",
+        "extra2"
+      ]
+    }
+  ]
+}

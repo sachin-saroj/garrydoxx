@@ -1,0 +1,57 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "pani-puri-99k",
+  "frames": 1762,
+  "fps": 30,
+  "seed": 164,
+  "planted": false,
+  "grips": [
+    ["vendor.ladle", 12, 58],
+    ["buyer1.pen", 192, 236],
+    ["buyer1.card", 248, 285],
+    ["filmer.phone", 732, 764],
+    ["reporter.mic", 772, 802],
+    ["buyer2.card", 1338, 1412]
+  ],
+  "spatialGrips": ["buyer1.card", "filmer.phone", "buyer2.card"],
+  "worlds": {
+    "counter_prep": {
+      "place": "Stainless countertop workspace of a Nagpur roadside pani puri cart",
+      "action": "Vendor ladles spiced emerald water into golden wheat shells, buyers sign agreements, and 9-year plate economics break down",
+      "foreground": "Hero serving plate, stuffed puris, clipboard corner, or calendar edge",
+      "midground": "Copper-gamcha matka, masala katoris, math chalkboard, and vendor torso",
+      "distance": "Softly defocused lit textile shelves and shaded Nagpur awning",
+      "key": "Crisp morning directional sunlight angled from upper left with warm bounce",
+      "variation": "Tight elevated food and document perspective isolating tactile culinary and ledger details"
+    },
+    "cart_front": {
+      "place": "Red sandstone footpath outside Nagpur Chaat Corner cart",
+      "action": "Customers inspect the ₹99,000 lifetime board, confirm upfront payment, reach their stomach limit, and weigh the final choice",
+      "foreground": "Sidewalk A-frame pass sign, curious customer shoulder, or Garry capybara cameo",
+      "midground": "Pani puri cart chassis, rubber-gasket puri vitrine, cash drawer, and serving vendor",
+      "distance": "Warm interior shelves of Wardha Textiles and shadowed masonry pilasters",
+      "key": "Bright morning sunlight casting grounded wheel, shoe, and frame shadows across pavers",
+      "variation": "Eye-level customer-facing counter staging contrasting reactions against calm vendor confidence"
+    },
+    "market_wide": {
+      "place": "Active 76m Nagpur urban market street corridor with neighboring storefronts and road traffic",
+      "action": "Passersby react in disbelief, film reels on smartphones, report publicity, and friends walk up for full-price plates",
+      "foreground": "Asphalt lane curb, phone-holding filmer shoulder, or walking friend",
+      "midground": "Crowd gathered around the chaat cart, A-frame ₹99,000 board, and vintage scooter",
+      "distance": "Recessed shop interiors, corrugated shutters, AC units, overhead cables, and city skyline",
+      "key": "Broad outdoor morning sky illumination separating storefront overhangs from sunny asphalt",
+      "variation": "Wide street-corridor and over-shoulder framing anchoring characters inside continuous neighborhood traffic"
+    }
+  },
+  "shots": [
+    { "id": "seq_A", "start": 0, "end": 186 },
+    { "id": "seq_B", "start": 187, "end": 366 },
+    { "id": "seq_C", "start": 367, "end": 546 },
+    { "id": "seq_D", "start": 547, "end": 805 },
+    { "id": "seq_E", "start": 806, "end": 985 },
+    { "id": "seq_F", "start": 986, "end": 1100 },
+    { "id": "seq_G", "start": 1101, "end": 1244 },
+    { "id": "seq_H", "start": 1245, "end": 1417 },
+    { "id": "seq_IJ", "start": 1418, "end": 1761 }
+  ]
+}

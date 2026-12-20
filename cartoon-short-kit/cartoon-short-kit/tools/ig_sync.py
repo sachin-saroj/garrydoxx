@@ -1027,12 +1027,15 @@ def _fit_reels_duration(mp4_path: Path, max_s: float = 88.0, target_s: float = 8
     return _probe_duration_s(mp4_path)
 
 
-def generate_viral_cover(mp4_path: Path, cover_path: Path, banner_text: str) -> Path:
+def generate_viral_cover(
+    mp4_path: Path, cover_path: Path, banner_text: str, *, grab_t: float | None = None
+) -> Path:
     """Extract a crisp 1080x1920 frame and overlay a GarryDox high-contrast hook banner."""
     from PIL import Image, ImageDraw, ImageFont
 
     dur = _probe_duration_s(mp4_path)
-    grab_t = min(max(dur * 0.25, 2.5), max(dur - 2.0, 2.5)) if dur > 4 else 1.5
+    if grab_t is None:
+        grab_t = min(max(dur * 0.25, 2.5), max(dur - 2.0, 2.5)) if dur > 4 else 1.5
     raw_frame = cover_path.with_suffix(".raw.jpg")
     subprocess.run(
         [
@@ -1058,18 +1061,16 @@ def generate_viral_cover(mp4_path: Path, cover_path: Path, banner_text: str) -> 
         overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
 
-        font_path = next(
-            (
-                p
-                for p in (
-                    r"C:\Windows\Fonts\impact.ttf",
-                    r"C:\Windows\Fonts\arialbd.ttf",
-                    r"C:\Windows\Fonts\calibrib.ttf",
-                )
-                if Path(p).exists()
-            ),
-            None,
+        candidates = (
+            (r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf")
+            if "₹" in banner_text
+            else (
+                r"C:\Windows\Fonts\impact.ttf",
+                r"C:\Windows\Fonts\segoeuib.ttf",
+                r"C:\Windows\Fonts\arialbd.ttf",
+            )
         )
+        font_path = next((p for p in candidates if Path(p).exists()), None)
         font_big = ImageFont.truetype(font_path, 66) if font_path else ImageFont.load_default()
         font_sm = ImageFont.truetype(font_path, 34) if font_path else ImageFont.load_default()
 

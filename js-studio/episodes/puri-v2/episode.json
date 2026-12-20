@@ -1,0 +1,73 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "puri-v2",
+  "frames": 324,
+  "fps": 30,
+  "seed": 994,
+  "worlds": {
+    "nagpur": {
+      "place": "Nagpur chaat lane",
+      "action": "Fill a puri, quote the pass and sign the agreement",
+      "foreground": "Spice tins on teak with a separate brass plate",
+      "midground": "Mohan opposite two buyers beneath a striped canopy",
+      "distance": "Arcades, flags, moving autorickshaws and the old gate",
+      "key": "Warm western sun and cool sky fill",
+      "variation": "Reverse angle down the market, then an overhead pen insert"
+    }
+  },
+  "planted": true,
+  "grips": [
+    [
+      "jug",
+      0,
+      63
+    ],
+    [
+      "pass",
+      64,
+      164
+    ],
+    [
+      "pen",
+      237,
+      292
+    ]
+  ],
+  "spatialGrips": [
+    "jug",
+    "pass",
+    "pen"
+  ],
+  "shots": [
+    {
+      "id": "pour",
+      "start": 0,
+      "end": 63
+    },
+    {
+      "id": "offer",
+      "start": 64,
+      "end": 112
+    },
+    {
+      "id": "price",
+      "start": 113,
+      "end": 164
+    },
+    {
+      "id": "double",
+      "start": 165,
+      "end": 236
+    },
+    {
+      "id": "seal",
+      "start": 237,
+      "end": 292
+    },
+    {
+      "id": "deal",
+      "start": 293,
+      "end": 323
+    }
+  ]
+}

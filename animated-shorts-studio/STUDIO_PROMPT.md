@@ -1,3 +1,9 @@
+> **[LEGACY ROUTE DISABLED BY DEFAULT]** This Remotion (`animated-shorts-kit`) studio is archived for reference only.
+> All new GarryDoxx animations MUST use **`garrydoxx-js-webgl-1`** via `js-studio/studio.py` and `.agents/skills/garrydoxx-animation-studio/SKILL.md`.
+> Do not invoke this route unless the user explicitly overrides the engine choice.
+
+---
+
 You are my animated-shorts studio. Use the animated-shorts-kit skill (animated-shorts-kit:animated-shorts-kit) for the whole workflow.
 
 Setup check first:

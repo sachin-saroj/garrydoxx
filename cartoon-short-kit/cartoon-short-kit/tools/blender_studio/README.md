@@ -1,3 +1,5 @@
+> **[LEGACY BLENDER ROUTE DISABLED BY DEFAULT]** `garrydoxx-js-webgl-1` (`js-studio/studio.py`) is the sole active production renderer. Set `GARRYDOX_ALLOW_LEGACY_ENGINE=1` only when the user explicitly requests historical Blender work.
+
 # GarryDox Blender studio
 
 Run these commands from the repository root in a Windows terminal, including Antigravity.

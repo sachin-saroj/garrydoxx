@@ -1,3 +1,5 @@
+> **[LEGACY ENGINE DISABLED BY DEFAULT]** For new GarryDoxx animation, use `garrydoxx-js-webgl-1` in `js-studio/` (`python js-studio/studio.py check`). Shared Python utilities in `tools/` (`memory_sync.py`, `qa_gates.py`, `foley.py`, `mix.py`, `captions.py`, `master_audio.py`, `timing.py`, `cleanup_workspace.py`, `ig_sync.py`, `yt_sync.py`) remain active. Legacy renderers require `GARRYDOX_ALLOW_LEGACY_ENGINE=1`.
+
 # cartoon-short-kit v2
 Audio in, finished vertical cartoon short out (`1080×1920`, `30 fps`, `CRF 17`). 2D bean-head cards inside an inked, cel-shaded 3D world with hardware GPU WebGL (`D3D11`), selective emissive bloom, crossfade dissolves, CC0 `.glb` 3D models, instanced swaying foliage, rain/snow/dust weather, volumetric god rays, real `.wav` Foley SFX, and kinetic 1–2 word captions.
 

@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "timing_source": "evaluated_engine_audit",
+  "fps": 30,
+  "source_audio_sha256": "0ca120bae922c335b938dd69c3f3a6af605fdf1e8412a2c3a83738626d49c8eb",
+  "props": [
+    {
+      "id": "pepsi_can",
+      "shots": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S10",
+        "S11",
+        "S12",
+        "S15",
+        "S16"
+      ],
+      "grips": [
+        [
+          "john_can",
+          0,
+          134
+        ],
+        [
+          "manager_can",
+          186,
+          263
+        ]
+      ],
+      "notes": "Sealed 1996 red/white/blue can; zero double-parenting; grounded on pedestal in S15"
+    },
+    {
+      "id": "harrier_jet_ad",
+      "shots": [
+        "S01",
+        "S05",
+        "S08",
+        "S15"
+      ],
+      "grips": [],
+      "notes": "Unarmed Harrier-inspired ad visualization aircraft resting on landing gear"
+    },
+    {
+      "id": "promo_brochure",
+      "shots": [
+        "S02",
+        "S03",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "grips": [
+        [
+          "john_brochure",
+          355,
+          423
+        ]
+      ],
+      "notes": "1996 ad brochure held and slid on reception counter"
+    },
+    {
+      "id": "reward_catalog",
+      "shots": [
+        "S04",
+        "S06",
+        "S07",
+        "S09",
+        "S14"
+      ],
+      "grips": [
+        [
+          "john_page",
+          878,
+          956
+        ]
+      ],
+      "notes": "Articulated hinged catalog with turning leaf"
+    },
+    {
+      "id": "original_15_points_strip",
+      "shots": [
+        "S04",
+        "S07",
+        "S09"
+      ],
+      "grips": [],
+      "notes": "Physical 15 original points paper strip"
+    },
+    {
+      "id": "cheque_700008_50",
+      "shots": [
+        "S09",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "grips": [
+        [
+          "john_cheque",
+          1268,
+          1352
+        ],
+        [
+          "manager_return",
+          1556,
+          1602
+        ]
+      ],
+      "notes": "Fictional $700,008.50 cheque inside hollow envelope and at reception counter"
+    },
+    {
+      "id": "case_dossier",
+      "shots": [
+        "S12",
+        "S13",
+        "S14",
+        "S16"
+      ],
+      "grips": [
+        [
+          "john_dossier",
+          1728,
+          1778
+        ],
+        [
+          "john_folder",
+          2154,
+          2202
+        ]
+      ],
+      "notes": "Court evidence & Leonard v. PepsiCo (1999) closing folder"
+    }
+  ]
+}

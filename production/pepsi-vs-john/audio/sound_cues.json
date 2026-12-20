@@ -1,0 +1,232 @@
+[
+  {
+    "hash": "87fda46b7a5388834b9c721842fdb4db3e08b43f",
+    "frame": 0,
+    "gain": -25,
+    "seek": 2.0,
+    "seconds": 59.8,
+    "licence": "CC0 1.0 (FreePD / SoundSafari archive)",
+    "attribution": "freepd.com — Compy Jazz.mp3",
+    "reason": "Playful investigative 1990s corporate comedy underscore for S01-S12"
+  },
+  {
+    "hash": "890cdfa39593ea11bbd6b1efc10815847788261a",
+    "frame": 1793,
+    "gain": -25,
+    "seek": 10.0,
+    "seconds": 15.0,
+    "licence": "CC0 1.0 (FreePD / SoundSafari archive)",
+    "attribution": "freepd.com — Nostalgic Piano.mp3",
+    "reason": "Restrained thoughtful legal resolution bed for S13-S16 courtroom and finale"
+  },
+  {
+    "hash": "f43ca0744dfe39a0697a0c891cccbcb38504a07ffe225ea4301f3586b9eef786",
+    "frame": 154,
+    "gain": -33,
+    "seek": 0.0,
+    "seconds": 10.2,
+    "licence": "CC0 / Freesound fs-329533",
+    "attribution": "barty-motion-graphics — room-tone-in-an-apartment-livi.ogg",
+    "reason": "1996 corporate reception room tone ambience for S02-S03"
+  },
+  {
+    "hash": "f43ca0744dfe39a0697a0c891cccbcb38504a07ffe225ea4301f3586b9eef786",
+    "frame": 465,
+    "gain": -33,
+    "seek": 1.0,
+    "seconds": 6.4,
+    "licence": "CC0 / Freesound fs-329533",
+    "attribution": "barty-motion-graphics — room-tone-in-an-apartment-livi.ogg",
+    "reason": "John 1996 room + CRT quiet ambient hum bed for S04"
+  },
+  {
+    "hash": "f43ca0744dfe39a0697a0c891cccbcb38504a07ffe225ea4301f3586b9eef786",
+    "frame": 856,
+    "gain": -33,
+    "seek": 0.5,
+    "seconds": 16.0,
+    "licence": "CC0 / Freesound fs-329533",
+    "attribution": "barty-motion-graphics — room-tone-in-an-apartment-livi.ogg",
+    "reason": "Quiet room tone during loophole discovery, calculation, and mailing S06-S09"
+  },
+  {
+    "hash": "f43ca0744dfe39a0697a0c891cccbcb38504a07ffe225ea4301f3586b9eef786",
+    "frame": 1372,
+    "gain": -33,
+    "seek": 2.0,
+    "seconds": 14.0,
+    "licence": "CC0 / Freesound fs-329533",
+    "attribution": "barty-motion-graphics — room-tone-in-an-apartment-livi.ogg",
+    "reason": "Corporate reception room ambience for S10-S12 confrontation"
+  },
+  {
+    "hash": "f43ca0744dfe39a0697a0c891cccbcb38504a07ffe225ea4301f3586b9eef786",
+    "frame": 1793,
+    "gain": -32,
+    "seek": 0.0,
+    "seconds": 15.0,
+    "licence": "CC0 / Freesound fs-329533",
+    "attribution": "barty-motion-graphics — room-tone-in-an-apartment-livi.ogg",
+    "reason": "Courtroom and desk indoor quiet ambience S13-S16"
+  },
+  {
+    "hash": "4d0c68b367bd3fbdf9817e764908e5524b2cad6536eb0911fc74f6ab4f60c50a",
+    "frame": 60,
+    "gain": -19,
+    "seek": 0.0,
+    "seconds": 0.45,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — paper_02.ogg",
+    "reason": "Brochure brought into frame during S01 transition"
+  },
+  {
+    "hash": "b68844e779fd0d4234bd2511d91db1c72cbf10fa9bc0bbd49f3be6bdb311eb6d",
+    "frame": 186,
+    "gain": -20,
+    "seek": 0.1,
+    "seconds": 0.45,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — metal_open_01.ogg",
+    "reason": "Manager fingertips tapping and lifting aluminum soda can in S02"
+  },
+  {
+    "hash": "b68844e779fd0d4234bd2511d91db1c72cbf10fa9bc0bbd49f3be6bdb311eb6d",
+    "frame": 258,
+    "gain": -22,
+    "seek": 0.45,
+    "seconds": 0.35,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — metal_open_01.ogg",
+    "reason": "Soda can placed cleanly back onto reception desk in S02"
+  },
+  {
+    "hash": "90147dde68b9e2082404f439165bbcb6f7c2364e88e9373d1cd1f7446a37f7b2",
+    "frame": 388,
+    "gain": -19,
+    "seek": 0.0,
+    "seconds": 0.48,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — paper_03.ogg",
+    "reason": "John sliding advertisement brochure across reception counter in S03"
+  },
+  {
+    "hash": "de6e984d5013d6f789eb1239ea031a18b39b338853b017fd902b9398c763cb28",
+    "frame": 560,
+    "gain": -18,
+    "seek": 0.0,
+    "seconds": 0.9,
+    "licence": "CC0 / JingleScript SFX",
+    "attribution": "jinglescript-sfx — page-turn.wav",
+    "reason": "Opening Pepsi Stuff reward catalog on John's desk in S04"
+  },
+  {
+    "hash": "092c399d65c104856b60b489f400939828112f60e08df2a0af92d2aa22eb940a",
+    "frame": 670,
+    "gain": -19,
+    "seek": 0.0,
+    "seconds": 0.09,
+    "licence": "CC0 / Kenney UI",
+    "attribution": "barty-motion-graphics — click.ogg",
+    "reason": "75 points T-shirt pedestal reveal accent in S05"
+  },
+  {
+    "hash": "092c399d65c104856b60b489f400939828112f60e08df2a0af92d2aa22eb940a",
+    "frame": 725,
+    "gain": -19,
+    "seek": 0.0,
+    "seconds": 0.09,
+    "licence": "CC0 / Kenney UI",
+    "attribution": "barty-motion-graphics — click.ogg",
+    "reason": "175 points sunglasses pedestal reveal accent in S05"
+  },
+  {
+    "hash": "cf3211d80094cd363e8e56906ad42a8baf10f31ef9e197f3f63464a957bade3a",
+    "frame": 792,
+    "gain": -19,
+    "seek": 0.0,
+    "seconds": 0.3,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — wood_hit_01.ogg",
+    "reason": "Grounded plinth lock as 7,000,000 points jet appears in S05"
+  },
+  {
+    "hash": "de6e984d5013d6f789eb1239ea031a18b39b338853b017fd902b9398c763cb28",
+    "frame": 900,
+    "gain": -18,
+    "seek": 0.1,
+    "seconds": 1.0,
+    "licence": "CC0 / JingleScript SFX",
+    "attribution": "jinglescript-sfx — page-turn.wav",
+    "reason": "Catalog fine-print page turn in S06"
+  },
+  {
+    "hash": "3c45b82ba056f7d7a5ffb49cf6a8cd441d86669b41e07d0873225b59d4eff8b9",
+    "frame": 1152,
+    "gain": -18,
+    "seek": 0.0,
+    "seconds": 0.22,
+    "licence": "CC0 / SoundKit SFX",
+    "attribution": "soundkit — mechanical-keyboard-click.wav",
+    "reason": "First calculator button press in S08"
+  },
+  {
+    "hash": "3c45b82ba056f7d7a5ffb49cf6a8cd441d86669b41e07d0873225b59d4eff8b9",
+    "frame": 1170,
+    "gain": -18,
+    "seek": 0.0,
+    "seconds": 0.22,
+    "licence": "CC0 / SoundKit SFX",
+    "attribution": "soundkit — mechanical-keyboard-click.wav",
+    "reason": "Calculator multiply button press in S08"
+  },
+  {
+    "hash": "4d0c68b367bd3fbdf9817e764908e5524b2cad6536eb0911fc74f6ab4f60c50a",
+    "frame": 1280,
+    "gain": -19,
+    "seek": 0.0,
+    "seconds": 0.48,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — paper_02.ogg",
+    "reason": "Cheque and 15 points guided into envelope in S09"
+  },
+  {
+    "hash": "7e90e5834792ea302ef767235b92862045b4075021c73bc2e0ee3f352bc5cdc1",
+    "frame": 1352,
+    "gain": -20,
+    "seek": 0.0,
+    "seconds": 0.24,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — wood_hit_09.ogg",
+    "reason": "Envelope pushed cleanly through wooden mail slot in S09"
+  },
+  {
+    "hash": "90147dde68b9e2082404f439165bbcb6f7c2364e88e9373d1cd1f7446a37f7b2",
+    "frame": 1575,
+    "gain": -18,
+    "seek": 0.0,
+    "seconds": 0.5,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — paper_03.ogg",
+    "reason": "Manager pushing rejected cheque and order back across desk in S11"
+  },
+  {
+    "hash": "4d0c68b367bd3fbdf9817e764908e5524b2cad6536eb0911fc74f6ab4f60c50a",
+    "frame": 1735,
+    "gain": -19,
+    "seek": 0.0,
+    "seconds": 0.45,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — paper_02.ogg",
+    "reason": "John gathering legal dossier in S12"
+  },
+  {
+    "hash": "cf3211d80094cd363e8e56906ad42a8baf10f31ef9e197f3f63464a957bade3a",
+    "frame": 2168,
+    "gain": -17,
+    "seek": 0.0,
+    "seconds": 0.32,
+    "licence": "CC0 / Lavender Sound Library",
+    "attribution": "lavender-cc0-sounds — wood_hit_01.ogg",
+    "reason": "Case file folder closing onto wooden desk in S16 finale"
+  }
+]

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>GarryDoxx • The fifth wrapper</title>
+<style>body{margin:0;background:#101a24;color:white;font:15px system-ui;display:grid;place-items:center;height:100vh}canvas{height:min(88vh,168vw);display:block}div{margin-top:10px;display:flex;gap:8px;align-items:center}button{border:0;border-radius:5px;background:#ffcf69;padding:8px}input{flex:1}</style>
+<main><canvas width=810 height=1440></canvas><div><button>Play</button><input type=range min=0 max=224 value=0><output>0</output></div></main>
+<audio src="sound.m4a" preload=auto></audio><script type=module>
+let q=new URLSearchParams(location.search)
+window.send=(name,body)=>fetch('/'+name+'?token='+q.get('token'),{method:'POST',body})
+import('./film.js').catch(e=>{console.error(e);send('error',e.stack)})
+</script>

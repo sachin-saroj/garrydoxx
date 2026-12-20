@@ -1,12 +1,14 @@
 """
-GarryDox Reusable Blender 5.3+ EEVEE Production Studio Kit.
-Provides:
-  - Chintu v2 hero & crowd character rigs (`build_chintu_v2`)
-  - Garry Capybara mascot rig (`build_garry_capybara_v2`)
-  - 1024px high-contrast face decal generators (`ensure_faces`)
-  - Normalized CC0/PolyHaven GLB loaders, PBR shaders, garments, props & concept boards
-  - Pose-to-pose BEZIER gait/acting helpers + selective EEVEE shadow budget manager
+GarryDox Legacy Blender 5.3+ EEVEE Studio Kit (Disabled by default; use js-studio / garrydoxx-js-webgl-1).
 """
+import os as _os
+
+if _os.environ.get("GARRYDOX_ALLOW_LEGACY_ENGINE") != "1":
+    raise RuntimeError(
+        "BLOCKED: Legacy blender_studio engine is disabled. "
+        "Use garrydoxx-js-webgl-1 via python js-studio/studio.py. "
+        "Set GARRYDOX_ALLOW_LEGACY_ENGINE=1 only with explicit user approval."
+    )
 try:
     from .face_generator import ensure_faces
 except ImportError:

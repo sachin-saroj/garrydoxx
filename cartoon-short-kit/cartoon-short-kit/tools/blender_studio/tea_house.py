@@ -89,7 +89,7 @@ def tea_house(scene, origin=(0,0,0)):
                 (.091,.30),(0,.30)],gold,at(side*(1.06+i*.31),1.89,.825))
     add_light(scene,"Apron key","AREA",at(-1.6,-2,3),at(0,0,1),155,1.6,"#ffddb0",True)
     add_light(scene,"Cool edge","AREA",at(1.4,1.18,2.2),at(0,0,1),95,1.1,"#87dfff",True)
-    add_light(scene,"Bounce","AREA",at(1,-2,1.6),at(0,0,1),45,2,"#ffdab0")
+    add_light(scene,"Bounce","AREA",at(1,-2,1.6),at(0,0,1),82,2,"#ffdab0")
 
 
 def steam(scene,cup):

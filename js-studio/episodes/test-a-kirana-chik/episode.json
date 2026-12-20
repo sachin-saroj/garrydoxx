@@ -1,0 +1,11 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "test-a-kirana-chik",
+  "frames": 300,
+  "fps": 30,
+  "seed": 164,
+  "shots": [
+    { "id": "shot_01_old_trade", "start": 0, "end": 149 },
+    { "id": "shot_02_rule_flip", "start": 150, "end": 299 }
+  ]
+}

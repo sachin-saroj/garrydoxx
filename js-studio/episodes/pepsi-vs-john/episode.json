@@ -1,0 +1,111 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "pepsi-vs-john",
+  "frames": 2248,
+  "fps": 30,
+  "seed": 1996,
+  "opening": {
+    "mode": "original"
+  },
+  "worlds": {
+    "L01_office": {
+      "place": "1996 Pepsi corporate customer-service reception desk",
+      "action": "John challenges the Pepsi manager with brochure and mailed cheque",
+      "foreground": "Oak reception counter with green desk blotter, corded phone, CRT terminal, pen cup, calendar and soda can",
+      "midground": "John frame-left across from suit-clad manager frame-right behind counter",
+      "distance": "Blinds-lit office windows, wall clock, framed corporate plaque, frosted glass door and potted plant",
+      "key": "Cool daylight from left window balanced with warm tungsten reception sconce",
+      "variation": "Opening two-shot incredulity shifting to brochure slide, handoff transfer and cheque return"
+    },
+    "L02_ad_stage": {
+      "place": "1996 stylized television reward commercial hangar studio",
+      "action": "Presents 75 T-shirt, 175 sunglasses and 7,000,000-point unarmed Harrier-inspired jet",
+      "foreground": "Marked concrete hangar apron, display plinths and cash stacks beside compact soda can",
+      "midground": "Unarmed stylized fighter jet resting cleanly on tricycle landing wheels inside hangar bay",
+      "distance": "Ribbed hangar sliding doors, structural steel columns and overhead light trusses with softboxes",
+      "key": "Crisp cool studio overhead softboxes with warm rim separating jet silhouette",
+      "variation": "Lifted soda scale hook, turntable reward parade, unobstructed $23M vs $700K comparison and finale"
+    },
+    "L03_room": {
+      "place": "John's 1996 apartment study desk with CRT TV and mail slot",
+      "action": "John inspects promo on CRT, discovers $0.10 rule, computes $700k, prepares and mails cheque",
+      "foreground": "Walnut desk surface, woven rug, hinged Pepsi catalog, mechanical calculator, 15-point strip and cheque",
+      "midground": "John at study chair leaning over catalog beside glowing 1996 CRT TV and acquaintance nod",
+      "distance": "Apartment window blinds, bookshelf with law/business binders, banker lamp and US MAIL slot door",
+      "key": "Warm amber brass desk lamp contrasted against cool dusk apartment window fill",
+      "variation": "CRT glow scan, over-shoulder page turn, fingertip key depression, mail drop and final dossier closure"
+    },
+    "L04_courtroom": {
+      "place": "1999 US federal courtroom bench, witness stand and counsel desks",
+      "action": "Senior judge acts on physical court evidence file and rejects ad as non-binding joke",
+      "foreground": "Elevated mahogany judge lectern, brass lamp, evidence dossier and 1999 federal court plaque",
+      "midground": "Senior robed judge centered above bench with witness box left, John left and Pepsi rep right",
+      "distance": "Fluted wood pilasters, neutral federal court seal medallion, clerestory windows and gallery pews",
+      "key": "High cool clerestory window wash paired with warm brass judicial bench lamp",
+      "variation": "Wide courtroom axis entry into elevated judge MCU acting on physical ruling file"
+    }
+  },
+  "planted": false,
+  "grips": [
+    ["john_can", 0, 134],
+    ["manager_can", 186, 263],
+    ["john_brochure", 355, 423],
+    ["john_page", 878, 956],
+    ["john_calc", 1064, 1088],
+    ["john_cheque", 1268, 1352],
+    ["john_cheque_give", 1396, 1432],
+    ["manager_cheque_recv", 1424, 1468],
+    ["manager_return", 1556, 1602],
+    ["john_dossier", 1728, 1778],
+    ["judge_file", 1888, 1945],
+    ["john_can_end", 2060, 2100],
+    ["john_folder", 2154, 2202]
+  ],
+  "spatialGrips": [
+    "john_brochure",
+    "john_page",
+    "john_cheque",
+    "john_cheque_give",
+    "manager_cheque_recv",
+    "manager_return",
+    "john_dossier",
+    "judge_file",
+    "john_folder"
+  ],
+  "performance": {
+    "S01": {"type": "prop", "intent": "John lifts soda can beside full hangar jet for scale hook", "peak": 72, "subject": "can", "movingGrips": ["john_can"]},
+    "S02": {"type": "acting", "intent": "Manager recoils and shakes soda can in disbelief at jet claim", "peak": 228, "subject": "manager", "movingGrips": ["manager_can"]},
+    "S03": {"type": "prop", "intent": "John slides 1996 reward brochure forward onto counter", "peak": 392, "subject": "brochure", "movingGrips": ["john_brochure"]},
+    "S04": {"type": "acting", "intent": "John studies Pepsi Stuff TV promo beside catalog and 15-point strip", "peak": 560, "subject": "john"},
+    "S05": {"type": "prop", "intent": "Turntable showcases 75 shirt, 175 sunglasses and 7M jet", "peak": 810, "subject": "jet"},
+    "S06": {"type": "acting", "intent": "John turns catalog page and leans in to spot $0.10 rule", "peak": 925, "subject": "john", "movingGrips": ["john_page"]},
+    "S07": {"type": "acting", "intent": "John hits calculator equals key and recoils at $700K loophole", "peak": 1110, "subject": "john"},
+    "S08": {"type": "prop", "intent": "Valuation columns rise cleanly below jet comparing $23M vs $700K", "peak": 1185, "subject": "compare"},
+    "S09": {"type": "prop", "intent": "John inserts $700,008.50 cheque into envelope and mails it", "peak": 1335, "subject": "cheque", "movingGrips": ["john_cheque"]},
+    "S10": {"type": "transfer", "intent": "John hands cheque across counter into Pepsi manager fingers", "peak": 1428, "subject": "cheque", "grips": ["john_cheque_give", "manager_cheque_recv"], "interval": [1396, 1424, 1432, 1468]},
+    "S11": {"type": "acting", "intent": "Manager nervously refuses joke ad and pushes cheque back", "peak": 1575, "subject": "manager", "movingGrips": ["manager_return"]},
+    "S12": {"type": "acting", "intent": "John lifts court dossier across counter declaring Court mein milte hain", "peak": 1752, "subject": "john", "movingGrips": ["john_dossier"]},
+    "S13": {"type": "acting", "intent": "Parties step to counsel tables in federal courtroom before judge and witness", "peak": 1820, "subject": "john"},
+    "S14": {"type": "acting", "intent": "Judge opens ruling file on bench and affirms ad not an offer", "peak": 1945, "subject": "judge", "movingGrips": ["judge_file"]},
+    "S15": {"type": "prop", "intent": "Disappointed John sets soda can on pedestal beside unreachable jet", "peak": 2084, "subject": "can", "movingGrips": ["john_can_end"]},
+    "S16": {"type": "prop", "intent": "John closes Leonard v. PepsiCo 1999 case folder beside can", "peak": 2180, "subject": "dossier_cover", "movingGrips": ["john_folder"]}
+  },
+  "shots": [
+    {"id": "S01", "start": 0,    "end": 153},
+    {"id": "S02", "start": 154,  "end": 332},
+    {"id": "S03", "start": 333,  "end": 464},
+    {"id": "S04", "start": 465,  "end": 656},
+    {"id": "S05", "start": 657,  "end": 855},
+    {"id": "S06", "start": 856,  "end": 1041},
+    {"id": "S07", "start": 1042, "end": 1141},
+    {"id": "S08", "start": 1142, "end": 1222},
+    {"id": "S09", "start": 1223, "end": 1371},
+    {"id": "S10", "start": 1372, "end": 1498},
+    {"id": "S11", "start": 1499, "end": 1619},
+    {"id": "S12", "start": 1620, "end": 1792},
+    {"id": "S13", "start": 1793, "end": 1848},
+    {"id": "S14", "start": 1849, "end": 2048},
+    {"id": "S15", "start": 2049, "end": 2118},
+    {"id": "S16", "start": 2119, "end": 2247}
+  ]
+}

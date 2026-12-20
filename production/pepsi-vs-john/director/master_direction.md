@@ -1,0 +1,21 @@
+# Master Direction Blueprint — `pepsi-vs-john`
+
+- **Engine Contract:** `garrydoxx-js-webgl-1` (`1080×1920`, `30 fps`, `2,248` frames total matched 1:1 to `source_audio.mp3` duration `74.919125s`, SHA256 `0CA120BAE922C335B938DD69C3F3A6AF605FDF1E8412A2C3A83738626D49C8EB`).
+- **Editorial Mandate:** Every visual beat is anchored strictly to `audio/word_alignment.json`, `audio/speaker_segments.json`, and `ffmpeg silencedetect` pause midpoints (`0` chopped syllables, `0` stretched audio, `0` narrator lip-sync).
+- **16-Shot Continuous Narrative Arc (`S01..S16`):**
+  - `S01` (`f0–150`, `0.00–5.00s`): Opening `L02` ad scale contrast (soda can vs unarmed jet) matching seamlessly into `L01` reception desk (`"Dramatized reenactment"` subtitle top-safe corner).
+  - `S02` (`f151–339`, `5.03–11.30s`): `L01` Manager disbelief (`"Fighter jet?! Bhai, hum cold drink bechte hain!"`) with `round/wrap` grip lifting soda can toward John.
+  - `S03` (`f340–488`, `11.33–16.27s`): `L01 -> L03` John calm smirk sliding brochure (`pinch`), match-cutting jet artwork onto 1996 CRT TV.
+  - `S04` (`f489–699`, `16.30–23.30s`): `L03` CRT promo graphic + soda packaging + `15 original points` strip + reward catalog opening.
+  - `S05` (`f700–852`, `23.33–28.40s`): `L02` Studio reward pedestals scaling `75 POINTS` (T-shirt) → `175 POINTS` (sunglasses) → `7,000,000 POINTS` (huge unarmed jet).
+  - `S06` (`f853–985`, `28.43–32.83s`): `L03` John turns catalog page over articulated spine (`no clipping`) and locates fine-print rule block.
+  - `S07` (`f986–1128`, `32.87–37.60s`): `L03` Macro on `"Additional points: $0.10 each"` + `"15 original points required"` → John's shocked realization (`"Arey! Ek point sirf 10 cents mein?!"`).
+  - `S08` (`f1129–1236`, `37.63–41.20s`): `L03 -> L02` Calculator keypresses (`$700,000`) + scale comparison (`$23,000,000` ref vs `$700,000` calc).
+  - `S09` (`f1237–1342`, `41.23–44.73s`): `L03` Brief fundraising agreement nod with `ACQ`, `$700,008.50` generic cheque + `15` points strip guided into envelope and pushed through mail slot.
+  - `S10` (`f1343–1462`, `44.77–48.73s`): `L01` Envelope opened on corporate counter; John asks `"Ye rahe aapke points... ab mera fighter jet kahan hai?"`.
+  - `S11` (`f1463–1586`, `48.77–52.87s`): `L01` Manager defensive panic (`"Arey bhai! Woh toh sirf mazaak tha!"`), pushing cheque/form back across counter (`no throw`).
+  - `S12` (`f1587–1800`, `52.90–60.00s`): `L01 -> L04` John firmly connects ad, rule, and cheque (`"Court mein milte hain!"`), gathering dossier and match-cutting into courthouse doors.
+  - `S13` (`f1801–1856`, `60.03–61.87s`): `L04` Courtroom wide (`1999`), John screen-left, corporate rep screen-right, Senior Judge elevated behind mahogany bench (`mouth closed`).
+  - `S14` (`f1857–2042`, `61.90–68.07s`): `L04` Judge reviews ad vs catalog (`"Jet not listed"`), visual legal contrast `ADVERTISEMENT ≠ BINDING OFFER (IN THIS CASE)` + `Leonard v. PepsiCo — Claim rejected`.
+  - `S15` (`f2043–2126`, `68.10–70.87s`): `L04 -> L02/L03` John disappointed half-smile; symbolic unarmed jet remains strictly inside CRT TV graphic.
+  - `S16` (`f2127–2247`, `70.90–74.92s`): `L03` Case folder (`1999`) closes via hand contact beside small soda can (`visual callback to S01 jet`), ending cleanly on takeaway `"An ad isn't always a binding offer (in this case)"`.

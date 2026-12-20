@@ -1,0 +1,290 @@
+{
+  "voice_source": "shorts\\plot-beehive-tax\\work\\narration.mp3",
+  "slice_start_s": 0.0,
+  "slice_end_s": null,
+  "speed_factor": 1.0,
+  "music": "sneaky_snitch.mp3",
+  "sfx_count": 34,
+  "sfx_used": [
+    {
+      "id": "SFX136",
+      "name": "breeze_soft",
+      "sec": 0.0,
+      "gain": 0.018,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 0.35,
+      "gain": 0.32,
+      "pan": 0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 0.9,
+      "gain": 0.32,
+      "pan": 0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 1.45,
+      "gain": 0.34,
+      "pan": 0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX134",
+      "name": "box_drop",
+      "sec": 3.05,
+      "gain": 0.55,
+      "pan": 0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX129",
+      "name": "wood_crack",
+      "sec": 3.55,
+      "gain": 0.34,
+      "pan": -0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX033",
+      "name": "page_flip",
+      "sec": 5.2,
+      "gain": 0.42,
+      "pan": 0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX055",
+      "name": "stamp_thud",
+      "sec": 5.55,
+      "gain": 0.65,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX125",
+      "name": "sub_drop",
+      "sec": 5.65,
+      "gain": 0.42,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX034",
+      "name": "ledger_slam",
+      "sec": 7.4,
+      "gain": 0.36,
+      "pan": -0.25,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX034",
+      "name": "ledger_slam",
+      "sec": 8.6,
+      "gain": 0.38,
+      "pan": -0.25,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX034",
+      "name": "ledger_slam",
+      "sec": 9.8,
+      "gain": 0.4,
+      "pan": -0.25,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX091",
+      "name": "door_wood_open",
+      "sec": 11.85,
+      "gain": 0.42,
+      "pan": -0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX054",
+      "name": "wooden_knock",
+      "sec": 13.8,
+      "gain": 0.4,
+      "pan": 0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX035",
+      "name": "card_slide",
+      "sec": 16.45,
+      "gain": 0.62,
+      "pan": -0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX033",
+      "name": "page_flip",
+      "sec": 18.4,
+      "gain": 0.65,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX125",
+      "name": "sub_drop",
+      "sec": 21.75,
+      "gain": 0.52,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX136",
+      "name": "breeze_soft",
+      "sec": 22.65,
+      "gain": 0.018,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 25.3,
+      "gain": 0.28,
+      "pan": -0.25,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 26.2,
+      "gain": 0.28,
+      "pan": -0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 27.1,
+      "gain": 0.28,
+      "pan": -0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX016",
+      "name": "cloth_rustle",
+      "sec": 27.95,
+      "gain": 0.34,
+      "pan": -0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 28.8,
+      "gain": 0.28,
+      "pan": -0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX136",
+      "name": "breeze_soft",
+      "sec": 33.0,
+      "gain": 0.018,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 35.1,
+      "gain": 0.28,
+      "pan": 0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 36.1,
+      "gain": 0.28,
+      "pan": 0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 37.1,
+      "gain": 0.28,
+      "pan": 0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX134",
+      "name": "box_drop",
+      "sec": 39.15,
+      "gain": 0.55,
+      "pan": 0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX034",
+      "name": "ledger_slam",
+      "sec": 43.2,
+      "gain": 0.38,
+      "pan": 0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX055",
+      "name": "stamp_thud",
+      "sec": 45.2,
+      "gain": 0.58,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX136",
+      "name": "breeze_soft",
+      "sec": 47.2,
+      "gain": 0.015,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 47.5,
+      "gain": 0.28,
+      "pan": -0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX007",
+      "name": "step_grass",
+      "sec": 48.2,
+      "gain": 0.28,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX054",
+      "name": "wooden_knock",
+      "sec": 49.4,
+      "gain": 0.44,
+      "pan": 0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    }
+  ],
+  "loudness": {
+    "integrated_lufs": -14.03,
+    "true_peak_dbtp": -3.44,
+    "lra": 2.4,
+    "duration_s": 52.5061
+  },
+  "captions_json": "js-studio\\episodes\\plot-beehive-tax\\assets\\captions.json",
+  "sound_m4a": "js-studio\\episodes\\plot-beehive-tax\\assets\\sound.m4a"
+}

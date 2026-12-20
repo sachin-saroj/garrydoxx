@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.1",
+  "timing_source": "silencedetect_exact_bounds+syllable_weighted+rms15k",
+  "fps": 30,
+  "frames": 2248,
+  "duration_s": 74.919125,
+  "source_audio_sha256": "0ca120bae922c335b938dd69c3f3a6af605fdf1e8412a2c3a83738626d49c8eb",
+  "segments": [
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "s": 0.0,
+      "e": 4.77,
+      "start_frame": 0,
+      "end_frame": 143,
+      "text": "1996 mein ek 21 saal ka ladka Pepsi se fighter jet maangne laga!"
+    },
+    {
+      "shot": "S02",
+      "speaker": "NARRATOR",
+      "s": 5.448,
+      "e": 8.569,
+      "start_frame": 163,
+      "end_frame": 257,
+      "text": "Pepsi ke manager ne hairaan hokar kaha"
+    },
+    {
+      "shot": "S02",
+      "speaker": "MANAGER",
+      "s": 9.06,
+      "e": 10.859,
+      "start_frame": 271,
+      "end_frame": 325,
+      "text": "\"Fighter jet?! Bhai, hum cold drink bechte hain!\""
+    },
+    {
+      "shot": "S03",
+      "speaker": "NARRATOR",
+      "s": 11.247,
+      "e": 12.784,
+      "start_frame": 337,
+      "end_frame": 383,
+      "text": "John muskuraya"
+    },
+    {
+      "shot": "S03",
+      "speaker": "JOHN",
+      "s": 13.319,
+      "e": 15.143,
+      "start_frame": 399,
+      "end_frame": 454,
+      "text": "\"Toh apna advertisement dobara dekh lo!\""
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "s": 15.761,
+      "e": 21.599,
+      "start_frame": 472,
+      "end_frame": 647,
+      "text": "Darasal, Pepsi ne ek offer nikala tha Pepsi piyo, points jama karo aur rewards le jao!"
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "s": 22.147,
+      "e": 28.376,
+      "start_frame": 664,
+      "end_frame": 851,
+      "text": "T-shirt ke 75 points, sunglasses ke 175 points... aur fighter jet ke 70 lakh points!"
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "s": 28.596,
+      "e": 34.442,
+      "start_frame": 857,
+      "end_frame": 1033,
+      "text": "Lekin John ko offer ke rules mein ek zabardast loophole mila!"
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "s": 34.944,
+      "e": 37.795,
+      "start_frame": 1048,
+      "end_frame": 1133,
+      "text": "\"Arey! Ek point sirf 10 cents mein kharid sakte hain?!\""
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "s": 38.279,
+      "e": 40.654,
+      "start_frame": 1148,
+      "end_frame": 1219,
+      "text": "Matlab 23 million dollar ka fighter jet, sirf 7 lakh dollar mein!"
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "s": 40.837,
+      "e": 45.487,
+      "start_frame": 1225,
+      "end_frame": 1364,
+      "text": "John ne paise jutaye aur Pepsi ko cheque bhej diya!"
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "s": 45.925,
+      "e": 49.664,
+      "start_frame": 1377,
+      "end_frame": 1489,
+      "text": "\"Ye rahe aapke points... ab mera fighter jet kahan hai?\""
+    },
+    {
+      "shot": "S11",
+      "speaker": "NARRATOR",
+      "s": 50.229,
+      "e": 51.153,
+      "start_frame": 1506,
+      "end_frame": 1534,
+      "text": "Pepsi ne jawab diya"
+    },
+    {
+      "shot": "S11",
+      "speaker": "MANAGER",
+      "s": 51.655,
+      "e": 53.729,
+      "start_frame": 1549,
+      "end_frame": 1611,
+      "text": "\"Arey bhai! Woh toh sirf mazaak tha!\""
+    },
+    {
+      "shot": "S12",
+      "speaker": "NARRATOR",
+      "s": 54.187,
+      "e": 54.731,
+      "start_frame": 1625,
+      "end_frame": 1641,
+      "text": "John bola"
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "s": 55.191,
+      "e": 59.473,
+      "start_frame": 1655,
+      "end_frame": 1784,
+      "text": "\"Advertisement tumhara, rules tumhare, aur ab mazaak? Court mein milte hain!\""
+    },
+    {
+      "shot": "S13",
+      "speaker": "NARRATOR",
+      "s": 59.982,
+      "e": 61.363,
+      "start_frame": 1799,
+      "end_frame": 1840,
+      "text": "Maamla court pahunch gaya."
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "s": 61.828,
+      "e": 67.989,
+      "start_frame": 1854,
+      "end_frame": 2039,
+      "text": "Lekin judge ne faisla sunaya ki advertisement ek serious legal offer nahi tha."
+    },
+    {
+      "shot": "S15",
+      "speaker": "NARRATOR",
+      "s": 68.54,
+      "e": 70.444,
+      "start_frame": 2056,
+      "end_frame": 2113,
+      "text": "John ko fighter jet toh nahi mila..."
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "s": 70.775,
+      "e": 73.209,
+      "start_frame": 2123,
+      "end_frame": 2196,
+      "text": "Lekin Pepsi ka ek mazaak, asli court case zaroor ban gaya!"
+    }
+  ]
+}

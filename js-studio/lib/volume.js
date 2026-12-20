@@ -1,3 +1,4 @@
+import {armSkin} from './gesture.js'
 // Three body, illustrated head. Local Y is up, Z is forward, dimensions in metres.
 import {member,coat,drawActor,skeleton,performance as act} from './ensemble.js'
 export function garment(T,id){
@@ -38,7 +39,7 @@ function canvasTexture(T,w,h){
  const c=el.getContext('2d');c.lineCap=c.lineJoin='round'
  return [tex,c]
 }
-export function createActor3D(T,scene,id){
+export function createActor3D(T,scene,id,style={}){
  const p=member(id),root=new T.Group(),chest=new T.Group()
  root.add(chest);scene.add(root)
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
@@ -59,6 +60,7 @@ export function createActor3D(T,scene,id){
   for(let y=64;y<445;y+=14){c.fillStyle='#fff7db66';c.fillRect(x+7,y,2,7)}
  }
  c.save();c.translate(512,448);c.scale(10.6,8);coat(c,p);c.restore()
+ style.fabric?.(c,p)
  const torso=mesh(chest,garment(T,id),fabric)
  const [faceTex,ctx]=canvasTexture(T,640,640);textures.push(faceTex)
  const head=new T.Sprite(new T.SpriteMaterial({map:faceTex,alphaTest:.25}))
@@ -72,9 +74,11 @@ export function createActor3D(T,scene,id){
   const leg=[mesh(root,cyl,ink),mesh(root,cyl,ink)],shoe=mesh(root,sphere,ink)
   const sole=mesh(root,sphere,p.accent),toeCap=mesh(root,sphere,/jersey|school|track/.test(p.cut)?0xfff6e8:0x543638)
   const arm=[mesh(root,cyl,ink),mesh(root,cyl,ink),mesh(root,cyl,p.cloth)]
-  const palm=mesh(root,sphere,0x543539)
-  const fingers=Array.from({length:5},()=>mesh(root,sphere,0x714b39))
-  return {socket,leg,shoe,sole,toeCap,arm,palm,side,fingers}
+  const skin=armSkin(T,root,arm[0].material)
+  geos.add(skin.mesh.geometry)
+  const palm=mesh(root,sphere,style.ink??ink)
+  const fingers=Array.from({length:5},()=>mesh(root,sphere,style.ink??ink))
+  return {socket,leg,shoe,sole,toeCap,arm,skin,palm,side,fingers}
  })
  function segment(obj,a,b,r){
   obj.position.lerpVectors(a,b,.5);obj.scale.set(r,a.distanceTo(b)+.007,r)
@@ -87,7 +91,7 @@ export function createActor3D(T,scene,id){
   chest.position.copy(local(body.hip))
   chest.rotation.set(v.pitch??0,v.twist??0,body.angle,'ZXY')
   root.updateWorldMatrix(true,true)
-  const shoulders=limbs.map(({socket,leg,shoe,sole,toeCap,arm,palm,side,fingers},i)=>{
+  const shoulders=limbs.map(({socket,leg,shoe,sole,toeCap,arm,skin,palm,side,fingers},i)=>{
    const L=body.legs[i],A=body.arms[i]
    const base=local(L.start),knee=local(L.joint),toe=local(L.end)
    knee.x=(base.x+toe.x)*.5+side*.016
@@ -107,15 +111,18 @@ export function createActor3D(T,scene,id){
    const start=root.worldToLocal(shoulder.clone())
    const elbow=local(A.projectedElbow),hand=local(A.end)
    elbow.z=.098;hand.z=v.handDepth?.[i]??.135
-   segment(arm[0],start,elbow,.014);segment(arm[1],elbow,hand,.012)
+   arm[0].visible=arm[1].visible=false
+   skin.update(start,elbow,hand)
    segment(arm[2],start,start.clone().lerp(elbow,.43),.024)
-   palm.position.copy(hand);palm.scale.set(.039,.044,.036)
+   const axis=hand.clone().sub(elbow).normalize()
+   const q=new T.Quaternion().setFromUnitVectors(V(0,-1,0),axis)
+   palm.position.copy(hand);palm.scale.set(.027,.032,.023);palm.quaternion.copy(q)
    fingers.forEach((finger,j)=>{
-    finger.position.copy(hand).add(V(j===4?-side*.035:(j-1.5)*.016,j===4?-.008:-.022,.026))
-    finger.scale.set(.010,.018+(j===1?.005:0),.011)
-    finger.rotation.z=j===4?-side*.61:.06
+    finger.position.copy(hand).add(V(j===4?-side*.022:(j-1.5)*.012,j===4?-.004:-.021,.008).applyQuaternion(q))
+    finger.scale.set(.0078,.013+(j===1?.004:0),.009)
+    finger.quaternion.copy(q);finger.rotateZ(j===4?-side*.61:.06)
    })
-   for(const m of [...arm,palm,...fingers])m.visible=!v.hideArms?.[i]
+   for(const m of [arm[2],skin.mesh,palm,...fingers])m.visible=!v.hideArms?.[i]
    return shoulder
   })
   head.position.y=.756
@@ -123,10 +130,13 @@ export function createActor3D(T,scene,id){
   const view=Math.atan2(-eye.x,eye.z)
   ctx.save();ctx.clearRect(0,0,640,640);ctx.translate(320,320);ctx.scale(640/.96/100,640/.96/100)
   const turn=v.turn??(view<0?-1:1)
+  if(style.portrait)style.portrait(ctx,p,t,v,view)
+  else {
   const centre=body.at(0,-73);ctx.translate(-turn*centre[0],-centre[1])
   drawActor(ctx,p.id,t,{...v,turn,yaw:v.yaw??Math.min(1,Math.abs(view)/1.55),headOnly:true})
+  }
   ctx.restore();faceTex.needsUpdate=true
-  return {shoulders,body,head:head.getWorldPosition(V())}
+  return {shoulders,body,soles:limbs.map(({sole})=>sole.getWorldPosition(V())),head:head.getWorldPosition(V())}
  }
  function dispose(){
   scene.remove(root);head.material.dispose()

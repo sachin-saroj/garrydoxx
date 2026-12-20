@@ -1,0 +1,74 @@
+{
+  "voice_source": "None",
+  "slice_start_s": 0.0,
+  "slice_end_s": null,
+  "speed_factor": 1.0,
+  "music": "monkeys_spinning_monkeys.mp3",
+  "sfx_count": 7,
+  "sfx_used": [
+    {
+      "id": "SFX063",
+      "name": "distant_traffic",
+      "sec": 0.0,
+      "gain": 0.22,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX106",
+      "name": "engine_idle",
+      "sec": 0.5,
+      "gain": 0.25,
+      "pan": 0.3,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX111",
+      "name": "cycle_chain",
+      "sec": 0.6,
+      "gain": 0.35,
+      "pan": -0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX062",
+      "name": "cycle_bell",
+      "sec": 2.1,
+      "gain": 0.78,
+      "pan": -0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX061",
+      "name": "auto_horn",
+      "sec": 3.4,
+      "gain": 0.65,
+      "pan": 0.25,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX001",
+      "name": "step_stone",
+      "sec": 1.2,
+      "gain": 0.4,
+      "pan": -0.4,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX001",
+      "name": "step_stone",
+      "sec": 4.6,
+      "gain": 0.42,
+      "pan": 0.4,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    }
+  ],
+  "loudness": {
+    "integrated_lufs": -14.32,
+    "true_peak_dbtp": -2.19,
+    "lra": 2.5,
+    "duration_s": 7.5
+  },
+  "captions_json": null,
+  "sound_m4a": "js-studio\\episodes\\test-b-street-traffic\\assets\\sound.m4a"
+}

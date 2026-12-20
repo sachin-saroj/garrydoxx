@@ -1,0 +1,7 @@
+{
+ "name":"garrydoxx-illustrated-v4",
+ "version":"4.0.0",
+ "private":true,
+ "scripts":{"build":"node build.cjs","test":"node check.cjs","render":"node build.cjs && node run.cjs && node verify.cjs"},
+ "dependencies":{"three":"0.187.0","playwright":"1.65.2"}
+}

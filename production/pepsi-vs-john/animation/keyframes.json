@@ -1,0 +1,720 @@
+{
+  "schema_version": "1.0",
+  "timing_source": "silencedetect_exact_bounds+syllable_weighted+rms15k",
+  "fps": 30,
+  "frames": 2248,
+  "source_audio_sha256": "0ca120bae922c335b938dd69c3f3a6af605fdf1e8412a2c3a83738626d49c8eb",
+  "shots": [
+    {
+      "id": "S01",
+      "world": "L02_ad_stage",
+      "start_frame": 0,
+      "end_frame": 153,
+      "start_s": 0.0,
+      "end_s": 5.133,
+      "from": [
+        -0.18,
+        1.36,
+        3.85,
+        -0.04,
+        1.02,
+        -0.45,
+        44.0
+      ],
+      "to": [
+        -0.05,
+        1.28,
+        3.35,
+        0.04,
+        1.0,
+        -0.55,
+        43.0
+      ],
+      "arc_m": 0.06,
+      "narration": [
+        {
+          "shot": "S01",
+          "speaker": "NARRATOR",
+          "s": 0.0,
+          "e": 4.77,
+          "start_frame": 0,
+          "end_frame": 143,
+          "text": "1996 mein ek 21 saal ka ladka Pepsi se fighter jet maangne laga!"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "world": "L01_office",
+      "start_frame": 154,
+      "end_frame": 332,
+      "start_s": 5.133,
+      "end_s": 11.1,
+      "from": [
+        -0.06,
+        1.38,
+        3.55,
+        0.0,
+        1.12,
+        -0.1,
+        44.0
+      ],
+      "to": [
+        0.18,
+        1.34,
+        2.75,
+        0.3,
+        1.15,
+        -0.42,
+        38.0
+      ],
+      "arc_m": -0.05,
+      "narration": [
+        {
+          "shot": "S02",
+          "speaker": "NARRATOR",
+          "s": 5.448,
+          "e": 8.569,
+          "start_frame": 163,
+          "end_frame": 257,
+          "text": "Pepsi ke manager ne hairaan hokar kaha"
+        },
+        {
+          "shot": "S02",
+          "speaker": "MANAGER",
+          "s": 9.06,
+          "e": 10.859,
+          "start_frame": 271,
+          "end_frame": 325,
+          "text": "\"Fighter jet?! Bhai, hum cold drink bechte hain!\""
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "world": "L01_office",
+      "start_frame": 333,
+      "end_frame": 464,
+      "start_s": 11.1,
+      "end_s": 15.5,
+      "from": [
+        -0.22,
+        1.34,
+        3.25,
+        -0.14,
+        1.1,
+        0.05,
+        42.0
+      ],
+      "to": [
+        -0.08,
+        1.28,
+        2.55,
+        -0.06,
+        1.02,
+        0.1,
+        38.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S03",
+          "speaker": "NARRATOR",
+          "s": 11.247,
+          "e": 12.784,
+          "start_frame": 337,
+          "end_frame": 383,
+          "text": "John muskuraya"
+        },
+        {
+          "shot": "S03",
+          "speaker": "JOHN",
+          "s": 13.319,
+          "e": 15.143,
+          "start_frame": 399,
+          "end_frame": 454,
+          "text": "\"Toh apna advertisement dobara dekh lo!\""
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "world": "L03_room",
+      "start_frame": 465,
+      "end_frame": 656,
+      "start_s": 15.5,
+      "end_s": 21.9,
+      "from": [
+        0.12,
+        1.4,
+        2.15,
+        0.05,
+        1.04,
+        -0.45,
+        44.0
+      ],
+      "to": [
+        -0.08,
+        1.34,
+        1.95,
+        -0.14,
+        1.02,
+        -0.38,
+        42.0
+      ],
+      "arc_m": 0.04,
+      "narration": [
+        {
+          "shot": "S04",
+          "speaker": "NARRATOR",
+          "s": 15.761,
+          "e": 21.599,
+          "start_frame": 472,
+          "end_frame": 647,
+          "text": "Darasal, Pepsi ne ek offer nikala tha Pepsi piyo, points jama karo aur rewards le jao!"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "world": "L02_ad_stage",
+      "start_frame": 657,
+      "end_frame": 855,
+      "start_s": 21.9,
+      "end_s": 28.533,
+      "from": [
+        -0.55,
+        1.28,
+        2.75,
+        -0.3,
+        0.78,
+        0.05,
+        40.0
+      ],
+      "to": [
+        0.28,
+        1.44,
+        3.55,
+        0.15,
+        0.9,
+        -0.85,
+        46.0
+      ],
+      "arc_m": 0.1,
+      "narration": [
+        {
+          "shot": "S05",
+          "speaker": "NARRATOR",
+          "s": 22.147,
+          "e": 28.376,
+          "start_frame": 664,
+          "end_frame": 851,
+          "text": "T-shirt ke 75 points, sunglasses ke 175 points... aur fighter jet ke 70 lakh points!"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "world": "L03_room",
+      "start_frame": 856,
+      "end_frame": 1041,
+      "start_s": 28.533,
+      "end_s": 34.733,
+      "from": [
+        -0.14,
+        1.38,
+        1.95,
+        -0.2,
+        1.02,
+        -0.42,
+        42.0
+      ],
+      "to": [
+        -0.06,
+        1.3,
+        1.68,
+        -0.16,
+        0.92,
+        -0.34,
+        38.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S06",
+          "speaker": "NARRATOR",
+          "s": 28.596,
+          "e": 34.442,
+          "start_frame": 857,
+          "end_frame": 1033,
+          "text": "Lekin John ko offer ke rules mein ek zabardast loophole mila!"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "world": "L03_room",
+      "start_frame": 1042,
+      "end_frame": 1141,
+      "start_s": 34.733,
+      "end_s": 38.067,
+      "from": [
+        -0.06,
+        1.32,
+        1.72,
+        -0.16,
+        0.94,
+        -0.36,
+        38.0
+      ],
+      "to": [
+        -0.2,
+        1.36,
+        1.92,
+        -0.24,
+        1.12,
+        -0.52,
+        40.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S07",
+          "speaker": "JOHN",
+          "s": 34.944,
+          "e": 37.795,
+          "start_frame": 1048,
+          "end_frame": 1133,
+          "text": "\"Arey! Ek point sirf 10 cents mein kharid sakte hain?!\""
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "world": "L02_ad_stage",
+      "start_frame": 1142,
+      "end_frame": 1222,
+      "start_s": 38.067,
+      "end_s": 40.767,
+      "from": [
+        -0.1,
+        1.28,
+        2.95,
+        0.0,
+        1.05,
+        -0.2,
+        44.0
+      ],
+      "to": [
+        0.1,
+        1.32,
+        3.05,
+        0.0,
+        1.05,
+        -0.2,
+        44.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S08",
+          "speaker": "NARRATOR",
+          "s": 38.279,
+          "e": 40.654,
+          "start_frame": 1148,
+          "end_frame": 1219,
+          "text": "Matlab 23 million dollar ka fighter jet, sirf 7 lakh dollar mein!"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "world": "L03_room",
+      "start_frame": 1223,
+      "end_frame": 1371,
+      "start_s": 40.767,
+      "end_s": 45.733,
+      "from": [
+        -0.18,
+        1.44,
+        2.65,
+        -0.18,
+        1.06,
+        -0.48,
+        45.0
+      ],
+      "to": [
+        0.65,
+        1.4,
+        2.45,
+        0.62,
+        1.04,
+        -0.3,
+        42.0
+      ],
+      "arc_m": 0.06,
+      "narration": [
+        {
+          "shot": "S09",
+          "speaker": "NARRATOR",
+          "s": 40.837,
+          "e": 45.487,
+          "start_frame": 1225,
+          "end_frame": 1364,
+          "text": "John ne paise jutaye aur Pepsi ko cheque bhej diya!"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "world": "L01_office",
+      "start_frame": 1372,
+      "end_frame": 1498,
+      "start_s": 45.733,
+      "end_s": 49.967,
+      "from": [
+        -0.14,
+        1.36,
+        3.35,
+        -0.04,
+        1.12,
+        0.0,
+        43.0
+      ],
+      "to": [
+        0.08,
+        1.32,
+        3.15,
+        0.02,
+        1.12,
+        -0.05,
+        42.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S10",
+          "speaker": "JOHN",
+          "s": 45.925,
+          "e": 49.664,
+          "start_frame": 1377,
+          "end_frame": 1489,
+          "text": "\"Ye rahe aapke points... ab mera fighter jet kahan hai?\""
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "world": "L01_office",
+      "start_frame": 1499,
+      "end_frame": 1619,
+      "start_s": 49.967,
+      "end_s": 54.0,
+      "from": [
+        0.14,
+        1.34,
+        2.85,
+        0.28,
+        1.14,
+        -0.44,
+        38.0
+      ],
+      "to": [
+        0.02,
+        1.34,
+        3.25,
+        0.02,
+        1.1,
+        -0.06,
+        43.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S11",
+          "speaker": "NARRATOR",
+          "s": 50.229,
+          "e": 51.153,
+          "start_frame": 1506,
+          "end_frame": 1534,
+          "text": "Pepsi ne jawab diya"
+        },
+        {
+          "shot": "S11",
+          "speaker": "MANAGER",
+          "s": 51.655,
+          "e": 53.729,
+          "start_frame": 1549,
+          "end_frame": 1611,
+          "text": "\"Arey bhai! Woh toh sirf mazaak tha!\""
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "world": "L01_office",
+      "start_frame": 1620,
+      "end_frame": 1792,
+      "start_s": 54.0,
+      "end_s": 59.767,
+      "from": [
+        -0.12,
+        1.34,
+        3.25,
+        -0.12,
+        1.12,
+        0.05,
+        42.0
+      ],
+      "to": [
+        -0.28,
+        1.38,
+        3.35,
+        -0.18,
+        1.12,
+        0.12,
+        43.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S12",
+          "speaker": "NARRATOR",
+          "s": 54.187,
+          "e": 54.731,
+          "start_frame": 1625,
+          "end_frame": 1641,
+          "text": "John bola"
+        },
+        {
+          "shot": "S12",
+          "speaker": "JOHN",
+          "s": 55.191,
+          "e": 59.473,
+          "start_frame": 1655,
+          "end_frame": 1784,
+          "text": "\"Advertisement tumhara, rules tumhare, aur ab mazaak? Court mein milte hain!\""
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "world": "L04_courtroom",
+      "start_frame": 1793,
+      "end_frame": 1848,
+      "start_s": 59.767,
+      "end_s": 61.633,
+      "from": [
+        0.0,
+        2.02,
+        4.15,
+        0.0,
+        1.36,
+        -1.25,
+        46.0
+      ],
+      "to": [
+        0.0,
+        1.96,
+        3.75,
+        0.0,
+        1.4,
+        -1.35,
+        45.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S13",
+          "speaker": "NARRATOR",
+          "s": 59.982,
+          "e": 61.363,
+          "start_frame": 1799,
+          "end_frame": 1840,
+          "text": "Maamla court pahunch gaya."
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "world": "L04_courtroom",
+      "start_frame": 1849,
+      "end_frame": 2048,
+      "start_s": 61.633,
+      "end_s": 68.3,
+      "from": [
+        -0.1,
+        2.05,
+        2.35,
+        0.0,
+        1.56,
+        -1.65,
+        42.0
+      ],
+      "to": [
+        0.1,
+        2.0,
+        2.45,
+        0.0,
+        1.52,
+        -1.6,
+        42.0
+      ],
+      "arc_m": 0.05,
+      "narration": [
+        {
+          "shot": "S14",
+          "speaker": "NARRATOR",
+          "s": 61.828,
+          "e": 67.989,
+          "start_frame": 1854,
+          "end_frame": 2039,
+          "text": "Lekin judge ne faisla sunaya ki advertisement ek serious legal offer nahi tha."
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "world": "L02_ad_stage",
+      "start_frame": 2049,
+      "end_frame": 2118,
+      "start_s": 68.3,
+      "end_s": 70.633,
+      "from": [
+        -0.14,
+        1.34,
+        3.45,
+        -0.06,
+        1.02,
+        -0.45,
+        44.0
+      ],
+      "to": [
+        -0.26,
+        1.3,
+        3.15,
+        -0.18,
+        1.06,
+        -0.15,
+        43.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S15",
+          "speaker": "NARRATOR",
+          "s": 68.54,
+          "e": 70.444,
+          "start_frame": 2056,
+          "end_frame": 2113,
+          "text": "John ko fighter jet toh nahi mila..."
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "world": "L03_room",
+      "start_frame": 2119,
+      "end_frame": 2247,
+      "start_s": 70.633,
+      "end_s": 74.933,
+      "from": [
+        -0.16,
+        1.36,
+        1.88,
+        -0.16,
+        1.0,
+        -0.42,
+        42.0
+      ],
+      "to": [
+        -0.08,
+        1.4,
+        2.05,
+        -0.12,
+        1.0,
+        -0.36,
+        42.0
+      ],
+      "arc_m": 0.0,
+      "narration": [
+        {
+          "shot": "S16",
+          "speaker": "NARRATOR",
+          "s": 70.775,
+          "e": 73.209,
+          "start_frame": 2123,
+          "end_frame": 2196,
+          "text": "Lekin Pepsi ka ek mazaak, asli court case zaroor ban gaya!"
+        }
+      ]
+    }
+  ],
+  "grip_schedules": [
+    {
+      "id": "john_can",
+      "start_frame": 0,
+      "end_frame": 134
+    },
+    {
+      "id": "manager_can",
+      "start_frame": 186,
+      "end_frame": 263
+    },
+    {
+      "id": "john_brochure",
+      "start_frame": 355,
+      "end_frame": 423
+    },
+    {
+      "id": "john_page",
+      "start_frame": 878,
+      "end_frame": 956
+    },
+    {
+      "id": "john_calc",
+      "start_frame": 1064,
+      "end_frame": 1088
+    },
+    {
+      "id": "john_cheque",
+      "start_frame": 1268,
+      "end_frame": 1352
+    },
+    {
+      "id": "john_cheque_give",
+      "start_frame": 1396,
+      "end_frame": 1432
+    },
+    {
+      "id": "manager_cheque_recv",
+      "start_frame": 1424,
+      "end_frame": 1468
+    },
+    {
+      "id": "manager_return",
+      "start_frame": 1556,
+      "end_frame": 1602
+    },
+    {
+      "id": "john_dossier",
+      "start_frame": 1728,
+      "end_frame": 1778
+    },
+    {
+      "id": "judge_file",
+      "start_frame": 1888,
+      "end_frame": 1945
+    },
+    {
+      "id": "john_can_end",
+      "start_frame": 2060,
+      "end_frame": 2100
+    },
+    {
+      "id": "john_folder",
+      "start_frame": 2154,
+      "end_frame": 2202
+    }
+  ]
+}

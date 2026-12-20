@@ -1,0 +1,4 @@
+interface:
+  display_name: "GarryDoxx Animation Studio"
+  short_description: "Direct illustrated Shorts and verify filmed actions"
+  default_prompt: "Use $garrydoxx-animation-studio to plan a GarryDoxx action test and check the visible result against the spoken cues."

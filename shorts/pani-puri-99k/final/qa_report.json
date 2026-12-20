@@ -1,0 +1,143 @@
+{
+  "input": "shorts\\pani-puri-99k\\final\\pani-puri-99k.mp4",
+  "duration_s": 58.73,
+  "flicker_spikes": 0,
+  "flicker_stride": null,
+  "hook_early_0_5s": 6.92,
+  "hook_motion_0_2s": 47.0,
+  "beats_per_min": 39.8,
+  "still_pct": 7.9,
+  "fast_seconds": [
+    1,
+    2,
+    3,
+    57,
+    58
+  ],
+  "fast_pct": 18.7,
+  "hard_cuts": 21,
+  "motion_median_1s": 3.5,
+  "flat_secs_pct": 44.1,
+  "max_dead_run_s": 7,
+  "flat_seconds": [
+    5,
+    8,
+    10,
+    11,
+    14,
+    18,
+    19,
+    20,
+    21,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    38,
+    39,
+    40,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    52
+  ],
+  "audio_lufs": -15.9,
+  "audio_lra": 3.4,
+  "audio_true_peak_db": -1.3,
+  "L_mean": 34.5,
+  "L_p5": 9.2,
+  "L_p95": 84.0,
+  "shadow_pct": 66.1,
+  "blowout_pct": 4.48,
+  "sat_pct": 34.6,
+  "warm_pct": 43.7,
+  "cool_pct": 23.1,
+  "ink_pct": 3.84,
+  "mode": "final",
+  "failures": [
+    "motion_median_1s",
+    "flat_secs_pct",
+    "max_dead_run_s"
+  ],
+  "warnings": [
+    "shadow_pct",
+    "beats_per_min",
+    "hard_cuts"
+  ],
+  "exit_code": 4,
+  "status": "FAIL",
+  "gates": {
+    "hook_early_0_5s": [
+      2,
+      null
+    ],
+    "hook_motion_0_2s": [
+      16,
+      null
+    ],
+    "still_pct": [
+      0,
+      28
+    ],
+    "fast_pct": [
+      0,
+      38
+    ],
+    "motion_median_1s": [
+      5.5,
+      null
+    ],
+    "flat_secs_pct": [
+      0,
+      20
+    ],
+    "max_dead_run_s": [
+      0,
+      3
+    ],
+    "audio_lufs": [
+      -16,
+      -13
+    ],
+    "audio_true_peak_db": [
+      null,
+      -1
+    ]
+  },
+  "advisory": {
+    "L_mean": [
+      34.0,
+      64.0
+    ],
+    "shadow_pct": [
+      14.0,
+      56.0
+    ],
+    "ink_pct": [
+      2.2,
+      null
+    ],
+    "warm_pct": [
+      8,
+      null
+    ],
+    "cool_pct": [
+      8,
+      null
+    ],
+    "beats_per_min": [
+      45,
+      62
+    ],
+    "hard_cuts": [
+      0,
+      2
+    ]
+  }
+}

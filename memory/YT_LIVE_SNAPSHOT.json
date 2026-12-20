@@ -1,21 +1,21 @@
 {
-  "fetched_at": "2026-12-09T22:55:33",
+  "fetched_at": "2026-12-18T23:56:45",
   "channel_id": "UCyWmO2O5qYoYWPM_v76j3ZQ",
   "title": "Garry",
   "handle": "@garrydoxx",
-  "subscribers_total": 13,
-  "views_total": 14319,
-  "video_count": 12,
+  "subscribers_total": 18,
+  "views_total": 21656,
+  "video_count": 16,
   "window_days": 28,
   "window_metrics": {
-    "views": 11757,
-    "estimatedMinutesWatched": 4065,
-    "averageViewDuration": 35,
-    "averageViewPercentage": 55.48,
-    "likes": 260,
-    "comments": 10,
-    "shares": 2,
-    "subscribersGained": 12,
-    "subscribersLost": 1
+    "views": 20207,
+    "estimatedMinutesWatched": 6626,
+    "averageViewDuration": 32,
+    "averageViewPercentage": 52.32,
+    "likes": 411,
+    "comments": 19,
+    "shares": 3,
+    "subscribersGained": 19,
+    "subscribersLost": 2
   }
 }

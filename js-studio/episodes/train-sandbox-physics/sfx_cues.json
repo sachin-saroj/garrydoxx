@@ -1,0 +1,32 @@
+{
+  "music": "sneaky_snitch.mp3",
+  "music_db": -18.5,
+  "sfx_db": -13.0,
+  "twist_drop": "44.0,56.5",
+  "sfx": [
+    { "sfx": "breeze_soft", "sec": 0.0, "dur": 11.2, "gain": 0.015, "pan": 0.0, "loop": true },
+    { "sfx": "metal_clang", "sec": 0.25, "gain": 0.35, "pan": 0.1 },
+    { "sfx": "latch_click", "sec": 2.95, "gain": 0.45, "pan": 0.1 },
+    { "sfx": "ceramic_clink", "sec": 5.55, "gain": 0.42, "pan": -0.2 },
+    { "sfx": "crowd_chuckle", "sec": 7.10, "dur": 2.4, "gain": 0.28, "pan": -0.15 },
+    { "sfx": "sub_drop", "sec": 11.30, "gain": 0.42, "pan": 0.0 },
+    { "sfx": "train_whistle", "sec": 18.10, "dur": 1.6, "gain": 0.34, "pan": -0.2 },
+    { "sfx": "horn_train", "sec": 19.30, "dur": 1.5, "gain": 0.38, "pan": -0.1 },
+    { "sfx": "train_rumble", "sec": 19.50, "dur": 13.5, "gain": 0.24, "pan": 0.0, "loop": true },
+    { "sfx": "crowd_chuckle", "sec": 22.80, "dur": 2.6, "gain": 0.32, "pan": 0.25 },
+    { "sfx": "thunder_roll", "sec": 32.80, "dur": 3.5, "gain": 0.38, "pan": 0.0 },
+    { "sfx": "rain_light", "sec": 33.10, "dur": 4.5, "gain": 0.18, "pan": 0.0, "loop": true },
+    { "sfx": "leaf_rustle", "sec": 35.10, "dur": 2.0, "gain": 0.36, "pan": 0.15 },
+    { "sfx": "rain_heavy", "sec": 37.60, "dur": 24.0, "gain": 0.20, "pan": 0.0, "loop": true },
+    { "sfx": "wheel_spin", "sec": 45.20, "dur": 4.2, "gain": 0.48, "pan": 0.0, "loop": true },
+    { "sfx": "brake_squeak", "sec": 49.40, "dur": 3.6, "gain": 0.46, "pan": -0.15 },
+    { "sfx": "puddle_splash", "sec": 54.40, "dur": 1.5, "gain": 0.40, "pan": 0.2 },
+    { "sfx": "sub_drop", "sec": 56.50, "gain": 0.48, "pan": 0.0 },
+    { "sfx": "latch_click", "sec": 58.35, "gain": 0.68, "pan": 0.0 },
+    { "sfx": "riser_whoosh", "sec": 60.20, "dur": 1.6, "gain": 0.30, "pan": 0.0 },
+    { "sfx": "train_rumble", "sec": 66.00, "dur": 9.5, "gain": 0.26, "pan": 0.0, "loop": true },
+    { "sfx": "horn_train", "sec": 70.10, "dur": 1.8, "gain": 0.38, "pan": 0.1 },
+    { "sfx": "clap_burst", "sec": 74.00, "dur": 2.2, "gain": 0.26, "pan": 0.0 },
+    { "sfx": "latch_click", "sec": 84.50, "gain": 0.45, "pan": 0.1 }
+  ]
+}

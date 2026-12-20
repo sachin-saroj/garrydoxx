@@ -122,7 +122,9 @@ export function inkVolume(scene,id){
  limbs.forEach((m,i)=>{
  const s=i?1:-1,k=i?'R':'L',cmd=hands[k]||{},a=pt('sh'+k,2)
  m.ear.visible=!garry;m.ear.position.copy(h.position).add(V(s*29*width,-2,1).multiplyScalar(scale).applyQuaternion(h.quaternion))
- const target=cmd.at?V(...cmd.at):pt('hand'+k,9)
+ // A world socket survives parent transforms, mirroring and a moving prop.
+ if(cmd.socket && cmd.at)throw Error('Specify a world socket or local target, never both')
+ const target=cmd.socket?root.worldToLocal(cmd.socket.getWorldPosition(V())):cmd.at?V(...cmd.at):pt('hand'+k,9)
  const roll=cmd.roll??0,offset=V(-s*1,0,-4).applyAxisAngle(V(0,0,1),roll)
  const [e,w]=solve(a,target.clone().add(offset),V(...(cmd.pole||[s*.85,-1,-.55])),d.armSeg,d.armSeg*.95)
  const center=w.clone().sub(offset)
@@ -144,7 +146,21 @@ export function inkVolume(scene,id){
  Object.assign(joints,{['sh'+k]:xyz(a.shoulder),['elbow'+k]:xyz(a.elbow),['hand'+k]:xyz(a.wrist),['foot'+k]:xyz(a.foot)})
  }
  const proof={...record,...joints,space:'volume',drawn:0}
- ;[h,body.obj].forEach((obj,i)=>{obj.onAfterRender=()=>{proof.drawn|=1<<i}})
+ proof.contacts={}
+ for(const k of ['L','R']){
+ const cmd=hands[k]||{}
+ if(cmd.socket||cmd.locked)proof.contacts[k]={miss:result[k].miss}
+ }
+ ;[h,body.obj].forEach((obj,i)=>{obj.onAfterRender=(_renderer,_scene,camera)=>{
+ proof.drawn|=1<<i
+ if(i)return
+ const screen=v=>v.project(camera).toArray()
+ proof.face=screen(h.getWorldPosition(V()))
+ for(const k of Object.keys(proof.contacts)){
+ const w=root.localToWorld(result[k].center.clone())
+ proof.contacts[k].ndc=screen(w)
+ }
+ }})
  globalThis.__performanceProbe(proof)
  }
  return result

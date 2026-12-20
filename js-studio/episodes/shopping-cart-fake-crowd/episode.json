@@ -1,0 +1,31 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "shopping-cart-fake-crowd",
+  "frames": 225,
+  "fps": 30,
+  "seed": 1937,
+  "shots": [
+    { "id": "s01_hook_cash", "start": 0, "end": 89 },
+    { "id": "s02_context_1937", "start": 90, "end": 224 }
+  ],
+  "worlds": {
+    "humpty_grocery_1937": {
+      "place": "1937 Oklahoma City Humpty Dumpty grocery store interior aisle",
+      "action": "Goldman presses a folded cash note into a paid model's hand beside a folding wire cart; context tracks past heavy hand baskets",
+      "foreground": "Checkered linoleum aisle floor, parked rolling cart wheels, and wooden side crate supporting Garry",
+      "midground": "Sylvan Goldman (C077), hired shopper (C005), 1937 two-basket folding wire shopping cart, and broad shopper (C034) carrying heavy tin basket",
+      "distance": "Warm oak grocery shelves stacked with vintage colorful tins, hanging brass pendant lamps, and HUMPTY DUMPTY 1937 signboard",
+      "key": "Warm golden morning window key light from front-left balanced by soft sky fill and amber overhead pendants",
+      "variation": "Period 1937 American grocery layout with checkerboard floor and metal folding-chair carts instead of Indian kirana shelves"
+    }
+  },
+  "opening": {
+    "mode": "original"
+  },
+  "performance": {
+    "s01_hook_cash": { "type": "transfer", "peak": 66 },
+    "s02_context_1937": { "type": "acting", "peak": 150 }
+  },
+  "grips": [],
+  "spatialGrips": []
+}

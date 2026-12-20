@@ -1,0 +1,73 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "puri-tail",
+  "frames": 1614,
+  "fps": 30,
+  "seed": 994,
+  "worlds": {
+    "lane": {
+      "place": "Nagpur chaat lane afternoon",
+      "action": "Crowd reacts to the sign, Mohan pitches prepaid, press and phones film",
+      "foreground": "Teak stall rail, spice brass vessels, reporter mic and filming smartphone",
+      "midground": "Mohan across from Chirag, Asha and Anu beneath striped bazaar canopy",
+      "distance": "Painted market arcades, triangle bunting flags, trees, moving autorickshaws and gate",
+      "key": "Warm western street sun with cool azure sky fill",
+      "variation": "Crowd wide to close counter push-in, then over-shoulder phone and press interview"
+    },
+    "cashdesk": {
+      "place": "Mohan's mahogany cash-box and ledger porch",
+      "action": "Cash handed upfront into brass tijori, plate 30 maths and 9-year calendar flip",
+      "foreground": "Mahogany ledger top, 500 rupee bundles, brass lockbox, sample plate and copper coin",
+      "midground": "Mohan securing lockbox beside Asha watching the flipping 2026-2035 desk calendar",
+      "distance": "Carved teak shelves, ledger books, shuttered bay window and warm hanging brass lamp",
+      "key": "Warm interior tungsten desk key balanced by cool north shutter fill",
+      "variation": "Ledger macro slide to 3/4 lockbox shut, plate maths close-up, then year-flip insert"
+    },
+    "mandi": {
+      "place": "Morning Sabzi Mandi prep stall and brass scale",
+      "action": "Brass balance scale weighs 30 rupee plate against raw sub-15 rupee ingredients",
+      "foreground": "Woven cane baskets of potatoes, chana, onions, mint and stacked crispy puris",
+      "midground": "Mohan steadying the hanging brass beam balance beside burlap sacks",
+      "distance": "Wooden wholesale produce arches, spice bins, awning rafters and sunny market lane",
+      "key": "Crisp morning sunlight with bright canvas bounce fill",
+      "variation": "High three-quarter ingredient showcase tilting into a level hero scale check"
+    },
+    "dusk_stall": {
+      "place": "Festoon-lit evening chaat lane and bench",
+      "action": "Plates stack past Chirag's stomach limit, paying friends join, Garry joins CTA",
+      "foreground": "Slatted teak bench, accumulating steel katoris, HAAN/NAHI wooden tokens and serving paddle",
+      "midground": "Exhausted Chirag, Mohan serving paying friends, and deadpan Garry on wooden crate",
+      "distance": "Warm string bulbs along twilight market facades beneath deep indigo dusk sky",
+      "key": "Golden dusk streetlamp rim and warm bulb key under indigo twilight fill",
+      "variation": "Seated bench comedy profile, walking lane tracking, then four-character dusk finale"
+    }
+  },
+  "planted": false,
+  "grips": [
+    ["pass_tap", 80, 197],
+    ["cash_hold", 198, 419],
+    ["phone_cam", 420, 488],
+    ["mic_press", 489, 562],
+    ["serve_plate", 760, 886],
+    ["scale_beam", 887, 1044],
+    ["pass_flash", 1045, 1234],
+    ["prepaid_plaque", 1235, 1432],
+    ["cta_serve", 1433, 1613]
+  ],
+  "spatialGrips": [],
+  "shots": [
+    {"id": "disbelief", "start": 0, "end": 79},
+    {"id": "prepaid_turn", "start": 80, "end": 197},
+    {"id": "pay_cash", "start": 198, "end": 277},
+    {"id": "lockbox", "start": 278, "end": 419},
+    {"id": "reels_phone", "start": 420, "end": 488},
+    {"id": "news_mic", "start": 489, "end": 562},
+    {"id": "maths_plate", "start": 563, "end": 657},
+    {"id": "maths_calendar", "start": 658, "end": 759},
+    {"id": "stomach_limit", "start": 760, "end": 886},
+    {"id": "mandi_cost", "start": 887, "end": 1044},
+    {"id": "friends_pay", "start": 1045, "end": 1234},
+    {"id": "prepaid_model", "start": 1235, "end": 1432},
+    {"id": "garry_cta", "start": 1433, "end": 1613}
+  ]
+}

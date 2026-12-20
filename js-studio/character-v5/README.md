@@ -1,0 +1,20 @@
+# GarryDoxx V5 · Character performance
+
+Local opt-in JS Studio module. Open Cast-Studio.html in Chrome to audition all 144 catalogue characters, Garry and the separate V4 Nandu rig. Select a performer, pause and scrub to compare poses. The test exercise uses a shared packet and a partner. It is not a custom film for each role.
+
+## Direct a new scene
+
+1. Listen to the original recording. Mark the actual verb, the intent, who sees it and the consequence. Record seconds in the original take. In CHIK the extract begins at 17.80s. The source is the existing shorts/chik-sachet-empire/work/narration.mp3 at original speed. The edit is a performance test, with fictional cast and no independent fact check of the business story.
+2. Define the initial state, target, and final state of every prop. Decide which hand owns it, where it lands and when the other character reacts. If the original scene is silent, choose the action first. A generic wave, repeating bob or camera move does not prove a script beat.
+3. Import act, track, choice, stride and handoff from acting.mjs. Call act(ctx,id,time,x,y,scale,score,options). Set score.turn to 1 or -1. attention is a sorted array of [seconds,[local horizontal gaze,vertical gaze]] from -1 to 1. Look at partner or prop. Reserve [0,0] for direct address. The eyes lead the head, and the trunk follows. Override the returned pose only when a world constraint requires it.
+4. score.tracks interpolates local targets including r, l, tilt, hipBob and bend. score.states selects named expressions and hand poses at authored instants. accents contain [time,amplitude,duration] and speech contains local dialogue intervals. Avoid narrating through every mouth. Give a listener a different delay or a deliberate hold. For travel supply distance in local rig units to stride. Use the resulting feet, lift and counter-swing. Stop with the weight supported.
+5. Draw a held object using the actual .point('handR') or .point('handL') result after IK. Measure handoff gap at transfer. Review neighbouring frames for visual discontinuities. The CHIK scene uses illustrated props, screen-plane IK and a drawn counting insert inside a Three.js shop. This is not a general contact solver for rigid objects. Use the V4 grip module separately for its paper-specific 3D constraints.
+6. Play without sound at normal speed, then with narration. Check the original verb against contact, look at viewer-facing transitions and compare at story size. A gaze shift can carry a shot. Extra motion is not mandatory. Reject hidden targets or unmotivated locomotion. See story.mjs for the exact staging, not a universal script parser.
+
+## Reproduce
+
+Node 24, Chrome, npm dependencies as pinned in package.json, Python with Pillow and numpy, and FFmpeg. Run npm install if dependencies are missing. THREE_BUILD can point to a local Three build directory. Use python viewer.py and node viewtest.cjs to rebuild and test the offline viewer. node run.cjs test renders 21 stills. node run.cjs renders 553 frames and the cast sheet. Run node verify.cjs and python sheet.py. python mix.py reads the original CHIK recording from the local project and synthesizes light foley. The source recording is not bundled.
+
+    ffmpeg -framerate 30 -i frames/%03d.jpg -i mix.wav -c:v libx264 -threads 6 -crf 15 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart CHIK-V5.mp4
+
+Tests cover renderability, six distinct image samples per actor, packet exchange socket distance and frame inventory. They do not prove every grip, eyeline, personality or acting choice. This module is isolated. Existing production entry points and Antigravity defaults are unchanged. Character source in cast/ is a local fork of the project's Ink2 renderer with directional changes. actor.mjs comes from character-v4. No reference footage is included.

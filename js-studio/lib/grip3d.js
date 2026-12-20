@@ -1,14 +1,15 @@
+import {armSkin} from './gesture.js'
 import {graspSurface} from './surface.js'
 // Metres. Socket origin is the centre of a straight cylindrical handle, local +Y along its axis.
 // Inject the episode's Three namespace so all geometry uses the same renderer.
-export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sleeve=0x157978,profile='round'}={}){
+export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sleeve=0x157978,handColor=0x24182a,profile='round'}={}){
  if(![1,-1].includes(side)||radius<.012||radius>.032||!(upper>0&&lower>0))throw Error('Invalid arm dimensions')
  if(!['round','wrap','pinch'].includes(profile))throw Error('Unknown grip profile')
  let surface,key,previousGeometry
  const V=(...a)=>new T.Vector3(...a),arm=new T.Group(),hand=new T.Group()
  scene.add(arm);arm.add(hand)
  const material=color=>new T.MeshStandardMaterial({color,roughness:.68})
- const ink=material(0x21182a),leather=material(0x633f39),trim=material(0xffbe57),cloth=material(sleeve)
+ const ink=material(0x21182a),leather=material(handColor),trim=material(0xffbe57),cloth=material(sleeve)
  const ball=new T.SphereGeometry(1,20,14),rod=new T.CylinderGeometry(1,1,1,16)
  function mesh(group,geo,mat){
   const m=new T.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;group.add(m);return m
@@ -25,13 +26,17 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
  const elbowBall=mesh(arm,ball,ink);elbowBall.scale.setScalar(.014)
  const cap=mesh(arm,ball,cloth);cap.scale.setScalar(.024)
  const links=[ink,ink,cloth,trim,trim].map(m=>mesh(arm,rod,m))
- const wrist=V(-side*(radius+.042),0,0)
- const pad1=oval(-side*(radius+.019),0,0,.018,.038,.029,leather)
- const pad2=oval(-side*(radius+.021),.014,-.014,.017,.023,.019,leather)
+ const skin=armSkin(T,arm,ink)
+ links[0].visible=links[1].visible=elbowBall.visible=false
+ const fine=profile==='round'&&radius<=.015
+ const wrist=V(-side*(radius+(fine?.031:.042)),0,0)
+ const pad1=oval(-side*(radius+(fine?.014:.019)),0,0,.018,.038,.029,leather)
+ const pad2=oval(-side*(radius+(fine?.015:.021)),.014,-.014,.017,.023,.019,leather)
  const heel=oval(wrist.x,0,0,.016,.017,.016,leather)
+ if(fine){pad1.scale.set(.014,.026,.018);pad2.scale.set(.013,.016,.013);heel.scale.setScalar(.012)}
  const digits=[]
  for(let i=0;i<5;i++){
-  const thumb=i===4,r=[.0086,.0088,.0081,.0071,.010][i]
+  const thumb=i===4,r=[.0086,.0088,.0081,.0071,.010][i]*(fine?.74:1)
   const nodes=Array.from({length:12},()=>oval(0,0,0,r,r,r,leather))
   const rods=nodes.slice(1).map(()=>mesh(hand,rod,leather))
   digits.push({r,nodes,rods})
@@ -46,7 +51,7 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
    nodes.forEach((node,j)=>{
     const u=j/(nodes.length-1),a=(thumb?-1:1)*u*sweep*k
     const radial=radius+r+.00072+(1-k)*.025*u
-    node.position.set(-side*Math.cos(a)*radial,thumb?.029-u*.019:.026-i*.0175+(1-k)*(.009-i*.006)*u,Math.sin(a)*radial+(thumb?-1:1)*u*(1-k)*[.069,.074,.068,.055,.052][i])
+    node.position.set(-side*Math.cos(a)*radial,(fine?.74:1)*(thumb?.029-u*.019:.026-i*.0175+(1-k)*(.009-i*.006)*u),Math.sin(a)*radial+(thumb?-1:1)*u*(1-k)*[.069,.074,.068,.055,.052][i])
     if(surface){
      const goal=surface.finger(i,u,r)
      node.position.copy(goal).addScaledVector(V(-side*.02,0,(thumb?-.045:.045)*(profile==='pinch'?-1:1)),u*(1-k))
@@ -92,7 +97,7 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
   const end=shoulder.clone().addScaledVector(dir,d)
   cap.position.copy(shoulder)
   elbowBall.position.copy(elbow)
-  align(links[0],shoulder,elbow,.014);align(links[1],elbow,end,.012)
+  skin.update(shoulder,elbow,end)
   const cuff=shoulder.clone().lerp(elbow,.43)
   align(links[2],shoulder,cuff,.024)
   align(links[3],cuff,cuff.clone().lerp(elbow,.065),.025)
@@ -122,10 +127,10 @@ export function createGrip(T, scene, {side=1,radius=.021,upper=.29,lower=.265,sl
  function evidence(id,solution,camera,width,height){
   const screen=v=>{const p=v.clone().project(camera);return [(1+p.x)*width/2,(1-p.y)*height/2]}
   const a=screen(solution.actual),b=screen(solution.target)
-  return {id,hand:solution.actual.toArray(),anchor:solution.target.toArray(),screen:a,goal:b,px:Math.hypot(a[0]-b[0],a[1]-b[1]),tipGaps:solution.tips,profile,penetration:solution.penetration,locked:solution.locked}
+  return {id,elbow:solution.elbow.toArray(),wrist:solution.end.toArray(),hand:solution.actual.toArray(),anchor:solution.target.toArray(),screen:a,goal:b,px:Math.hypot(a[0]-b[0],a[1]-b[1]),tipGaps:solution.tips,profile,penetration:solution.penetration,locked:solution.locked}
  }
  function dispose(){
-  scene.remove(arm)
+  scene.remove(arm);skin.mesh.geometry.dispose()
   for(const item of [ink,cloth,leather,trim,ball,rod])item.dispose()
  }
  return {arm,hand,solve,evidence,dispose}

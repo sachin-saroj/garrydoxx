@@ -12,6 +12,15 @@ const KIT_ROOT = [
   path.resolve(HERE_DIR, '../../../cartoon-short-kit/cartoon-short-kit'),
 ].find(c => fs.existsSync(path.join(c, 'assets', 'models'))) || path.resolve(HERE_DIR, '..');
 
+if (process.env.GARRYDOX_ALLOW_LEGACY_ENGINE !== '1') {
+  console.error(
+    'BLOCKED: Legacy cartoon-short-kit render.mjs is disabled. ' +
+    'Use garrydoxx-js-webgl-1 via python js-studio/studio.py. ' +
+    'Set GARRYDOX_ALLOW_LEGACY_ENGINE=1 only with explicit user approval.'
+  );
+  process.exit(2);
+}
+
 const rawArgs = process.argv.slice(2);
 let format = (process.env.FRAME_FMT || 'png').toLowerCase();
 let entryHtml = process.env.ENTRY_HTML || 'index.html';

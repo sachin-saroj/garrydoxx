@@ -1,0 +1,210 @@
+{
+  "voice_source": "shorts\\train-sandbox-physics\\work\\narration.mp3",
+  "slice_start_s": 0.0,
+  "slice_end_s": null,
+  "speed_factor": 1.0,
+  "music": "sneaky_snitch.mp3",
+  "sfx_count": 24,
+  "sfx_used": [
+    {
+      "id": "SFX136",
+      "name": "breeze_soft",
+      "sec": 0.0,
+      "gain": 0.015,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX130",
+      "name": "metal_clang",
+      "sec": 0.25,
+      "gain": 0.35,
+      "pan": 0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX093",
+      "name": "latch_click",
+      "sec": 2.95,
+      "gain": 0.45,
+      "pan": 0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX132",
+      "name": "ceramic_clink",
+      "sec": 5.55,
+      "gain": 0.42,
+      "pan": -0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX078",
+      "name": "crowd_chuckle",
+      "sec": 7.1,
+      "gain": 0.28,
+      "pan": -0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX125",
+      "name": "sub_drop",
+      "sec": 11.3,
+      "gain": 0.42,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX066",
+      "name": "train_whistle",
+      "sec": 18.1,
+      "gain": 0.34,
+      "pan": -0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX120",
+      "name": "horn_train",
+      "sec": 19.3,
+      "gain": 0.38,
+      "pan": -0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX067",
+      "name": "train_rumble",
+      "sec": 19.5,
+      "gain": 0.24,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX078",
+      "name": "crowd_chuckle",
+      "sec": 22.8,
+      "gain": 0.32,
+      "pan": 0.25,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX140",
+      "name": "thunder_roll",
+      "sec": 32.8,
+      "gain": 0.38,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX138",
+      "name": "rain_light",
+      "sec": 33.1,
+      "gain": 0.18,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX143",
+      "name": "leaf_rustle",
+      "sec": 35.1,
+      "gain": 0.36,
+      "pan": 0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX139",
+      "name": "rain_heavy",
+      "sec": 37.6,
+      "gain": 0.2,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX110",
+      "name": "wheel_spin",
+      "sec": 45.2,
+      "gain": 0.48,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX109",
+      "name": "brake_squeak",
+      "sec": 49.4,
+      "gain": 0.46,
+      "pan": -0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX142",
+      "name": "puddle_splash",
+      "sec": 54.4,
+      "gain": 0.4,
+      "pan": 0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX125",
+      "name": "sub_drop",
+      "sec": 56.5,
+      "gain": 0.48,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX093",
+      "name": "latch_click",
+      "sec": 58.35,
+      "gain": 0.68,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX126",
+      "name": "riser_whoosh",
+      "sec": 60.2,
+      "gain": 0.3,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX067",
+      "name": "train_rumble",
+      "sec": 66.0,
+      "gain": 0.26,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX120",
+      "name": "horn_train",
+      "sec": 70.1,
+      "gain": 0.38,
+      "pan": 0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX081",
+      "name": "clap_burst",
+      "sec": 74.0,
+      "gain": 0.26,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX093",
+      "name": "latch_click",
+      "sec": 84.5,
+      "gain": 0.45,
+      "pan": 0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    }
+  ],
+  "loudness": {
+    "integrated_lufs": -14.01,
+    "true_peak_dbtp": -4.1,
+    "lra": 1.4,
+    "duration_s": 86.7033
+  },
+  "captions_json": null,
+  "sound_m4a": "js-studio\\episodes\\train-sandbox-physics\\assets\\sound.m4a"
+}

@@ -166,6 +166,14 @@ def analyze_phrase(idx: int, total_shots: int, phr: dict, genre: str, fps: int =
 
 
 def main() -> int:
+    if os.environ.get("GARRYDOX_ALLOW_LEGACY_ENGINE") != "1":
+        print(
+            "BLOCKED: Legacy cartoon-short-kit director is disabled. "
+            "Use garrydoxx-js-webgl-1 via js-studio/studio.py. "
+            "Set GARRYDOX_ALLOW_LEGACY_ENGINE=1 only with explicit user approval.",
+            file=sys.stderr,
+        )
+        return 2
     ap = argparse.ArgumentParser(description="Analyze phrases.json into a GarryDox v4.0 Ricks-grade Director Blueprint.")
     ap.add_argument("phrases_json", nargs="?", default="work/phrases.json")
     ap.add_argument("script_txt", nargs="?", default=None)

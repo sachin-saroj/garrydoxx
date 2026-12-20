@@ -30,3 +30,15 @@ node_modules/
 __pycache__/
 *.pyc
 .pytest_cache/
+_archived_skills/
+/shorts/menu-pain-of-paying/performance_review/
+shorts/*/final_build/
+shorts/*/final/*.mp4
+shorts/*/final/*.m4a
+shorts/*/final/*.wav
+shorts/*/final/*.mp3
+production/*/storyboard/*.mp4
+production/*/renders/
+stories/*/out/*.mp4
+CHIK-GarryDoxx.mp4
+_checkpoints/

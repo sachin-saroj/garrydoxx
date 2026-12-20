@@ -1,0 +1,359 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>GarryDoxx Asset Catalogue Renderer</title>
+<canvas id="c2d" width="240" height="320"></canvas>
+<script type="module">
+const token = new URLSearchParams(location.search).get('token');
+const postErr = (msg) => fetch('/save/error?token=' + token, { method: 'POST', body: String(msg) });
+window.addEventListener('error', (e) => postErr('window.error: ' + (e.message || e)));
+window.addEventListener('unhandledrejection', (e) => postErr('rejection: ' + (e.reason?.stack || e.reason)));
+
+async function boot() {
+const T = await import('../pilot/vendor/three.module.js');
+const L = await import('../lib/index.js');
+
+const c2d = document.getElementById('c2d');
+const ctx = c2d.getContext('2d');
+
+async function postAsset(relPath, blob) {
+  const res = await fetch('/save/' + relPath + '?token=' + token, { method: 'POST', body: blob });
+  if (!res.ok) throw new Error('Failed saving ' + relPath);
+}
+const toBlob = (canvas = c2d) => new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.90));
+
+function clearCard(bg = '#ffe9c4', w = 240, h = 320) {
+  c2d.width = w; c2d.height = h;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+}
+
+const glRenderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+glRenderer.setSize(270, 480);
+glRenderer.shadowMap.enabled = true;
+glRenderer.shadowMap.type = T.PCFShadowMap;
+
+const manifest = { counts: {}, status_summary: {}, compatibility: {}, fail_closed_tests: {}, items: [] };
+
+async function run() {
+  // 0. Fail-closed unknown ID tests
+  const fcTests = {};
+  for (const [label, fn] of [
+    ['prop', () => L.resolveProp('UNKNOWN_999')],
+    ['location', () => L.resolveLocation('UNKNOWN_LOC')],
+    ['character', () => L.resolveCharacter('C999')],
+    ['move', () => L.resolveMove('UNKNOWN_MOVE')],
+    ['expression', () => L.resolveExpression('UNKNOWN_EXPR')],
+    ['hand_pose', () => L.resolveHandPose('UNKNOWN_HAND')],
+    ['effect', () => L.resolveEffect('UNKNOWN_FX')],
+  ]) {
+    try { fn(); fcTests[label] = 'FAIL_OPEN'; }
+    catch (e) { fcTests[label] = e.message.startsWith('UNKNOWN_') ? 'PASS_FAIL_CLOSED' : 'UNEXPECTED:' + e.message; }
+  }
+  manifest.fail_closed_tests = fcTests;
+
+  // 1. Garry + 144 Cast + Monochrome Silhouette Lineup Sheet
+  for (const ch of [L.GARRY_SPEC, ...L.CHARACTERS]) {
+    clearCard('#ffe7bd', 200, 280);
+    ctx.fillStyle = '#d4a37344';
+    ctx.beginPath(); ctx.ellipse(100, 245, 52, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(100, 245); ctx.scale(1.45, 1.45);
+    L.drawActor(ctx, ch.id, 0.25, { expr: ch.id === 'GARRY' ? 'Deadpan' : 'Happy', l: [-21, -21], r: [24, -22] });
+    ctx.restore();
+    const imgPath = `thumbs/cast/${ch.id}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: ch.id, name: ch.name, category: 'cast', group: ch.group, build: ch.build, height: ch.height, headShape: ch.headShape, hair: ch.hair, costume: ch.costume, thumb: imgPath, status: ch.status, compat: ['all_human_moves', ch.build] });
+  }
+  manifest.counts.cast = L.CHARACTERS.length;
+  manifest.counts.mascot = 1;
+
+  // Silhouette lineup comparison across diverse occupations (without labels/color)
+  const lineupIds = ['GARRY', 'C001', 'C007', 'C025', 'C033', 'C037', 'C059', 'C061', 'C085', 'C097', 'C116', 'C138'];
+  clearCard('#fff6e4', 1200, 260);
+  for (let i = 0; i < lineupIds.length; i++) {
+    const cid = lineupIds[i];
+    const ch = L.resolveCharacter(cid);
+    const sc = (ch.height / 1.70) * 1.15;
+    // Render actor into offscreen buffer, convert non-bg pixels to pure silhouette ink
+    const off = document.createElement('canvas'); off.width = 120; off.height = 240;
+    const octx = off.getContext('2d');
+    octx.save(); octx.translate(60, 220); octx.scale(sc, sc);
+    L.drawActor(octx, cid, 0.2, { l: [-20, -21], r: [24, -22] });
+    octx.restore();
+    octx.globalCompositeOperation = 'source-in';
+    octx.fillStyle = '#1b1422';
+    octx.fillRect(0, 0, 120, 240);
+    ctx.drawImage(off, i * 98 + 10, 10);
+  }
+  await postAsset('thumbs/cast_silhouettes.jpg', await toBlob());
+
+  // 2. 72 Moves (6-frame animated motion strip!)
+  for (const mv of L.MOVES) {
+    const sw = 140, sh = 200, frames = 6;
+    clearCard('#fff0d4', sw * frames, sh);
+    for (let k = 0; k < frames; k++) {
+      const p = k / (frames - 1);
+      const pose = L.evalMove(mv.id, p, { cycles: 1 });
+      const cx = k * sw + sw / 2;
+      ctx.strokeStyle = '#d9bfa0'; ctx.strokeRect(k * sw + 0.5, 0.5, sw - 1, sh - 1);
+      ctx.fillStyle = '#491d3321'; ctx.beginPath(); ctx.ellipse(cx, sh - 24, 30, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(cx, sh - 24); ctx.scale(0.95, 0.95);
+      L.drawActor(ctx, 'C033', p * 1.5, pose);
+      ctx.restore();
+    }
+    const imgPath = `thumbs/moves/${mv.id}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: mv.id, name: mv.name, category: 'moves', group: mv.group, thumb: imgPath, stripFrames: frames, status: mv.status, compat: ['child', 'slim', 'average', 'stocky', 'broad', 'elder_stoop', 'athletic', 'stout', 'GARRY'] });
+  }
+  manifest.counts.moves = L.MOVES.length;
+
+  // 3. 50 Expressions
+  for (const ex of L.EXPRESSIONS) {
+    clearCard('#fff3dc', 160, 160);
+    ctx.save(); ctx.translate(80, 92); ctx.scale(1.65, 1.65);
+    L.drawHumanHead(ctx, L.resolveCharacter('C033'), { expr: ex.id, blink: ex.name === 'Blink' });
+    ctx.restore();
+    const imgPath = `thumbs/expressions/${ex.code}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: ex.code, name: ex.name, category: 'expressions', thumb: imgPath, status: ex.status, compat: ['human', 'GARRY'] });
+  }
+  manifest.counts.expressions = L.EXPRESSIONS.length;
+
+  // 4. 25 Hand Poses
+  for (const hp of L.HAND_POSES) {
+    clearCard('#fdf2df', 140, 140);
+    ctx.save(); ctx.translate(60, 72); ctx.scale(4.2, 4.2);
+    L.drawHand(ctx, { x: 0, y: 0, pose: hp.code, skin: '#ffeedc', skinShadow: '#e0baa6' });
+    ctx.restore();
+    const imgPath = `thumbs/hands/${hp.code}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: hp.code, name: hp.name, category: 'hands', thumb: imgPath, status: hp.status, compat: ['human', 'GARRY'] });
+  }
+  manifest.counts.hands = L.HAND_POSES.length;
+
+  // 5. 35 Hairstyles
+  for (const hr of L.HAIRSTYLES) {
+    clearCard('#f7ebd4', 160, 160);
+    ctx.save(); ctx.translate(80, 92); ctx.scale(1.55, 1.55);
+    L.drawHumanHead(ctx, { ...L.resolveCharacter('C005'), hair: hr.name, headgear: 'none', glasses: 'none', earring: 'none', mark: 'none' }, { expr: 'Neutral' });
+    ctx.restore();
+    const imgPath = `thumbs/hair/${hr.code}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: hr.code, name: hr.name, category: 'hair', thumb: imgPath, status: hr.status, compat: ['human'] });
+  }
+  manifest.counts.hair = L.HAIRSTYLES.length;
+
+  // 6. 60 Costumes
+  for (const ct of L.COSTUMES) {
+    clearCard('#faecd2', 160, 200);
+    ctx.save(); ctx.translate(80, 166); ctx.scale(1.5, 1.5);
+    L.drawActor(ctx, 'C003', 0, { costume: ct.name, l: [-20, -21], r: [22, -21], expr: 'Neutral' });
+    ctx.restore();
+    const imgPath = `thumbs/costumes/${ct.code}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: ct.code, name: ct.name, category: 'costumes', thumb: imgPath, status: ct.status, compat: ['human', 'GARRY'] });
+  }
+  manifest.counts.costumes = L.COSTUMES.length;
+
+  // 7. 150 Materials
+  for (const mt of L.MATERIALS) {
+    clearCard(mt.color, 128, 128);
+    ctx.drawImage(L.createMaterialTexture(document, mt, 128, 128), 0, 0);
+    const imgPath = `thumbs/materials/${mt.id}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: mt.id, name: mt.name, category: 'materials', group: mt.category, thumb: imgPath, status: mt.status, compat: ['Three.js PBR/Lambert'] });
+  }
+  manifest.counts.materials = L.MATERIALS.length;
+
+  // 8. 300 Props (multi-view: front + 3/4 for implemented 3D props, 2D overlay where implemented, honest PLANNED marker for others!)
+  const propScene = new T.Scene();
+  propScene.background = new T.Color(0xfff1d6);
+  const pLight = new T.DirectionalLight(0xffe9c4, 2.0); pLight.position.set(2, 4, 3);
+  propScene.add(pLight, new T.HemisphereLight(0xffffff, 0x8a799e, 1.4));
+  const pCam = new T.PerspectiveCamera(42, 1, 0.05, 40);
+  glRenderer.setSize(160, 160);
+
+  for (const pr of L.PROPS) {
+    const obj = L.build3DProp(T, pr.id, { allowPlanned: true, wheelAngle: 0.35, pedalAngle: 0.6 });
+    // Auto-frame camera cleanly from real metric bounding box!
+    const box3 = new T.Box3().setFromObject(obj);
+    const size = box3.getSize(new T.Vector3());
+    const center = box3.getCenter(new T.Vector3());
+    const maxDim = Math.max(0.12, size.x, size.y, size.z);
+    const dist = maxDim * 1.85;
+
+    // 3/4 view
+    pCam.position.set(center.x + dist * 0.72, center.y + dist * 0.42, center.z + dist * 0.88);
+    pCam.lookAt(center);
+    propScene.add(obj);
+    glRenderer.render(propScene, pCam);
+
+    const hasDual = pr.has3D && pr.has2D;
+    clearCard('#fff1d6', hasDual ? 320 : 160, 160);
+    ctx.drawImage(glRenderer.domElement, 0, 0, 160, 160);
+
+    if (hasDual) {
+      // Render front view in right pane + crisp 2D hero symbol
+      pCam.position.set(center.x, center.y + dist * 0.12, center.z + dist * 1.15);
+      pCam.lookAt(center);
+      glRenderer.render(propScene, pCam);
+      ctx.drawImage(glRenderer.domElement, 160, 0, 160, 160);
+      ctx.save(); ctx.translate(275, 118); ctx.scale(1.65, 1.65);
+      L.draw2DProp(ctx, pr.id, { allowPlanned: true, steamPhase: 1.0 });
+      ctx.restore();
+    } else if (pr.has2D) {
+      ctx.save(); ctx.translate(80, 80); ctx.scale(3.0, 3.0);
+      L.draw2DProp(ctx, pr.id, { allowPlanned: true, steamPhase: 1.0 });
+      ctx.restore();
+    }
+    propScene.remove(obj);
+    const imgPath = `thumbs/props/${pr.id}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: pr.id, name: pr.name, category: 'props', group: pr.category, dims: pr.dims, gripPose: pr.gripPose, thumb: imgPath, status: pr.status, compat: [pr.has3D ? '3D' : '', pr.has2D ? '2D' : ''].filter(Boolean) });
+  }
+  manifest.counts.props = L.PROPS.length;
+
+  // 9. 32 Locations (real Three.js WebGL + properly floor-grounded character + fg occlusion!)
+  // NOTE: world.renderBackground/Foreground draw at 540x960 logical space, so render at 540x960 WebGL and scale 0.5x onto 270x480 card!
+  glRenderer.setSize(540, 960);
+  for (const loc of L.LOCATIONS) {
+    const hasFg = loc.kind === 'kirana' || loc.kind === 'kitchen';
+    const world = L.createLocationWorld(document, loc.id, {
+      renderer: glRenderer,
+      foregroundCounter: hasFg,
+      counterInFg: hasFg,
+      counterZ: loc.id === 'L001' ? 2.1 : -0.55,
+    });
+    clearCard('#101a24', 270, 480);
+    let camPos = [0.35, 1.35, 3.25], camAim = [0, 0.90, -1.0], fov = 54;
+    let gx = 0, gy = 0, gz = -1.35;
+    if (loc.id === 'L001') {
+      // Kitchen establishing view: sunlit window, tap/sink, granite counter, gas stove, cooker, spice shelf & matka
+      camPos = [0.95, 1.56, 1.45]; camAim = [-0.18, 1.00, -2.55]; fov = 58;
+      gx = -0.35; gy = 0; gz = -2.05;
+    } else if (loc.id === 'L023' || loc.kind === 'street') {
+      // Indian bazaar street establishing view: road dashes, footpath, postbox, streetlamps, bench, trees & shopfronts
+      camPos = [-0.95, 1.52, 3.45]; camAim = [0.10, 1.00, -2.65]; fov = 58;
+      gx = 0.05; gy = 0.10; gz = -1.75;
+    } else if (loc.kind === 'kirana') {
+      camPos = [0.32, 1.34, 3.25]; camAim = [0.02, 0.94, -1.0]; fov = 55;
+      gx = 0.25; gy = 0; gz = -1.10;
+    }
+    ctx.save();
+    ctx.scale(0.5, 0.5);
+    world.renderBackground(ctx, 0.2, camPos, camAim, fov);
+    const [u, v] = world.project(gx, gy, gz, 540, 960);
+    const [uTop, vTop] = world.project(gx, gy + 1.48, gz, 540, 960);
+    const s = (v - vTop) / 154;
+    if (s > 0 && s < 4) {
+      ctx.save(); ctx.translate(u, v); ctx.scale(s, s);
+      L.drawEffect(ctx, 'Contact shadow', 0.2, { x: 6, y: 0, strength: 0.95 });
+      L.drawActor(ctx, 'GARRY', 0.2, { expr: 'Deadpan', l: [-20, -16], r: [24, -18] });
+      ctx.restore();
+    }
+    world.renderForeground(ctx);
+    ctx.restore();
+    const imgPath = `thumbs/locations/${loc.id}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: loc.id, name: loc.name, category: 'locations', light: loc.light, thumb: imgPath, status: loc.status, compat: ['9:16 WebGL'] });
+  }
+  manifest.counts.locations = L.LOCATIONS.length;
+
+  // 10. 10 Lighting Setups
+  for (const lt of L.LIGHT_PRESETS) {
+    const world = L.createLocationWorld(document, 'Kirana', { renderer: glRenderer, light: lt.id });
+    clearCard('#101a24', 270, 480);
+    ctx.save();
+    ctx.scale(0.5, 0.5);
+    world.renderBackground(ctx, 0.2, [0.2, 1.25, 3.1], [0, 0.9, -0.5], 54);
+    ctx.restore();
+    const imgPath = `thumbs/lights/${lt.id}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: lt.id, name: lt.name, category: 'lights', thumb: imgPath, status: lt.status, compat: ['All locations'] });
+  }
+  manifest.counts.lights = L.LIGHT_PRESETS.length;
+
+  // 11. 20 Camera Presets
+  const camWorld = L.createLocationWorld(document, 'Kirana', { renderer: glRenderer });
+  for (const cm of L.CAMERA_PRESETS) {
+    const cEval = L.evalCameraPreset(cm.id, [0, 0, 0], 0.5);
+    clearCard('#101a24', 270, 480);
+    ctx.save();
+    ctx.scale(0.5, 0.5);
+    camWorld.renderBackground(ctx, 0.2, cEval.pos, cEval.aim, cEval.fov);
+    const [u, v] = camWorld.project(0, 0, 0, 540, 960);
+    const s = (v - camWorld.project(0, 1.57, 0, 540, 960)[1]) / 154;
+    if (s > 0 && s < 6) {
+      ctx.save(); ctx.translate(u, v); ctx.scale(s, s);
+      L.drawActor(ctx, 'C033', 0.2, { expr: 'Curious', l: [-20, -21], r: [22, -21] });
+      ctx.restore();
+    }
+    ctx.restore();
+    const imgPath = `thumbs/camera/${cm.id}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: cm.id, name: cm.name, category: 'camera', fov: cm.fov, thumb: imgPath, status: cm.status, compat: ['9:16 WebGL'] });
+  }
+  manifest.counts.camera = L.CAMERA_PRESETS.length;
+
+  // 12. 40 Effects
+  for (const fx of L.EFFECTS) {
+    clearCard('#2c2438', 420, 160);
+    for (let k = 0; k < 3; k++) {
+      ctx.save(); ctx.beginPath(); ctx.rect(k * 140, 0, 140, 160); ctx.clip();
+      L.drawEffect(ctx, fx.id, k * 0.35, { x: k * 140 + 70, y: 80, w: 420, h: 160, strength: 0.7, allowPlanned: true });
+      ctx.restore();
+      ctx.strokeStyle = '#554a68'; ctx.strokeRect(k * 140 + 0.5, 0.5, 139, 159);
+    }
+    const imgPath = `thumbs/effects/${fx.id}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: fx.id, name: fx.name, category: 'effects', thumb: imgPath, stripFrames: 3, status: fx.status, compat: ['2D Overlay'] });
+  }
+  manifest.counts.effects = L.EFFECTS.length;
+
+  // 13. 25 Crowd Behaviors
+  for (const cb of L.CROWD_BEHAVIORS) {
+    clearCard('#ffe7bd', 560, 160);
+    for (let k = 0; k < 4; k++) {
+      const t = k * 0.45;
+      ctx.strokeStyle = '#d9bfa0'; ctx.strokeRect(k * 140 + 0.5, 0.5, 139, 159);
+      for (const [slot, cid, bx] of [[0, 'C032', -32], [1, 'C025', 0], [2, 'C001', 32]]) {
+        const ca = L.evalCrowdActor(cb.id, t, slot, [bx, 0]);
+        ctx.save(); ctx.translate(k * 140 + 70 + ca.x * 10, 142); ctx.scale(0.62, 0.62);
+        L.drawActor(ctx, cid, t, ca);
+        ctx.restore();
+      }
+    }
+    const imgPath = `thumbs/crowd/${cb.id}.jpg`;
+    await postAsset(imgPath, await toBlob());
+    manifest.items.push({ id: cb.id, name: cb.name, category: 'crowd', thumb: imgPath, stripFrames: 4, status: cb.status, compat: ['Multi-actor'] });
+  }
+  manifest.counts.crowd = L.CROWD_BEHAVIORS.length;
+
+  // 14. 6 x 8 Human Build x Action Compatibility Verification Matrix
+  const sixBuilds = ['C033', 'C005', 'C025', 'C001', 'C023', 'C137'];
+  const eightMoves = ['Walk', 'StopShort', 'BendDown', 'PickUp', 'StandUp', 'Turn', 'Run', 'CarryBox'];
+  const matrix = {};
+  for (const cid of sixBuilds) {
+    matrix[cid] = {};
+    for (const mv of eightMoves) {
+      let ok = true;
+      for (const p of [0, 0.25, 0.5, 0.75, 1.0]) {
+        const pose = L.evalMove(mv, p, { cycles: 1 });
+        clearCard('#fff4de', 120, 180);
+        ctx.save(); ctx.translate(60, 160); ctx.scale(0.85, 0.85);
+        const tel = L.drawActor(ctx, cid, p, pose);
+        ctx.restore();
+        if (!tel || !Number.isFinite(tel.handR[0]) || !Number.isFinite(tel.footL[0])) ok = false;
+      }
+      matrix[cid][mv] = ok ? 'PASS' : 'FAIL';
+    }
+  }
+  manifest.compatibility = { six_by_eight: matrix };
+
+  await postAsset('manifest_js.json', new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' }));
+  await postAsset('done', new Blob(['ok'], { type: 'text/plain' }));
+}
+
+run().catch((err) => { console.error(err); postErr(err.stack || String(err)); });
+}
+boot().catch((err) => { console.error(err); postErr('BOOT: ' + (err.stack || String(err))); });
+</script>

@@ -1,0 +1,10 @@
+{
+  "music": "investigations.mp3",
+  "sfx": [
+    { "sfx": "cooker_whistle", "sec": 0.4, "dur": 0.65, "gain": 0.28, "pan": 0.4 },
+    { "sfx": "metal_clang", "sec": 1.25, "gain": 0.55, "pan": -0.2 },
+    { "sfx": "tea_pour", "sec": 2.55, "dur": 2.2, "gain": 0.85, "pan": 0.1 },
+    { "sfx": "ceramic_clink", "sec": 6.1, "gain": 0.68, "pan": -0.1 },
+    { "sfx": "glass_tink", "sec": 6.8, "gain": 0.62, "pan": 0.2 }
+  ]
+}

@@ -1,0 +1,5561 @@
+{
+  "schema_version": "1.1",
+  "timing_source": "silencedetect_exact_bounds+syllable_weighted+rms15k",
+  "fps": 30,
+  "frames": 2248,
+  "duration_s": 74.919125,
+  "source_audio_sha256": "0ca120bae922c335b938dd69c3f3a6af605fdf1e8412a2c3a83738626d49c8eb",
+  "phonemes": [
+    {
+      "ph": "1",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 0.0,
+      "e": 0.087
+    },
+    {
+      "ph": "9",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 0.087,
+      "e": 0.174
+    },
+    {
+      "ph": "9",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 0.174,
+      "e": 0.261
+    },
+    {
+      "ph": "6",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 0.261,
+      "e": 0.348
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 0.348,
+      "e": 0.435
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 0.435,
+      "e": 0.522
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 0.522,
+      "e": 0.609
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 0.609,
+      "e": 0.696
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 0.696,
+      "e": 0.783
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 0.783,
+      "e": 0.87
+    },
+    {
+      "ph": "2",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 0.87,
+      "e": 0.957
+    },
+    {
+      "ph": "1",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 0.957,
+      "e": 1.044
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 1.044,
+      "e": 1.131
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 1.131,
+      "e": 1.219
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 1.219,
+      "e": 1.306
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 1.306,
+      "e": 1.393
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 1.393,
+      "e": 1.48
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 1.48,
+      "e": 1.567
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 1.567,
+      "e": 1.685
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 1.685,
+      "e": 1.803
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 1.803,
+      "e": 1.921
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 1.921,
+      "e": 2.039
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 2.039,
+      "e": 2.157
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 2.157,
+      "e": 2.244
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 2.244,
+      "e": 2.331
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 2.331,
+      "e": 2.418
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 2.418,
+      "e": 2.505
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 2.505,
+      "e": 2.592
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 2.592,
+      "e": 2.767
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 2.767,
+      "e": 2.942
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 2.942,
+      "e": 3.029
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 3.029,
+      "e": 3.116
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 3.116,
+      "e": 3.203
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 3.203,
+      "e": 3.291
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 3.291,
+      "e": 3.378
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 3.378,
+      "e": 3.465
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 3.465,
+      "e": 3.552
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 3.552,
+      "e": 3.639
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 3.639,
+      "e": 3.726
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 3.726,
+      "e": 3.813
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 3.813,
+      "e": 3.9
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 3.9,
+      "e": 3.987
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 3.987,
+      "e": 4.074
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 4.074,
+      "e": 4.161
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 4.161,
+      "e": 4.248
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 4.248,
+      "e": 4.335
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 4.335,
+      "e": 4.422
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 4.422,
+      "e": 4.509
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 4.509,
+      "e": 4.596
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 4.596,
+      "e": 4.683
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 4.683,
+      "e": 4.77
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 5.448,
+      "e": 5.533
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 5.533,
+      "e": 5.617
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 5.617,
+      "e": 5.702
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 5.702,
+      "e": 5.786
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 5.786,
+      "e": 5.871
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 5.871,
+      "e": 5.956
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 5.956,
+      "e": 6.04
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 6.04,
+      "e": 6.125
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 6.125,
+      "e": 6.209
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 6.209,
+      "e": 6.294
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 6.294,
+      "e": 6.378
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 6.378,
+      "e": 6.463
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 6.463,
+      "e": 6.547
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 6.547,
+      "e": 6.632
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 6.632,
+      "e": 6.717
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 6.717,
+      "e": 6.802
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 6.802,
+      "e": 6.887
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 6.887,
+      "e": 6.971
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 6.971,
+      "e": 7.056
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 7.056,
+      "e": 7.14
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 7.14,
+      "e": 7.225
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 7.225,
+      "e": 7.309
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 7.309,
+      "e": 7.394
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 7.394,
+      "e": 7.561
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 7.561,
+      "e": 7.729
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 7.729,
+      "e": 7.896
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 7.896,
+      "e": 8.064
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 8.064,
+      "e": 8.231
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 8.231,
+      "e": 8.316
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 8.316,
+      "e": 8.4
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 8.4,
+      "e": 8.485
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 8.485,
+      "e": 8.569
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "MANAGER",
+      "s": 9.06,
+      "e": 9.102
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 9.102,
+      "e": 9.143
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 9.143,
+      "e": 9.185
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 9.185,
+      "e": 9.226
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 9.226,
+      "e": 9.268
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 9.268,
+      "e": 9.309
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 9.309,
+      "e": 9.351
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 9.351,
+      "e": 9.446
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 9.446,
+      "e": 9.541
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 9.541,
+      "e": 9.636
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "MANAGER",
+      "s": 9.636,
+      "e": 9.713
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 9.713,
+      "e": 9.79
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "MANAGER",
+      "s": 9.79,
+      "e": 9.867
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 9.867,
+      "e": 9.944
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 9.944,
+      "e": 9.986
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "MANAGER",
+      "s": 9.986,
+      "e": 10.027
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "MANAGER",
+      "s": 10.027,
+      "e": 10.069
+    },
+    {
+      "ph": "c",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.069,
+      "e": 10.111
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "MANAGER",
+      "s": 10.111,
+      "e": 10.152
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.152,
+      "e": 10.194
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.194,
+      "e": 10.236
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.236,
+      "e": 10.277
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.277,
+      "e": 10.319
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 10.319,
+      "e": 10.36
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.36,
+      "e": 10.402
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.402,
+      "e": 10.443
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "MANAGER",
+      "s": 10.443,
+      "e": 10.485
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 10.485,
+      "e": 10.526
+    },
+    {
+      "ph": "c",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.526,
+      "e": 10.568
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.568,
+      "e": 10.61
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.61,
+      "e": 10.651
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 10.651,
+      "e": 10.693
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.693,
+      "e": 10.735
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "MANAGER",
+      "s": 10.735,
+      "e": 10.776
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 10.776,
+      "e": 10.817
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 10.817,
+      "e": 10.859
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 11.247,
+      "e": 11.451
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 11.451,
+      "e": 11.654
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 11.654,
+      "e": 11.858
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 11.858,
+      "e": 12.062
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 12.062,
+      "e": 12.142
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 12.142,
+      "e": 12.222
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 12.222,
+      "e": 12.303
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 12.303,
+      "e": 12.383
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 12.383,
+      "e": 12.463
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 12.463,
+      "e": 12.543
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 12.543,
+      "e": 12.624
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 12.624,
+      "e": 12.704
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 12.704,
+      "e": 12.784
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 13.319,
+      "e": 13.376
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 13.376,
+      "e": 13.433
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 13.433,
+      "e": 13.49
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 13.49,
+      "e": 13.547
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 13.547,
+      "e": 13.604
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 13.604,
+      "e": 13.661
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 13.661,
+      "e": 13.718
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 13.718,
+      "e": 13.775
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 13.775,
+      "e": 13.832
+    },
+    {
+      "ph": "v",
+      "viseme": "DENTAL_FV",
+      "speaker": "JOHN",
+      "s": 13.832,
+      "e": 13.889
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 13.889,
+      "e": 13.946
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 13.946,
+      "e": 14.003
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 14.003,
+      "e": 14.06
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 14.06,
+      "e": 14.117
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 14.117,
+      "e": 14.174
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 14.174,
+      "e": 14.231
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 14.231,
+      "e": 14.288
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 14.288,
+      "e": 14.345
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 14.345,
+      "e": 14.402
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 14.402,
+      "e": 14.459
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 14.459,
+      "e": 14.516
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 14.516,
+      "e": 14.573
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 14.573,
+      "e": 14.63
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 14.63,
+      "e": 14.687
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 14.687,
+      "e": 14.744
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 14.744,
+      "e": 14.801
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 14.801,
+      "e": 14.858
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 14.858,
+      "e": 14.915
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 14.915,
+      "e": 14.972
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 14.972,
+      "e": 15.029
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 15.029,
+      "e": 15.086
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 15.086,
+      "e": 15.143
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 15.761,
+      "e": 15.828
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 15.828,
+      "e": 15.896
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 15.896,
+      "e": 15.963
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 15.963,
+      "e": 16.031
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 16.031,
+      "e": 16.098
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 16.098,
+      "e": 16.166
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 16.166,
+      "e": 16.233
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 16.233,
+      "e": 16.332
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 16.332,
+      "e": 16.43
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 16.43,
+      "e": 16.529
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 16.529,
+      "e": 16.627
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 16.627,
+      "e": 16.726
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 16.726,
+      "e": 16.794
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 16.794,
+      "e": 16.861
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 16.861,
+      "e": 16.928
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 16.928,
+      "e": 16.995
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 16.995,
+      "e": 17.062
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 17.062,
+      "e": 17.13
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 17.13,
+      "e": 17.197
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 17.197,
+      "e": 17.265
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 17.265,
+      "e": 17.332
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 17.332,
+      "e": 17.399
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 17.399,
+      "e": 17.467
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 17.467,
+      "e": 17.534
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 17.534,
+      "e": 17.601
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 17.601,
+      "e": 17.669
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 17.669,
+      "e": 17.736
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 17.736,
+      "e": 17.803
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 17.803,
+      "e": 17.871
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 17.871,
+      "e": 17.938
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 17.938,
+      "e": 18.122
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 18.122,
+      "e": 18.305
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 18.305,
+      "e": 18.489
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 18.489,
+      "e": 18.672
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 18.672,
+      "e": 18.856
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 18.856,
+      "e": 18.923
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 18.923,
+      "e": 18.991
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 18.991,
+      "e": 19.058
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 19.058,
+      "e": 19.125
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 19.125,
+      "e": 19.253
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 19.253,
+      "e": 19.38
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 19.38,
+      "e": 19.508
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 19.508,
+      "e": 19.636
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 19.636,
+      "e": 19.763
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 19.763,
+      "e": 19.891
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 19.891,
+      "e": 19.958
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 19.958,
+      "e": 20.026
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 20.026,
+      "e": 20.093
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 20.093,
+      "e": 20.16
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 20.16,
+      "e": 20.227
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 20.227,
+      "e": 20.295
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 20.295,
+      "e": 20.363
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 20.363,
+      "e": 20.43
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 20.43,
+      "e": 20.55
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 20.55,
+      "e": 20.671
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 20.671,
+      "e": 20.791
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 20.791,
+      "e": 20.858
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 20.858,
+      "e": 20.926
+    },
+    {
+      "ph": "w",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 20.926,
+      "e": 20.993
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 20.993,
+      "e": 21.06
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 21.06,
+      "e": 21.127
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 21.127,
+      "e": 21.195
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 21.195,
+      "e": 21.262
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 21.262,
+      "e": 21.329
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 21.329,
+      "e": 21.397
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 21.397,
+      "e": 21.464
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 21.464,
+      "e": 21.532
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 21.532,
+      "e": 21.599
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 22.147,
+      "e": 22.241
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 22.241,
+      "e": 22.335
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 22.335,
+      "e": 22.429
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 22.429,
+      "e": 22.523
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 22.523,
+      "e": 22.617
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 22.617,
+      "e": 22.711
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 22.711,
+      "e": 22.805
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 22.805,
+      "e": 22.9
+    },
+    {
+      "ph": "7",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 22.9,
+      "e": 22.994
+    },
+    {
+      "ph": "5",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 22.994,
+      "e": 23.088
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 23.088,
+      "e": 23.182
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 23.182,
+      "e": 23.276
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 23.276,
+      "e": 23.37
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 23.37,
+      "e": 23.465
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 23.465,
+      "e": 23.559
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 23.559,
+      "e": 23.653
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 23.906,
+      "e": 24.013
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 24.013,
+      "e": 24.121
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 24.121,
+      "e": 24.228
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 24.228,
+      "e": 24.335
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 24.335,
+      "e": 24.442
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 24.442,
+      "e": 24.55
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 24.55,
+      "e": 24.657
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 24.657,
+      "e": 24.764
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 24.764,
+      "e": 24.872
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 24.872,
+      "e": 24.979
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 24.979,
+      "e": 25.073
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 25.073,
+      "e": 25.167
+    },
+    {
+      "ph": "1",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 25.167,
+      "e": 25.261
+    },
+    {
+      "ph": "7",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 25.261,
+      "e": 25.356
+    },
+    {
+      "ph": "5",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 25.356,
+      "e": 25.45
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 25.45,
+      "e": 25.544
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 25.544,
+      "e": 25.639
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 25.639,
+      "e": 25.733
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 25.733,
+      "e": 25.827
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 25.827,
+      "e": 25.922
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 25.922,
+      "e": 26.016
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 26.458,
+      "e": 26.529
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 26.529,
+      "e": 26.6
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 26.6,
+      "e": 26.671
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 26.671,
+      "e": 26.742
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 26.742,
+      "e": 26.813
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 26.813,
+      "e": 26.884
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 26.884,
+      "e": 26.955
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 26.955,
+      "e": 27.026
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 27.026,
+      "e": 27.097
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 27.097,
+      "e": 27.168
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 27.168,
+      "e": 27.239
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 27.239,
+      "e": 27.31
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 27.31,
+      "e": 27.381
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 27.381,
+      "e": 27.452
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 27.452,
+      "e": 27.523
+    },
+    {
+      "ph": "7",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 27.523,
+      "e": 27.594
+    },
+    {
+      "ph": "0",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 27.594,
+      "e": 27.665
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 27.665,
+      "e": 27.736
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 27.736,
+      "e": 27.807
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 27.807,
+      "e": 27.878
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 27.878,
+      "e": 27.949
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 27.949,
+      "e": 28.02
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 28.02,
+      "e": 28.091
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 28.091,
+      "e": 28.163
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 28.163,
+      "e": 28.234
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 28.234,
+      "e": 28.305
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 28.305,
+      "e": 28.376
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 28.596,
+      "e": 28.736
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 28.736,
+      "e": 28.876
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 28.876,
+      "e": 29.017
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 29.017,
+      "e": 29.157
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 29.157,
+      "e": 29.297
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 29.297,
+      "e": 29.4
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 29.4,
+      "e": 29.502
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 29.502,
+      "e": 29.605
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 29.605,
+      "e": 29.708
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 29.708,
+      "e": 29.81
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 29.81,
+      "e": 29.913
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 29.913,
+      "e": 30.121
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 30.121,
+      "e": 30.328
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 30.328,
+      "e": 30.536
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 30.536,
+      "e": 30.743
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 30.743,
+      "e": 30.951
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 30.951,
+      "e": 31.053
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 31.053,
+      "e": 31.156
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 31.156,
+      "e": 31.259
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 31.259,
+      "e": 31.362
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 31.362,
+      "e": 31.464
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 31.464,
+      "e": 31.567
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 31.567,
+      "e": 31.67
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 31.67,
+      "e": 31.773
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 31.773,
+      "e": 31.875
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 31.875,
+      "e": 31.977
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 31.977,
+      "e": 32.08
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 32.08,
+      "e": 32.183
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 32.183,
+      "e": 32.286
+    },
+    {
+      "ph": "z",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 32.286,
+      "e": 32.389
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 32.389,
+      "e": 32.491
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 32.491,
+      "e": 32.594
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 32.594,
+      "e": 32.697
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 32.697,
+      "e": 32.799
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 32.799,
+      "e": 32.902
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 32.902,
+      "e": 33.005
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 33.005,
+      "e": 33.107
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 33.107,
+      "e": 33.21
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 33.21,
+      "e": 33.313
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 33.313,
+      "e": 33.416
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 33.416,
+      "e": 33.518
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 33.518,
+      "e": 33.621
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 33.621,
+      "e": 33.724
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 33.724,
+      "e": 33.826
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 33.826,
+      "e": 33.929
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 33.929,
+      "e": 34.032
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 34.032,
+      "e": 34.134
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 34.134,
+      "e": 34.237
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 34.237,
+      "e": 34.34
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 34.34,
+      "e": 34.442
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 34.944,
+      "e": 35.124
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 35.124,
+      "e": 35.305
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 35.305,
+      "e": 35.485
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 35.485,
+      "e": 35.665
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 35.665,
+      "e": 35.722
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 35.722,
+      "e": 35.78
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 35.78,
+      "e": 35.838
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 35.838,
+      "e": 35.895
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 35.895,
+      "e": 35.953
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 35.953,
+      "e": 36.01
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.01,
+      "e": 36.068
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.068,
+      "e": 36.126
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 36.126,
+      "e": 36.183
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.183,
+      "e": 36.24
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "JOHN",
+      "s": 36.24,
+      "e": 36.298
+    },
+    {
+      "ph": "1",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 36.298,
+      "e": 36.355
+    },
+    {
+      "ph": "0",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 36.355,
+      "e": 36.413
+    },
+    {
+      "ph": "c",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.413,
+      "e": 36.471
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 36.471,
+      "e": 36.528
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.528,
+      "e": 36.586
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.586,
+      "e": 36.643
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.643,
+      "e": 36.701
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 36.701,
+      "e": 36.758
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 36.758,
+      "e": 36.816
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 36.816,
+      "e": 36.873
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.873,
+      "e": 36.931
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.931,
+      "e": 36.989
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 36.989,
+      "e": 37.046
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 37.046,
+      "e": 37.104
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 37.104,
+      "e": 37.162
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 37.162,
+      "e": 37.219
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 37.219,
+      "e": 37.277
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 37.277,
+      "e": 37.334
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 37.334,
+      "e": 37.392
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 37.392,
+      "e": 37.449
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 37.449,
+      "e": 37.507
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 37.507,
+      "e": 37.564
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 37.564,
+      "e": 37.622
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 37.622,
+      "e": 37.68
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 37.68,
+      "e": 37.737
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 37.737,
+      "e": 37.795
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 38.279,
+      "e": 38.32
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 38.32,
+      "e": 38.361
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 38.361,
+      "e": 38.403
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 38.403,
+      "e": 38.444
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 38.444,
+      "e": 38.485
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 38.485,
+      "e": 38.526
+    },
+    {
+      "ph": "2",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 38.526,
+      "e": 38.686
+    },
+    {
+      "ph": "3",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 38.686,
+      "e": 38.845
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 38.845,
+      "e": 38.886
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 38.886,
+      "e": 38.927
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 38.927,
+      "e": 38.968
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 38.968,
+      "e": 39.01
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 39.01,
+      "e": 39.051
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 39.051,
+      "e": 39.092
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.092,
+      "e": 39.133
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.133,
+      "e": 39.174
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 39.174,
+      "e": 39.215
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.215,
+      "e": 39.256
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.256,
+      "e": 39.297
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 39.297,
+      "e": 39.338
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.338,
+      "e": 39.379
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.379,
+      "e": 39.421
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 39.421,
+      "e": 39.462
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 39.462,
+      "e": 39.503
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 39.503,
+      "e": 39.544
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.544,
+      "e": 39.585
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.585,
+      "e": 39.626
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.626,
+      "e": 39.667
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 39.667,
+      "e": 39.708
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.708,
+      "e": 39.749
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.749,
+      "e": 39.79
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 39.79,
+      "e": 39.832
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.832,
+      "e": 39.873
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.873,
+      "e": 39.914
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 39.914,
+      "e": 39.955
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 39.955,
+      "e": 39.996
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 39.996,
+      "e": 40.037
+    },
+    {
+      "ph": "7",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 40.037,
+      "e": 40.078
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 40.078,
+      "e": 40.119
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 40.119,
+      "e": 40.16
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 40.16,
+      "e": 40.202
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 40.202,
+      "e": 40.243
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 40.243,
+      "e": 40.284
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 40.284,
+      "e": 40.325
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 40.325,
+      "e": 40.367
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 40.367,
+      "e": 40.408
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 40.408,
+      "e": 40.449
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 40.449,
+      "e": 40.49
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 40.49,
+      "e": 40.531
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 40.531,
+      "e": 40.572
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 40.572,
+      "e": 40.613
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 40.613,
+      "e": 40.654
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 40.837,
+      "e": 40.939
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 40.939,
+      "e": 41.041
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 41.041,
+      "e": 41.144
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 41.144,
+      "e": 41.246
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 41.246,
+      "e": 41.348
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 41.348,
+      "e": 41.45
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 41.45,
+      "e": 41.552
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 41.552,
+      "e": 41.654
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 41.654,
+      "e": 41.757
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 41.757,
+      "e": 41.859
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 41.859,
+      "e": 41.961
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 41.961,
+      "e": 42.14
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 42.14,
+      "e": 42.319
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 42.319,
+      "e": 42.498
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 42.498,
+      "e": 42.678
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 42.678,
+      "e": 42.857
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 42.857,
+      "e": 43.036
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 43.036,
+      "e": 43.138
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 43.138,
+      "e": 43.24
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 43.24,
+      "e": 43.342
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 43.342,
+      "e": 43.444
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 43.444,
+      "e": 43.546
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 43.546,
+      "e": 43.649
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 43.649,
+      "e": 43.751
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 43.751,
+      "e": 43.853
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 43.853,
+      "e": 43.955
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 43.955,
+      "e": 44.057
+    },
+    {
+      "ph": "c",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 44.057,
+      "e": 44.159
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 44.159,
+      "e": 44.261
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 44.261,
+      "e": 44.364
+    },
+    {
+      "ph": "q",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 44.364,
+      "e": 44.466
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 44.466,
+      "e": 44.568
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 44.568,
+      "e": 44.67
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 44.67,
+      "e": 44.772
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 44.772,
+      "e": 44.874
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 44.874,
+      "e": 44.977
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 44.977,
+      "e": 45.079
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 45.079,
+      "e": 45.181
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 45.181,
+      "e": 45.283
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 45.283,
+      "e": 45.385
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 45.385,
+      "e": 45.487
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 45.925,
+      "e": 45.995
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 45.995,
+      "e": 46.066
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 46.066,
+      "e": 46.136
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 46.136,
+      "e": 46.207
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 46.207,
+      "e": 46.277
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 46.277,
+      "e": 46.347
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 46.347,
+      "e": 46.417
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 46.417,
+      "e": 46.487
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 46.487,
+      "e": 46.558
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 46.558,
+      "e": 46.628
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 46.628,
+      "e": 46.698
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 46.698,
+      "e": 46.768
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 46.768,
+      "e": 46.839
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 46.839,
+      "e": 46.909
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 46.909,
+      "e": 46.979
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 46.979,
+      "e": 47.05
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 47.05,
+      "e": 47.12
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 47.12,
+      "e": 47.458
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 47.458,
+      "e": 47.796
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 47.796,
+      "e": 47.947
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 47.947,
+      "e": 48.097
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 48.097,
+      "e": 48.248
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 48.248,
+      "e": 48.399
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "JOHN",
+      "s": 48.399,
+      "e": 48.469
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 48.469,
+      "e": 48.54
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 48.54,
+      "e": 48.61
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 48.61,
+      "e": 48.68
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 48.68,
+      "e": 48.75
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 48.75,
+      "e": 48.821
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 48.821,
+      "e": 48.891
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 48.891,
+      "e": 48.961
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 48.961,
+      "e": 49.032
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 49.032,
+      "e": 49.102
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 49.102,
+      "e": 49.172
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 49.172,
+      "e": 49.242
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 49.242,
+      "e": 49.313
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 49.313,
+      "e": 49.383
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 49.383,
+      "e": 49.453
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 49.453,
+      "e": 49.523
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 49.523,
+      "e": 49.594
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 49.594,
+      "e": 49.664
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 50.229,
+      "e": 50.287
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 50.287,
+      "e": 50.345
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 50.345,
+      "e": 50.402
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 50.402,
+      "e": 50.46
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 50.46,
+      "e": 50.518
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 50.518,
+      "e": 50.576
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 50.576,
+      "e": 50.633
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 50.633,
+      "e": 50.691
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 50.691,
+      "e": 50.749
+    },
+    {
+      "ph": "w",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 50.749,
+      "e": 50.806
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 50.806,
+      "e": 50.864
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 50.864,
+      "e": 50.922
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 50.922,
+      "e": 50.98
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 50.98,
+      "e": 51.037
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 51.037,
+      "e": 51.095
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 51.095,
+      "e": 51.153
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "MANAGER",
+      "s": 51.655,
+      "e": 51.732
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 51.732,
+      "e": 51.809
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 51.809,
+      "e": 51.886
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 51.886,
+      "e": 51.963
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "MANAGER",
+      "s": 51.963,
+      "e": 52.04
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 52.04,
+      "e": 52.117
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "MANAGER",
+      "s": 52.117,
+      "e": 52.193
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 52.193,
+      "e": 52.27
+    },
+    {
+      "ph": "w",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 52.27,
+      "e": 52.347
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "MANAGER",
+      "s": 52.347,
+      "e": 52.423
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 52.423,
+      "e": 52.5
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 52.5,
+      "e": 52.577
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "MANAGER",
+      "s": 52.577,
+      "e": 52.654
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 52.654,
+      "e": 52.731
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 52.731,
+      "e": 52.808
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "MANAGER",
+      "s": 52.808,
+      "e": 52.885
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 52.885,
+      "e": 52.961
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "MANAGER",
+      "s": 52.961,
+      "e": 53.038
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "MANAGER",
+      "s": 53.038,
+      "e": 53.115
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "MANAGER",
+      "s": 53.115,
+      "e": 53.192
+    },
+    {
+      "ph": "z",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 53.192,
+      "e": 53.269
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "MANAGER",
+      "s": 53.269,
+      "e": 53.345
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "MANAGER",
+      "s": 53.345,
+      "e": 53.422
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 53.422,
+      "e": 53.499
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 53.499,
+      "e": 53.576
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "MANAGER",
+      "s": 53.576,
+      "e": 53.652
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "MANAGER",
+      "s": 53.652,
+      "e": 53.729
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 54.187,
+      "e": 54.255
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 54.255,
+      "e": 54.323
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 54.323,
+      "e": 54.391
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 54.391,
+      "e": 54.459
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 54.459,
+      "e": 54.527
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 54.527,
+      "e": 54.595
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 54.595,
+      "e": 54.663
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 54.663,
+      "e": 54.731
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 55.191,
+      "e": 55.246
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 55.246,
+      "e": 55.301
+    },
+    {
+      "ph": "v",
+      "viseme": "DENTAL_FV",
+      "speaker": "JOHN",
+      "s": 55.301,
+      "e": 55.356
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 55.356,
+      "e": 55.412
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 55.412,
+      "e": 55.467
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 55.467,
+      "e": 55.522
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 55.522,
+      "e": 55.577
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 55.577,
+      "e": 55.632
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 55.632,
+      "e": 55.687
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 55.687,
+      "e": 55.743
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 55.743,
+      "e": 55.798
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 55.798,
+      "e": 55.853
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 55.853,
+      "e": 55.908
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 55.908,
+      "e": 55.963
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 55.963,
+      "e": 56.019
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 56.019,
+      "e": 56.074
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 56.074,
+      "e": 56.129
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 56.129,
+      "e": 56.184
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 56.184,
+      "e": 56.24
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 56.24,
+      "e": 56.295
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 56.295,
+      "e": 56.408
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 56.408,
+      "e": 56.521
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 56.521,
+      "e": 56.634
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 56.634,
+      "e": 56.747
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 56.747,
+      "e": 56.86
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 56.86,
+      "e": 56.915
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 56.915,
+      "e": 56.97
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 56.97,
+      "e": 57.025
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 57.025,
+      "e": 57.081
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 57.081,
+      "e": 57.136
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 57.136,
+      "e": 57.191
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 57.191,
+      "e": 57.246
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 57.246,
+      "e": 57.301
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 57.301,
+      "e": 57.356
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 57.356,
+      "e": 57.411
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 57.411,
+      "e": 57.581
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 57.581,
+      "e": 57.75
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 57.75,
+      "e": 57.805
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 57.805,
+      "e": 57.861
+    },
+    {
+      "ph": "z",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 57.861,
+      "e": 57.916
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 57.916,
+      "e": 57.971
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 57.971,
+      "e": 58.027
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 58.027,
+      "e": 58.082
+    },
+    {
+      "ph": "c",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 58.082,
+      "e": 58.137
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 58.137,
+      "e": 58.192
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "JOHN",
+      "s": 58.192,
+      "e": 58.247
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 58.247,
+      "e": 58.302
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 58.302,
+      "e": 58.357
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 58.357,
+      "e": 58.512
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 58.512,
+      "e": 58.667
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 58.667,
+      "e": 58.822
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 58.822,
+      "e": 58.977
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "JOHN",
+      "s": 58.977,
+      "e": 59.032
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 59.032,
+      "e": 59.087
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 59.087,
+      "e": 59.143
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 59.143,
+      "e": 59.198
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 59.198,
+      "e": 59.253
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 59.253,
+      "e": 59.308
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "JOHN",
+      "s": 59.308,
+      "e": 59.363
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "JOHN",
+      "s": 59.363,
+      "e": 59.418
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "JOHN",
+      "s": 59.418,
+      "e": 59.473
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 59.982,
+      "e": 60.038
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 60.038,
+      "e": 60.095
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 60.095,
+      "e": 60.151
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 60.151,
+      "e": 60.208
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 60.208,
+      "e": 60.264
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 60.264,
+      "e": 60.321
+    },
+    {
+      "ph": "c",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 60.321,
+      "e": 60.405
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 60.405,
+      "e": 60.489
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 60.489,
+      "e": 60.573
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 60.573,
+      "e": 60.657
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 60.657,
+      "e": 60.741
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 60.741,
+      "e": 60.798
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 60.798,
+      "e": 60.854
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 60.854,
+      "e": 60.911
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 60.911,
+      "e": 60.967
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 60.967,
+      "e": 61.024
+    },
+    {
+      "ph": "c",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 61.024,
+      "e": 61.08
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 61.08,
+      "e": 61.137
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 61.137,
+      "e": 61.194
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 61.194,
+      "e": 61.25
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 61.25,
+      "e": 61.306
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 61.306,
+      "e": 61.363
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 61.828,
+      "e": 61.909
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 61.909,
+      "e": 61.99
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 61.99,
+      "e": 62.07
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 62.07,
+      "e": 62.151
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 62.151,
+      "e": 62.232
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 62.232,
+      "e": 62.425
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 62.425,
+      "e": 62.618
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 62.618,
+      "e": 62.81
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 62.81,
+      "e": 63.003
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 63.003,
+      "e": 63.196
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 63.196,
+      "e": 63.277
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 63.277,
+      "e": 63.358
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 63.358,
+      "e": 63.439
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 63.439,
+      "e": 63.52
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 63.52,
+      "e": 63.6
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 63.6,
+      "e": 63.681
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 63.681,
+      "e": 63.762
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 63.762,
+      "e": 63.843
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 63.843,
+      "e": 63.924
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 63.924,
+      "e": 64.005
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 64.005,
+      "e": 64.085
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 64.085,
+      "e": 64.166
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 64.166,
+      "e": 64.247
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 64.247,
+      "e": 64.328
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 64.328,
+      "e": 64.409
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 64.409,
+      "e": 64.49
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 64.49,
+      "e": 64.597
+    },
+    {
+      "ph": "d",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 64.597,
+      "e": 64.705
+    },
+    {
+      "ph": "v",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 64.705,
+      "e": 64.812
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 64.812,
+      "e": 64.92
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 64.92,
+      "e": 65.027
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 65.027,
+      "e": 65.134
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 65.134,
+      "e": 65.242
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 65.242,
+      "e": 65.349
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 65.349,
+      "e": 65.456
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 65.456,
+      "e": 65.564
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 65.564,
+      "e": 65.671
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 65.671,
+      "e": 65.779
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 65.779,
+      "e": 65.886
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 65.886,
+      "e": 65.967
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 65.967,
+      "e": 66.048
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 66.048,
+      "e": 66.129
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 66.129,
+      "e": 66.21
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 66.21,
+      "e": 66.291
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 66.291,
+      "e": 66.371
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 66.371,
+      "e": 66.452
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 66.452,
+      "e": 66.533
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 66.533,
+      "e": 66.614
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 66.614,
+      "e": 66.695
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 66.695,
+      "e": 66.776
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 66.776,
+      "e": 66.857
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 66.857,
+      "e": 66.938
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 66.938,
+      "e": 67.019
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 67.019,
+      "e": 67.1
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 67.1,
+      "e": 67.181
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 67.181,
+      "e": 67.261
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 67.261,
+      "e": 67.342
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 67.342,
+      "e": 67.423
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 67.423,
+      "e": 67.504
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 67.504,
+      "e": 67.584
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 67.584,
+      "e": 67.665
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 67.665,
+      "e": 67.746
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 67.746,
+      "e": 67.827
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 67.827,
+      "e": 67.908
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 67.908,
+      "e": 67.989
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 68.54,
+      "e": 68.611
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 68.611,
+      "e": 68.681
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 68.681,
+      "e": 68.752
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 68.752,
+      "e": 68.822
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 68.822,
+      "e": 68.892
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 68.892,
+      "e": 68.963
+    },
+    {
+      "ph": "f",
+      "viseme": "DENTAL_FV",
+      "speaker": "NARRATOR",
+      "s": 68.963,
+      "e": 69.034
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 69.034,
+      "e": 69.104
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 69.104,
+      "e": 69.175
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 69.175,
+      "e": 69.245
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 69.245,
+      "e": 69.316
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 69.316,
+      "e": 69.386
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 69.386,
+      "e": 69.457
+    },
+    {
+      "ph": "j",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 69.457,
+      "e": 69.528
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 69.528,
+      "e": 69.598
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 69.598,
+      "e": 69.669
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 69.669,
+      "e": 69.739
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 69.739,
+      "e": 69.81
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 69.81,
+      "e": 69.88
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 69.88,
+      "e": 69.951
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 69.951,
+      "e": 70.021
+    },
+    {
+      "ph": "h",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 70.021,
+      "e": 70.091
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 70.091,
+      "e": 70.162
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 70.162,
+      "e": 70.233
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 70.233,
+      "e": 70.303
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 70.303,
+      "e": 70.374
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 70.374,
+      "e": 70.444
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 70.775,
+      "e": 70.817
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 70.817,
+      "e": 70.859
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 70.859,
+      "e": 70.9
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 70.9,
+      "e": 70.942
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 70.942,
+      "e": 70.984
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 70.984,
+      "e": 71.052
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 71.052,
+      "e": 71.119
+    },
+    {
+      "ph": "p",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 71.119,
+      "e": 71.187
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 71.187,
+      "e": 71.254
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 71.254,
+      "e": 71.322
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 71.322,
+      "e": 71.364
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 71.364,
+      "e": 71.405
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 71.405,
+      "e": 71.447
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 71.447,
+      "e": 71.489
+    },
+    {
+      "ph": "m",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 71.489,
+      "e": 71.531
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 71.531,
+      "e": 71.573
+    },
+    {
+      "ph": "z",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 71.573,
+      "e": 71.614
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 71.614,
+      "e": 71.656
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 71.656,
+      "e": 71.698
+    },
+    {
+      "ph": "k",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 71.698,
+      "e": 71.74
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 71.74,
+      "e": 71.782
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 71.782,
+      "e": 71.824
+    },
+    {
+      "ph": "l",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 71.824,
+      "e": 71.866
+    },
+    {
+      "ph": "i",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 71.866,
+      "e": 71.908
+    },
+    {
+      "ph": "c",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 71.908,
+      "e": 71.95
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 71.95,
+      "e": 71.992
+    },
+    {
+      "ph": "u",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 71.992,
+      "e": 72.033
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 72.033,
+      "e": 72.075
+    },
+    {
+      "ph": "t",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 72.075,
+      "e": 72.117
+    },
+    {
+      "ph": "c",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 72.117,
+      "e": 72.159
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 72.159,
+      "e": 72.201
+    },
+    {
+      "ph": "s",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 72.201,
+      "e": 72.243
+    },
+    {
+      "ph": "e",
+      "viseme": "SPREAD_EI",
+      "speaker": "NARRATOR",
+      "s": 72.243,
+      "e": 72.285
+    },
+    {
+      "ph": "z",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 72.285,
+      "e": 72.39
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 72.39,
+      "e": 72.495
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 72.495,
+      "e": 72.6
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 72.6,
+      "e": 72.706
+    },
+    {
+      "ph": "o",
+      "viseme": "ROUND_O",
+      "speaker": "NARRATOR",
+      "s": 72.706,
+      "e": 72.811
+    },
+    {
+      "ph": "r",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 72.811,
+      "e": 72.916
+    },
+    {
+      "ph": "b",
+      "viseme": "CLOSED_BMP",
+      "speaker": "NARRATOR",
+      "s": 72.916,
+      "e": 72.958
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 72.958,
+      "e": 73.0
+    },
+    {
+      "ph": "n",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 73.0,
+      "e": 73.042
+    },
+    {
+      "ph": "g",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 73.042,
+      "e": 73.084
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 73.084,
+      "e": 73.126
+    },
+    {
+      "ph": "y",
+      "viseme": "MID_CONSONANT",
+      "speaker": "NARRATOR",
+      "s": 73.126,
+      "e": 73.167
+    },
+    {
+      "ph": "a",
+      "viseme": "OPEN_WIDE",
+      "speaker": "NARRATOR",
+      "s": 73.167,
+      "e": 73.209
+    }
+  ]
+}

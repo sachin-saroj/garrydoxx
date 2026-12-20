@@ -1,0 +1,10 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "test-c-kitchen-pour",
+  "frames": 225,
+  "fps": 30,
+  "seed": 304,
+  "shots": [
+    { "id": "shot_01_kitchen", "start": 0, "end": 224 }
+  ]
+}

@@ -1,0 +1,1621 @@
+{
+  "schema_version": "1.1",
+  "timing_source": "silencedetect_exact_bounds+syllable_weighted+rms15k",
+  "fps": 30,
+  "frames": 2248,
+  "duration_s": 74.919125,
+  "source_audio_sha256": "0ca120bae922c335b938dd69c3f3a6af605fdf1e8412a2c3a83738626d49c8eb",
+  "words": [
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "1996",
+      "s": 0.0,
+      "e": 0.348,
+      "start_frame": 0,
+      "end_frame": 10
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "mein",
+      "s": 0.348,
+      "e": 0.696,
+      "start_frame": 10,
+      "end_frame": 20
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "ek",
+      "s": 0.696,
+      "e": 0.87,
+      "start_frame": 20,
+      "end_frame": 26
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "21",
+      "s": 0.87,
+      "e": 1.044,
+      "start_frame": 26,
+      "end_frame": 31
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "saal",
+      "s": 1.044,
+      "e": 1.393,
+      "start_frame": 31,
+      "end_frame": 41
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "ka",
+      "s": 1.393,
+      "e": 1.567,
+      "start_frame": 41,
+      "end_frame": 47
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "ladka",
+      "s": 1.567,
+      "e": 2.157,
+      "start_frame": 47,
+      "end_frame": 64
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "Pepsi",
+      "s": 2.157,
+      "e": 2.592,
+      "start_frame": 64,
+      "end_frame": 77
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "se",
+      "s": 2.592,
+      "e": 2.942,
+      "start_frame": 77,
+      "end_frame": 88
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "fighter",
+      "s": 2.942,
+      "e": 3.552,
+      "start_frame": 88,
+      "end_frame": 106
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "jet",
+      "s": 3.552,
+      "e": 3.813,
+      "start_frame": 106,
+      "end_frame": 114
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "maangne",
+      "s": 3.813,
+      "e": 4.422,
+      "start_frame": 114,
+      "end_frame": 132
+    },
+    {
+      "shot": "S01",
+      "speaker": "NARRATOR",
+      "w": "laga!",
+      "s": 4.422,
+      "e": 4.77,
+      "start_frame": 132,
+      "end_frame": 143
+    },
+    {
+      "shot": "S02",
+      "speaker": "NARRATOR",
+      "w": "Pepsi",
+      "s": 5.448,
+      "e": 5.871,
+      "start_frame": 163,
+      "end_frame": 176
+    },
+    {
+      "shot": "S02",
+      "speaker": "NARRATOR",
+      "w": "ke",
+      "s": 5.871,
+      "e": 6.04,
+      "start_frame": 176,
+      "end_frame": 181
+    },
+    {
+      "shot": "S02",
+      "speaker": "NARRATOR",
+      "w": "manager",
+      "s": 6.04,
+      "e": 6.632,
+      "start_frame": 181,
+      "end_frame": 198
+    },
+    {
+      "shot": "S02",
+      "speaker": "NARRATOR",
+      "w": "ne",
+      "s": 6.632,
+      "e": 6.802,
+      "start_frame": 198,
+      "end_frame": 204
+    },
+    {
+      "shot": "S02",
+      "speaker": "NARRATOR",
+      "w": "hairaan",
+      "s": 6.802,
+      "e": 7.394,
+      "start_frame": 204,
+      "end_frame": 221
+    },
+    {
+      "shot": "S02",
+      "speaker": "NARRATOR",
+      "w": "hokar",
+      "s": 7.394,
+      "e": 8.231,
+      "start_frame": 221,
+      "end_frame": 246
+    },
+    {
+      "shot": "S02",
+      "speaker": "NARRATOR",
+      "w": "kaha",
+      "s": 8.231,
+      "e": 8.569,
+      "start_frame": 246,
+      "end_frame": 257
+    },
+    {
+      "shot": "S02",
+      "speaker": "MANAGER",
+      "w": "\"Fighter",
+      "s": 9.06,
+      "e": 9.351,
+      "start_frame": 271,
+      "end_frame": 280
+    },
+    {
+      "shot": "S02",
+      "speaker": "MANAGER",
+      "w": "jet?!",
+      "s": 9.351,
+      "e": 9.636,
+      "start_frame": 280,
+      "end_frame": 289
+    },
+    {
+      "shot": "S02",
+      "speaker": "MANAGER",
+      "w": "Bhai,",
+      "s": 9.636,
+      "e": 9.944,
+      "start_frame": 289,
+      "end_frame": 298
+    },
+    {
+      "shot": "S02",
+      "speaker": "MANAGER",
+      "w": "hum",
+      "s": 9.944,
+      "e": 10.069,
+      "start_frame": 298,
+      "end_frame": 302
+    },
+    {
+      "shot": "S02",
+      "speaker": "MANAGER",
+      "w": "cold",
+      "s": 10.069,
+      "e": 10.236,
+      "start_frame": 302,
+      "end_frame": 307
+    },
+    {
+      "shot": "S02",
+      "speaker": "MANAGER",
+      "w": "drink",
+      "s": 10.236,
+      "e": 10.443,
+      "start_frame": 307,
+      "end_frame": 313
+    },
+    {
+      "shot": "S02",
+      "speaker": "MANAGER",
+      "w": "bechte",
+      "s": 10.443,
+      "e": 10.693,
+      "start_frame": 313,
+      "end_frame": 320
+    },
+    {
+      "shot": "S02",
+      "speaker": "MANAGER",
+      "w": "hain!\"",
+      "s": 10.693,
+      "e": 10.859,
+      "start_frame": 320,
+      "end_frame": 325
+    },
+    {
+      "shot": "S03",
+      "speaker": "NARRATOR",
+      "w": "John",
+      "s": 11.247,
+      "e": 12.062,
+      "start_frame": 337,
+      "end_frame": 361
+    },
+    {
+      "shot": "S03",
+      "speaker": "NARRATOR",
+      "w": "muskuraya",
+      "s": 12.062,
+      "e": 12.784,
+      "start_frame": 361,
+      "end_frame": 383
+    },
+    {
+      "shot": "S03",
+      "speaker": "JOHN",
+      "w": "\"Toh",
+      "s": 13.319,
+      "e": 13.49,
+      "start_frame": 399,
+      "end_frame": 404
+    },
+    {
+      "shot": "S03",
+      "speaker": "JOHN",
+      "w": "apna",
+      "s": 13.49,
+      "e": 13.718,
+      "start_frame": 404,
+      "end_frame": 411
+    },
+    {
+      "shot": "S03",
+      "speaker": "JOHN",
+      "w": "advertisement",
+      "s": 13.718,
+      "e": 14.459,
+      "start_frame": 411,
+      "end_frame": 433
+    },
+    {
+      "shot": "S03",
+      "speaker": "JOHN",
+      "w": "dobara",
+      "s": 14.459,
+      "e": 14.801,
+      "start_frame": 433,
+      "end_frame": 444
+    },
+    {
+      "shot": "S03",
+      "speaker": "JOHN",
+      "w": "dekh",
+      "s": 14.801,
+      "e": 15.029,
+      "start_frame": 444,
+      "end_frame": 450
+    },
+    {
+      "shot": "S03",
+      "speaker": "JOHN",
+      "w": "lo!\"",
+      "s": 15.029,
+      "e": 15.143,
+      "start_frame": 450,
+      "end_frame": 454
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "Darasal,",
+      "s": 15.761,
+      "e": 16.233,
+      "start_frame": 472,
+      "end_frame": 486
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "Pepsi",
+      "s": 16.233,
+      "e": 16.726,
+      "start_frame": 486,
+      "end_frame": 501
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "ne",
+      "s": 16.726,
+      "e": 16.861,
+      "start_frame": 501,
+      "end_frame": 505
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "ek",
+      "s": 16.861,
+      "e": 16.995,
+      "start_frame": 505,
+      "end_frame": 509
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "offer",
+      "s": 16.995,
+      "e": 17.332,
+      "start_frame": 509,
+      "end_frame": 519
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "nikala",
+      "s": 17.332,
+      "e": 17.736,
+      "start_frame": 519,
+      "end_frame": 532
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "tha",
+      "s": 17.736,
+      "e": 17.938,
+      "start_frame": 532,
+      "end_frame": 538
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "Pepsi",
+      "s": 17.938,
+      "e": 18.856,
+      "start_frame": 538,
+      "end_frame": 565
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "piyo,",
+      "s": 18.856,
+      "e": 19.125,
+      "start_frame": 565,
+      "end_frame": 573
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "points",
+      "s": 19.125,
+      "e": 19.891,
+      "start_frame": 573,
+      "end_frame": 596
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "jama",
+      "s": 19.891,
+      "e": 20.16,
+      "start_frame": 596,
+      "end_frame": 604
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "karo",
+      "s": 20.16,
+      "e": 20.43,
+      "start_frame": 604,
+      "end_frame": 612
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "aur",
+      "s": 20.43,
+      "e": 20.791,
+      "start_frame": 612,
+      "end_frame": 623
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "rewards",
+      "s": 20.791,
+      "e": 21.262,
+      "start_frame": 623,
+      "end_frame": 637
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "le",
+      "s": 21.262,
+      "e": 21.397,
+      "start_frame": 637,
+      "end_frame": 641
+    },
+    {
+      "shot": "S04",
+      "speaker": "NARRATOR",
+      "w": "jao!",
+      "s": 21.397,
+      "e": 21.599,
+      "start_frame": 641,
+      "end_frame": 647
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "T-shirt",
+      "s": 22.147,
+      "e": 22.711,
+      "start_frame": 664,
+      "end_frame": 681
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "ke",
+      "s": 22.711,
+      "e": 22.9,
+      "start_frame": 681,
+      "end_frame": 687
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "75",
+      "s": 22.9,
+      "e": 23.088,
+      "start_frame": 687,
+      "end_frame": 692
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "points,",
+      "s": 23.088,
+      "e": 23.653,
+      "start_frame": 692,
+      "end_frame": 709
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "sunglasses",
+      "s": 23.906,
+      "e": 24.979,
+      "start_frame": 717,
+      "end_frame": 749
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "ke",
+      "s": 24.979,
+      "e": 25.167,
+      "start_frame": 749,
+      "end_frame": 755
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "175",
+      "s": 25.167,
+      "e": 25.45,
+      "start_frame": 755,
+      "end_frame": 763
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "points...",
+      "s": 25.45,
+      "e": 26.016,
+      "start_frame": 763,
+      "end_frame": 780
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "aur",
+      "s": 26.458,
+      "e": 26.671,
+      "start_frame": 793,
+      "end_frame": 800
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "fighter",
+      "s": 26.671,
+      "e": 27.168,
+      "start_frame": 800,
+      "end_frame": 815
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "jet",
+      "s": 27.168,
+      "e": 27.381,
+      "start_frame": 815,
+      "end_frame": 821
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "ke",
+      "s": 27.381,
+      "e": 27.523,
+      "start_frame": 821,
+      "end_frame": 825
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "70",
+      "s": 27.523,
+      "e": 27.665,
+      "start_frame": 825,
+      "end_frame": 829
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "lakh",
+      "s": 27.665,
+      "e": 27.949,
+      "start_frame": 829,
+      "end_frame": 838
+    },
+    {
+      "shot": "S05",
+      "speaker": "NARRATOR",
+      "w": "points!",
+      "s": 27.949,
+      "e": 28.376,
+      "start_frame": 838,
+      "end_frame": 851
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "Lekin",
+      "s": 28.596,
+      "e": 29.297,
+      "start_frame": 857,
+      "end_frame": 878
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "John",
+      "s": 29.297,
+      "e": 29.708,
+      "start_frame": 878,
+      "end_frame": 891
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "ko",
+      "s": 29.708,
+      "e": 29.913,
+      "start_frame": 891,
+      "end_frame": 897
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "offer",
+      "s": 29.913,
+      "e": 30.951,
+      "start_frame": 897,
+      "end_frame": 928
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "ke",
+      "s": 30.951,
+      "e": 31.156,
+      "start_frame": 928,
+      "end_frame": 934
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "rules",
+      "s": 31.156,
+      "e": 31.67,
+      "start_frame": 934,
+      "end_frame": 950
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "mein",
+      "s": 31.67,
+      "e": 32.08,
+      "start_frame": 950,
+      "end_frame": 962
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "ek",
+      "s": 32.08,
+      "e": 32.286,
+      "start_frame": 962,
+      "end_frame": 968
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "zabardast",
+      "s": 32.286,
+      "e": 33.21,
+      "start_frame": 968,
+      "end_frame": 996
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "loophole",
+      "s": 33.21,
+      "e": 34.032,
+      "start_frame": 996,
+      "end_frame": 1020
+    },
+    {
+      "shot": "S06",
+      "speaker": "NARRATOR",
+      "w": "mila!",
+      "s": 34.032,
+      "e": 34.442,
+      "start_frame": 1020,
+      "end_frame": 1033
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "\"Arey!",
+      "s": 34.944,
+      "e": 35.665,
+      "start_frame": 1048,
+      "end_frame": 1069
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "Ek",
+      "s": 35.665,
+      "e": 35.78,
+      "start_frame": 1069,
+      "end_frame": 1073
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "point",
+      "s": 35.78,
+      "e": 36.068,
+      "start_frame": 1073,
+      "end_frame": 1082
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "sirf",
+      "s": 36.068,
+      "e": 36.298,
+      "start_frame": 1082,
+      "end_frame": 1088
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "10",
+      "s": 36.298,
+      "e": 36.413,
+      "start_frame": 1088,
+      "end_frame": 1092
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "cents",
+      "s": 36.413,
+      "e": 36.701,
+      "start_frame": 1092,
+      "end_frame": 1101
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "mein",
+      "s": 36.701,
+      "e": 36.931,
+      "start_frame": 1101,
+      "end_frame": 1107
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "kharid",
+      "s": 36.931,
+      "e": 37.277,
+      "start_frame": 1107,
+      "end_frame": 1118
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "sakte",
+      "s": 37.277,
+      "e": 37.564,
+      "start_frame": 1118,
+      "end_frame": 1126
+    },
+    {
+      "shot": "S07",
+      "speaker": "JOHN",
+      "w": "hain?!\"",
+      "s": 37.564,
+      "e": 37.795,
+      "start_frame": 1126,
+      "end_frame": 1133
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "Matlab",
+      "s": 38.279,
+      "e": 38.526,
+      "start_frame": 1148,
+      "end_frame": 1155
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "23",
+      "s": 38.526,
+      "e": 38.845,
+      "start_frame": 1155,
+      "end_frame": 1165
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "million",
+      "s": 38.845,
+      "e": 39.133,
+      "start_frame": 1165,
+      "end_frame": 1173
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "dollar",
+      "s": 39.133,
+      "e": 39.379,
+      "start_frame": 1173,
+      "end_frame": 1181
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "ka",
+      "s": 39.379,
+      "e": 39.462,
+      "start_frame": 1181,
+      "end_frame": 1183
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "fighter",
+      "s": 39.462,
+      "e": 39.749,
+      "start_frame": 1183,
+      "end_frame": 1192
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "jet,",
+      "s": 39.749,
+      "e": 39.873,
+      "start_frame": 1192,
+      "end_frame": 1196
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "sirf",
+      "s": 39.873,
+      "e": 40.037,
+      "start_frame": 1196,
+      "end_frame": 1201
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "7",
+      "s": 40.037,
+      "e": 40.078,
+      "start_frame": 1201,
+      "end_frame": 1202
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "lakh",
+      "s": 40.078,
+      "e": 40.243,
+      "start_frame": 1202,
+      "end_frame": 1207
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "dollar",
+      "s": 40.243,
+      "e": 40.49,
+      "start_frame": 1207,
+      "end_frame": 1214
+    },
+    {
+      "shot": "S08",
+      "speaker": "NARRATOR",
+      "w": "mein!",
+      "s": 40.49,
+      "e": 40.654,
+      "start_frame": 1214,
+      "end_frame": 1219
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "John",
+      "s": 40.837,
+      "e": 41.246,
+      "start_frame": 1225,
+      "end_frame": 1237
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "ne",
+      "s": 41.246,
+      "e": 41.45,
+      "start_frame": 1237,
+      "end_frame": 1243
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "paise",
+      "s": 41.45,
+      "e": 41.961,
+      "start_frame": 1243,
+      "end_frame": 1258
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "jutaye",
+      "s": 41.961,
+      "e": 43.036,
+      "start_frame": 1258,
+      "end_frame": 1291
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "aur",
+      "s": 43.036,
+      "e": 43.342,
+      "start_frame": 1291,
+      "end_frame": 1300
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "Pepsi",
+      "s": 43.342,
+      "e": 43.853,
+      "start_frame": 1300,
+      "end_frame": 1315
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "ko",
+      "s": 43.853,
+      "e": 44.057,
+      "start_frame": 1315,
+      "end_frame": 1321
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "cheque",
+      "s": 44.057,
+      "e": 44.67,
+      "start_frame": 1321,
+      "end_frame": 1340
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "bhej",
+      "s": 44.67,
+      "e": 45.079,
+      "start_frame": 1340,
+      "end_frame": 1352
+    },
+    {
+      "shot": "S09",
+      "speaker": "NARRATOR",
+      "w": "diya!",
+      "s": 45.079,
+      "e": 45.487,
+      "start_frame": 1352,
+      "end_frame": 1364
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "\"Ye",
+      "s": 45.925,
+      "e": 46.066,
+      "start_frame": 1377,
+      "end_frame": 1381
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "rahe",
+      "s": 46.066,
+      "e": 46.347,
+      "start_frame": 1381,
+      "end_frame": 1390
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "aapke",
+      "s": 46.347,
+      "e": 46.698,
+      "start_frame": 1390,
+      "end_frame": 1400
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "points...",
+      "s": 46.698,
+      "e": 47.12,
+      "start_frame": 1400,
+      "end_frame": 1413
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "ab",
+      "s": 47.12,
+      "e": 47.796,
+      "start_frame": 1413,
+      "end_frame": 1433
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "mera",
+      "s": 47.796,
+      "e": 48.399,
+      "start_frame": 1433,
+      "end_frame": 1451
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "fighter",
+      "s": 48.399,
+      "e": 48.891,
+      "start_frame": 1451,
+      "end_frame": 1466
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "jet",
+      "s": 48.891,
+      "e": 49.102,
+      "start_frame": 1466,
+      "end_frame": 1473
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "kahan",
+      "s": 49.102,
+      "e": 49.453,
+      "start_frame": 1473,
+      "end_frame": 1483
+    },
+    {
+      "shot": "S10",
+      "speaker": "JOHN",
+      "w": "hai?\"",
+      "s": 49.453,
+      "e": 49.664,
+      "start_frame": 1483,
+      "end_frame": 1489
+    },
+    {
+      "shot": "S11",
+      "speaker": "NARRATOR",
+      "w": "Pepsi",
+      "s": 50.229,
+      "e": 50.518,
+      "start_frame": 1506,
+      "end_frame": 1515
+    },
+    {
+      "shot": "S11",
+      "speaker": "NARRATOR",
+      "w": "ne",
+      "s": 50.518,
+      "e": 50.633,
+      "start_frame": 1515,
+      "end_frame": 1518
+    },
+    {
+      "shot": "S11",
+      "speaker": "NARRATOR",
+      "w": "jawab",
+      "s": 50.633,
+      "e": 50.922,
+      "start_frame": 1518,
+      "end_frame": 1527
+    },
+    {
+      "shot": "S11",
+      "speaker": "NARRATOR",
+      "w": "diya",
+      "s": 50.922,
+      "e": 51.153,
+      "start_frame": 1527,
+      "end_frame": 1534
+    },
+    {
+      "shot": "S11",
+      "speaker": "MANAGER",
+      "w": "\"Arey",
+      "s": 51.655,
+      "e": 51.963,
+      "start_frame": 1549,
+      "end_frame": 1558
+    },
+    {
+      "shot": "S11",
+      "speaker": "MANAGER",
+      "w": "bhai!",
+      "s": 51.963,
+      "e": 52.27,
+      "start_frame": 1558,
+      "end_frame": 1568
+    },
+    {
+      "shot": "S11",
+      "speaker": "MANAGER",
+      "w": "Woh",
+      "s": 52.27,
+      "e": 52.5,
+      "start_frame": 1568,
+      "end_frame": 1575
+    },
+    {
+      "shot": "S11",
+      "speaker": "MANAGER",
+      "w": "toh",
+      "s": 52.5,
+      "e": 52.731,
+      "start_frame": 1575,
+      "end_frame": 1581
+    },
+    {
+      "shot": "S11",
+      "speaker": "MANAGER",
+      "w": "sirf",
+      "s": 52.731,
+      "e": 53.038,
+      "start_frame": 1581,
+      "end_frame": 1591
+    },
+    {
+      "shot": "S11",
+      "speaker": "MANAGER",
+      "w": "mazaak",
+      "s": 53.038,
+      "e": 53.499,
+      "start_frame": 1591,
+      "end_frame": 1604
+    },
+    {
+      "shot": "S11",
+      "speaker": "MANAGER",
+      "w": "tha!\"",
+      "s": 53.499,
+      "e": 53.729,
+      "start_frame": 1604,
+      "end_frame": 1611
+    },
+    {
+      "shot": "S12",
+      "speaker": "NARRATOR",
+      "w": "John",
+      "s": 54.187,
+      "e": 54.459,
+      "start_frame": 1625,
+      "end_frame": 1633
+    },
+    {
+      "shot": "S12",
+      "speaker": "NARRATOR",
+      "w": "bola",
+      "s": 54.459,
+      "e": 54.731,
+      "start_frame": 1633,
+      "end_frame": 1641
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "\"Advertisement",
+      "s": 55.191,
+      "e": 55.908,
+      "start_frame": 1655,
+      "end_frame": 1677
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "tumhara,",
+      "s": 55.908,
+      "e": 56.295,
+      "start_frame": 1677,
+      "end_frame": 1688
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "rules",
+      "s": 56.295,
+      "e": 56.86,
+      "start_frame": 1688,
+      "end_frame": 1705
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "tumhare,",
+      "s": 56.86,
+      "e": 57.246,
+      "start_frame": 1705,
+      "end_frame": 1717
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "aur",
+      "s": 57.246,
+      "e": 57.411,
+      "start_frame": 1717,
+      "end_frame": 1722
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "ab",
+      "s": 57.411,
+      "e": 57.75,
+      "start_frame": 1722,
+      "end_frame": 1732
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "mazaak?",
+      "s": 57.75,
+      "e": 58.082,
+      "start_frame": 1732,
+      "end_frame": 1742
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "Court",
+      "s": 58.082,
+      "e": 58.357,
+      "start_frame": 1742,
+      "end_frame": 1750
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "mein",
+      "s": 58.357,
+      "e": 58.977,
+      "start_frame": 1750,
+      "end_frame": 1769
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "milte",
+      "s": 58.977,
+      "e": 59.253,
+      "start_frame": 1769,
+      "end_frame": 1777
+    },
+    {
+      "shot": "S12",
+      "speaker": "JOHN",
+      "w": "hain!\"",
+      "s": 59.253,
+      "e": 59.473,
+      "start_frame": 1777,
+      "end_frame": 1784
+    },
+    {
+      "shot": "S13",
+      "speaker": "NARRATOR",
+      "w": "Maamla",
+      "s": 59.982,
+      "e": 60.321,
+      "start_frame": 1799,
+      "end_frame": 1809
+    },
+    {
+      "shot": "S13",
+      "speaker": "NARRATOR",
+      "w": "court",
+      "s": 60.321,
+      "e": 60.741,
+      "start_frame": 1809,
+      "end_frame": 1822
+    },
+    {
+      "shot": "S13",
+      "speaker": "NARRATOR",
+      "w": "pahunch",
+      "s": 60.741,
+      "e": 61.137,
+      "start_frame": 1822,
+      "end_frame": 1834
+    },
+    {
+      "shot": "S13",
+      "speaker": "NARRATOR",
+      "w": "gaya.",
+      "s": 61.137,
+      "e": 61.363,
+      "start_frame": 1834,
+      "end_frame": 1840
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "Lekin",
+      "s": 61.828,
+      "e": 62.232,
+      "start_frame": 1854,
+      "end_frame": 1866
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "judge",
+      "s": 62.232,
+      "e": 63.196,
+      "start_frame": 1866,
+      "end_frame": 1895
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "ne",
+      "s": 63.196,
+      "e": 63.358,
+      "start_frame": 1895,
+      "end_frame": 1900
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "faisla",
+      "s": 63.358,
+      "e": 63.843,
+      "start_frame": 1900,
+      "end_frame": 1915
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "sunaya",
+      "s": 63.843,
+      "e": 64.328,
+      "start_frame": 1915,
+      "end_frame": 1929
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "ki",
+      "s": 64.328,
+      "e": 64.49,
+      "start_frame": 1929,
+      "end_frame": 1934
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "advertisement",
+      "s": 64.49,
+      "e": 65.886,
+      "start_frame": 1934,
+      "end_frame": 1976
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "ek",
+      "s": 65.886,
+      "e": 66.048,
+      "start_frame": 1976,
+      "end_frame": 1981
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "serious",
+      "s": 66.048,
+      "e": 66.614,
+      "start_frame": 1981,
+      "end_frame": 1998
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "legal",
+      "s": 66.614,
+      "e": 67.019,
+      "start_frame": 1998,
+      "end_frame": 2010
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "offer",
+      "s": 67.019,
+      "e": 67.423,
+      "start_frame": 2010,
+      "end_frame": 2022
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "nahi",
+      "s": 67.423,
+      "e": 67.746,
+      "start_frame": 2022,
+      "end_frame": 2032
+    },
+    {
+      "shot": "S14",
+      "speaker": "NARRATOR",
+      "w": "tha.",
+      "s": 67.746,
+      "e": 67.989,
+      "start_frame": 2032,
+      "end_frame": 2039
+    },
+    {
+      "shot": "S15",
+      "speaker": "NARRATOR",
+      "w": "John",
+      "s": 68.54,
+      "e": 68.822,
+      "start_frame": 2056,
+      "end_frame": 2064
+    },
+    {
+      "shot": "S15",
+      "speaker": "NARRATOR",
+      "w": "ko",
+      "s": 68.822,
+      "e": 68.963,
+      "start_frame": 2064,
+      "end_frame": 2068
+    },
+    {
+      "shot": "S15",
+      "speaker": "NARRATOR",
+      "w": "fighter",
+      "s": 68.963,
+      "e": 69.457,
+      "start_frame": 2068,
+      "end_frame": 2083
+    },
+    {
+      "shot": "S15",
+      "speaker": "NARRATOR",
+      "w": "jet",
+      "s": 69.457,
+      "e": 69.669,
+      "start_frame": 2083,
+      "end_frame": 2090
+    },
+    {
+      "shot": "S15",
+      "speaker": "NARRATOR",
+      "w": "toh",
+      "s": 69.669,
+      "e": 69.88,
+      "start_frame": 2090,
+      "end_frame": 2096
+    },
+    {
+      "shot": "S15",
+      "speaker": "NARRATOR",
+      "w": "nahi",
+      "s": 69.88,
+      "e": 70.162,
+      "start_frame": 2096,
+      "end_frame": 2104
+    },
+    {
+      "shot": "S15",
+      "speaker": "NARRATOR",
+      "w": "mila...",
+      "s": 70.162,
+      "e": 70.444,
+      "start_frame": 2104,
+      "end_frame": 2113
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "Lekin",
+      "s": 70.775,
+      "e": 70.984,
+      "start_frame": 2123,
+      "end_frame": 2129
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "Pepsi",
+      "s": 70.984,
+      "e": 71.322,
+      "start_frame": 2129,
+      "end_frame": 2139
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "ka",
+      "s": 71.322,
+      "e": 71.405,
+      "start_frame": 2139,
+      "end_frame": 2142
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "ek",
+      "s": 71.405,
+      "e": 71.489,
+      "start_frame": 2142,
+      "end_frame": 2144
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "mazaak,",
+      "s": 71.489,
+      "e": 71.74,
+      "start_frame": 2144,
+      "end_frame": 2152
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "asli",
+      "s": 71.74,
+      "e": 71.908,
+      "start_frame": 2152,
+      "end_frame": 2157
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "court",
+      "s": 71.908,
+      "e": 72.117,
+      "start_frame": 2157,
+      "end_frame": 2163
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "case",
+      "s": 72.117,
+      "e": 72.285,
+      "start_frame": 2163,
+      "end_frame": 2168
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "zaroor",
+      "s": 72.285,
+      "e": 72.916,
+      "start_frame": 2168,
+      "end_frame": 2187
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "ban",
+      "s": 72.916,
+      "e": 73.042,
+      "start_frame": 2187,
+      "end_frame": 2191
+    },
+    {
+      "shot": "S16",
+      "speaker": "NARRATOR",
+      "w": "gaya!",
+      "s": 73.042,
+      "e": 73.209,
+      "start_frame": 2191,
+      "end_frame": 2196
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+ "duration": 74.919125,
+ "fps": 30,
+ "frames": 2248,
+ "frames30": 2248,
+ "source": "whisper+base+script",
+ "segments": [
+  [
+   0.0,
+   1.710658
+  ],
+  [
+   1.8661,
+   2.747324
+  ],
+  [
+   2.923265,
+   4.77
+  ],
+  [
+   5.4478,
+   7.40068
+  ],
+  [
+   7.814467,
+   8.569365
+  ],
+  [
+   9.059819,
+   9.420612
+  ],
+  [
+   9.580522,
+   9.782154
+  ],
+  [
+   9.92449,
+   10.859388
+  ],
+  [
+   11.247166,
+   11.495351
+  ],
+  [
+   11.988866,
+   12.783923
+  ],
+  [
+   13.319093,
+   15.142744
+  ],
+  [
+   15.76102,
+   16.282744
+  ],
+  [
+   16.43932,
+   18.146825
+  ],
+  [
+   18.72737,
+   19.316372
+  ],
+  [
+   19.678095,
+   20.501066
+  ],
+  [
+   20.659955,
+   21.599206
+  ],
+  [
+   22.146553,
+   23.652562
+  ],
+  [
+   23.906213,
+   24.697506
+  ],
+  [
+   24.82737,
+   26.01551
+  ],
+  [
+   26.457914,
+   28.375533
+  ],
+  [
+   28.595646,
+   28.892653
+  ],
+  [
+   29.080726,
+   30.040862
+  ],
+  [
+   30.564943,
+   34.442381
+  ],
+  [
+   34.943855,
+   35.153583
+  ],
+  [
+   35.644535,
+   37.794512
+  ],
+  [
+   38.279274,
+   38.566599
+  ],
+  [
+   38.803175,
+   40.654036
+  ],
+  [
+   40.837302,
+   42.20712
+  ],
+  [
+   42.668776,
+   45.487279
+  ],
+  [
+   45.925283,
+   47.181247
+  ],
+  [
+   47.716531,
+   48.049342
+  ],
+  [
+   48.370862,
+   49.663968
+  ],
+  [
+   50.228957,
+   51.153039
+  ],
+  [
+   51.655442,
+   53.729297
+  ],
+  [
+   54.187392,
+   54.731474
+  ],
+  [
+   55.191156,
+   56.371474
+  ],
+  [
+   56.660476,
+   57.477868
+  ],
+  [
+   57.706599,
+   58.374762
+  ],
+  [
+   58.773197,
+   59.47322
+  ],
+  [
+   59.981678,
+   60.42229
+  ],
+  [
+   60.559705,
+   61.36288
+  ],
+  [
+   61.827551,
+   62.238027
+  ],
+  [
+   62.797868,
+   64.503356
+  ],
+  [
+   64.848186,
+   67.989048
+  ],
+  [
+   68.540136,
+   70.444422
+  ],
+  [
+   70.774558,
+   71.162789
+  ],
+  [
+   71.291179,
+   72.462721
+  ],
+  [
+   72.843107,
+   73.209388
+  ],
+  [
+   73.359048,
+   74.704172
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "1996 mein ek 21 saal ka ladka Pepsi se fighter jet maangne laga!",
+   "s": 0.0,
+   "e": 4.893
+  },
+  {
+   "text": "Pepsi ke manager ne hairaan hokar kaha — \"Fighter jet?!",
+   "s": 4.893,
+   "e": 9.385
+  },
+  {
+   "text": "Bhai,",
+   "s": 9.385,
+   "e": 9.649
+  },
+  {
+   "text": "hum cold drink bechte hain!\" John muskuraya — \"Toh apna advertisement dobara dekh lo!\" Darasal,",
+   "s": 9.649,
+   "e": 16.785
+  },
+  {
+   "text": "Pepsi ne ek offer nikala tha — Pepsi piyo,",
+   "s": 16.785,
+   "e": 20.485
+  },
+  {
+   "text": "points jama karo aur rewards le jao!",
+   "s": 20.485,
+   "e": 23.127
+  },
+  {
+   "text": "T-shirt ke 75 points,",
+   "s": 23.127,
+   "e": 24.184
+  },
+  {
+   "text": "sunglasses ke 175 points...",
+   "s": 24.184,
+   "e": 25.77
+  },
+  {
+   "text": "aur fighter jet ke 70 lakh points!",
+   "s": 25.77,
+   "e": 27.884
+  },
+  {
+   "text": "Lekin John ko offer ke rules mein ek zabardast loophole mila!",
+   "s": 27.884,
+   "e": 32.905
+  },
+  {
+   "text": "\"Arey!",
+   "s": 32.905,
+   "e": 33.434
+  },
+  {
+   "text": "Ek point sirf 10 cents mein kharid sakte hain?!\" Matlab 23 million dollar ka fighter jet,",
+   "s": 33.434,
+   "e": 39.248
+  },
+  {
+   "text": "sirf 7 lakh dollar mein!",
+   "s": 39.248,
+   "e": 40.833
+  },
+  {
+   "text": "John ne paise jutaye aur Pepsi ko cheque bhej diya!",
+   "s": 40.833,
+   "e": 44.533
+  },
+  {
+   "text": "\"Ye rahe aapke points...",
+   "s": 44.533,
+   "e": 46.119
+  },
+  {
+   "text": "ab mera fighter jet kahan hai?\" Pepsi ne jawab diya — \"Arey bhai!",
+   "s": 46.119,
+   "e": 51.14
+  },
+  {
+   "text": "Woh toh sirf mazaak tha!\" John bola — \"Advertisement tumhara,",
+   "s": 51.14,
+   "e": 55.897
+  },
+  {
+   "text": "rules tumhare,",
+   "s": 55.897,
+   "e": 57.218
+  },
+  {
+   "text": "aur ab mazaak?",
+   "s": 57.218,
+   "e": 58.275
+  },
+  {
+   "text": "Court mein milte hain!\" Maamla court pahunch gaya.",
+   "s": 58.275,
+   "e": 61.182
+  },
+  {
+   "text": "Lekin judge ne faisla sunaya ki advertisement ek serious legal offer nahi tha.",
+   "s": 61.182,
+   "e": 67.789
+  },
+  {
+   "text": "John ko fighter jet toh nahi mila...",
+   "s": 67.789,
+   "e": 70.432
+  },
+  {
+   "text": "Lekin Pepsi ka ek mazaak,",
+   "s": 70.432,
+   "e": 72.546
+  },
+  {
+   "text": "asli court case zaroor ban gaya!",
+   "s": 72.546,
+   "e": 74.66
+  }
+ ]
+}

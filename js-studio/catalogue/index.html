@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GarryDoxx Visual Asset Catalogue</title>
+<style>
+  :root { --bg:#121822; --card:#1b2432; --accent:#ffcf69; --teal:#19a395; --text:#f3f0e8; --muted:#9aa5b5; }
+  body { margin:0; font-family:system-ui,Segoe UI,sans-serif; background:var(--bg); color:var(--text); }
+  header { position:sticky; top:0; z-index:10; background:#161e2aee; backdrop-filter:blur(8px); padding:14px 20px; border-bottom:1px solid #2b384d; }
+  h1 { margin:0 0 8px; font-size:19px; color:var(--accent); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  input[type=search], select { padding:8px 12px; border-radius:8px; border:1px solid #35465e; background:#0f141d; color:var(--text); font-size:14px; }
+  input[type=search] { width:260px; }
+  .stats { font-size:13px; color:var(--muted); margin-top:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:12px; padding:18px 20px; }
+  .card { background:var(--card); border:1px solid #2a364a; border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+  .thumb { height:170px; background:#0f141d; display:grid; place-items:center; overflow:hidden; position:relative; }
+  .thumb img { max-width:100%; max-height:100%; object-fit:contain; }
+  .strip { width:100%; height:100%; background-repeat:no-repeat; }
+  .meta { padding:10px; font-size:12px; }
+  .id { font-weight:700; color:var(--accent); font-family:monospace; }
+  .name { font-size:14px; font-weight:600; margin:2px 0 4px; }
+  .tag { display:inline-block; background:#253348; color:#bcd0ea; padding:2px 6px; border-radius:4px; margin:2px 3px 0 0; font-size:11px; }
+  .st-IMPLEMENTED { background:#184f69; color:#9ce2ff; }
+  .st-VISUALLY_VERIFIED, .st-PRODUCTION_READY { background:#155248; color:#9df5e6; }
+  .st-PROTOTYPE { background:#664d16; color:#ffe082; }
+  .st-PLANNED { background:#5c222a; color:#ffb3ba; }
+  audio { width:100%; height:32px; margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>GarryDoxx Asset & Acting Catalogue (garrydoxx-js-webgl-1)</span><span id="summary" style="font-size:12px;color:#bcd0ea"></span></h1>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search ID, name, build, occupation, prop...">
+    <select id="cat"><option value="all">All Categories</option></select>
+    <select id="st">
+      <option value="all">All Statuses</option>
+      <option value="PRODUCTION_READY">PRODUCTION_READY</option>
+      <option value="VISUALLY_VERIFIED">VISUALLY_VERIFIED</option>
+      <option value="IMPLEMENTED">IMPLEMENTED</option>
+      <option value="PROTOTYPE">PROTOTYPE</option>
+      <option value="PLANNED">PLANNED</option>
+    </select>
+    <label style="font-size:13px"><input id="anim" type="checkbox" checked> Animate Motion Strips</label>
+  </div>
+  <div class="stats" id="stats">Loading catalogue.json...</div>
+</header>
+<main class="grid" id="grid"></main>
+<script>
+let DATA = null;
+let animTick = 0;
+
+function render() {
+  if (!DATA) return;
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const cat = document.getElementById('cat').value;
+  const st = document.getElementById('st').value;
+  const filtered = DATA.items.filter(it => {
+    if (cat !== 'all' && it.category !== cat) return false;
+    if (st !== 'all' && it.status !== st) return false;
+    if (!q) return true;
+    return JSON.stringify(it).toLowerCase().includes(q);
+  });
+  const ov = Object.entries(DATA.status_summary?.overall || {}).map(([k, v]) => `${k}:${v}`).join(' · ');
+  document.getElementById('stats').textContent = `Showing ${filtered.length} of ${DATA.items.length} entries | Status: ${ov}`;
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = filtered.slice(0, 400).map(it => {
+    let media = '';
+    if (it.stripFrames) {
+      media = `<div class="strip" data-frames="${it.stripFrames}" style="background-image:url('${it.thumb}'); background-size:${it.stripFrames * 100}% 100%; background-position:0% 0%"></div>`;
+    } else if (it.thumb) {
+      media = `<img loading="lazy" src="${it.thumb}" alt="${it.name}">`;
+    } else if (it.audio) {
+      media = `<div style="padding:12px;width:90%"><div style="font-size:12px;color:#9df5e6">${it.duration_s}s | ${it.peak_dbfs} dBFS</div><audio controls preload="none" src="${it.audio}"></audio></div>`;
+    }
+    const tags = [it.category, it.group, it.build, ...(it.compat || [])].filter(Boolean).slice(0, 4).map(t => `<span class="tag">${t}</span>`).join('');
+    return `<article class="card"><div class="thumb">${media}</div><div class="meta"><div class="id">${it.id} <span class="tag st-${it.status}">${it.status}</span></div><div class="name">${it.name}</div><div>${tags}</div></div></article>`;
+  }).join('');
+}
+
+setInterval(() => {
+  if (!document.getElementById('anim').checked) return;
+  animTick++;
+  for (const el of document.querySelectorAll('.strip')) {
+    const n = Number(el.dataset.frames || 1);
+    const idx = animTick % n;
+    el.style.backgroundPosition = `${n > 1 ? (idx / (n - 1)) * 100 : 0}% 0%`;
+  }
+}, 240);
+
+fetch('catalogue.json').then(r => r.json()).then(d => {
+  DATA = d;
+  document.getElementById('summary').textContent = Object.entries(d.counts).map(([k, v]) => `${k}:${v}`).join(' · ');
+  const sel = document.getElementById('cat');
+  for (const k of Object.keys(d.counts)) {
+    const o = document.createElement('option'); o.value = k; o.textContent = `${k} (${d.counts[k]})`; sel.appendChild(o);
+  }
+  render();
+});
+document.getElementById('q').oninput = render;
+document.getElementById('cat').onchange = render;
+document.getElementById('st').onchange = render;
+</script>
+</body>
+</html>

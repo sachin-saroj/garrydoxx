@@ -1,0 +1,255 @@
+{
+  "audio": {
+    "lufs": -14.3,
+    "peak_dbtp": -2.3
+  },
+  "head": {
+    "Willa": {
+      "width": 576,
+      "height": 542,
+      "ratio": 1.062730627306273,
+      "band": [
+        1.02,
+        1.12
+      ],
+      "passed": true
+    },
+    "Mayor": {
+      "width": 565,
+      "height": 542,
+      "ratio": 1.0424354243542435,
+      "band": [
+        1.0,
+        1.1
+      ],
+      "passed": true
+    },
+    "Dot": {
+      "width": 570,
+      "height": 542,
+      "ratio": 1.051660516605166,
+      "band": [
+        1.01,
+        1.11
+      ],
+      "passed": true
+    },
+    "Bristle": {
+      "width": 576,
+      "height": 542,
+      "ratio": 1.062730627306273,
+      "band": [
+        1.02,
+        1.12
+      ],
+      "passed": true
+    },
+    "Asst": {
+      "width": 565,
+      "height": 542,
+      "ratio": 1.0424354243542435,
+      "band": [
+        1.0,
+        1.1
+      ],
+      "passed": true
+    },
+    "CrowdA": {
+      "width": 570,
+      "height": 542,
+      "ratio": 1.051660516605166,
+      "band": [
+        1.01,
+        1.11
+      ],
+      "passed": true
+    },
+    "CrowdB": {
+      "width": 565,
+      "height": 542,
+      "ratio": 1.0424354243542435,
+      "band": [
+        1.0,
+        1.1
+      ],
+      "passed": true
+    },
+    "CrowdC": {
+      "width": 570,
+      "height": 542,
+      "ratio": 1.051660516605166,
+      "band": [
+        1.01,
+        1.11
+      ],
+      "passed": true
+    }
+  },
+  "rim": {
+    "Willa": {
+      "rim_y": 0.870652894063065,
+      "cheek_y": 0.13443120852119778,
+      "gain_pct": 561.7887716689031,
+      "samples": 22427,
+      "passed": true
+    },
+    "Mayor": {
+      "rim_y": 0.849890967712122,
+      "cheek_y": 0.14146174907416414,
+      "gain_pct": 491.3912454381937,
+      "samples": 5343,
+      "passed": true
+    },
+    "Dot": {
+      "rim_y": 0.8893438571178371,
+      "cheek_y": 0.1362117671952802,
+      "gain_pct": 557.2616249484024,
+      "samples": 5626,
+      "passed": true
+    },
+    "Bristle": {
+      "rim_y": 0.9018818287511626,
+      "cheek_y": 0.13641317888958715,
+      "gain_pct": 556.8250606239815,
+      "samples": 5039,
+      "passed": true
+    },
+    "Asst": {
+      "rim_y": 0.8687778251440683,
+      "cheek_y": 0.11425531850229133,
+      "gain_pct": 631.474571256405,
+      "samples": 5018,
+      "passed": true
+    },
+    "CrowdA": {
+      "rim_y": 0.858947313152864,
+      "cheek_y": 0.1362355986201064,
+      "gain_pct": 530.7200535507629,
+      "samples": 1038,
+      "passed": true
+    },
+    "CrowdB": {
+      "rim_y": 0.8618092778051094,
+      "cheek_y": 0.13405186633628668,
+      "gain_pct": 543.1741748232535,
+      "samples": 904,
+      "passed": true
+    },
+    "CrowdC": {
+      "rim_y": 0.0,
+      "cheek_y": 0.0,
+      "gain_pct": 0.0,
+      "samples": 0,
+      "passed": false
+    }
+  },
+  "camera": {
+    "crash": {
+      "distance_H": 3.4285247211608296,
+      "speed": 0.7401859055284056,
+      "acceleration": 0.54077405388665,
+      "jerk": 1.0435358128092829,
+      "rotation_step_degrees": 0.053630395914741794,
+      "isolated_rotation_deg": 1.1603848497521163e-05,
+      "isolated_jerk_pct": 0.4221861050131779,
+      "passed": true
+    },
+    "stakes": {
+      "distance_H": 7.273692498762072,
+      "speed": 1.2236317011319051,
+      "acceleration": 1.4472057288505351,
+      "jerk": 2.6394917012067065,
+      "rotation_step_degrees": 0.03653769845495503,
+      "isolated_rotation_deg": 7.667259658551001e-06,
+      "isolated_jerk_pct": 15.926811027886332,
+      "passed": false
+    },
+    "dot": {
+      "distance_H": 1.2917505614622062,
+      "speed": 0.34882622180296896,
+      "acceleration": 0.5332676600567898,
+      "jerk": 1.3064234256248541,
+      "rotation_step_degrees": 0.021534135690740253,
+      "isolated_rotation_deg": 5.242942110739168e-07,
+      "isolated_jerk_pct": 0.8130729025066058,
+      "passed": true
+    },
+    "bristle": {
+      "distance_H": 8.485509345141844,
+      "speed": 2.878234607292677,
+      "acceleration": 2.2726794904583336,
+      "jerk": 3.5800204603853394,
+      "rotation_step_degrees": 0.16153133763094704,
+      "isolated_rotation_deg": 0.00010144137321441149,
+      "isolated_jerk_pct": 0.7685262693865806,
+      "passed": true
+    },
+    "overload": {
+      "distance_H": 2.8836431742641246,
+      "speed": 0.5321751992116995,
+      "acceleration": 0.7316324128681616,
+      "jerk": 1.5492577406765915,
+      "rotation_step_degrees": 0.05910378334982585,
+      "isolated_rotation_deg": 1.221444931334692e-05,
+      "isolated_jerk_pct": 1.1058560844720415,
+      "passed": true
+    },
+    "hatch": {
+      "distance_H": 2.229487834620627,
+      "speed": 0.676789308481523,
+      "acceleration": 1.1843878223520952,
+      "jerk": 3.800416513935153,
+      "rotation_step_degrees": 0.05245700391266162,
+      "isolated_rotation_deg": 2.626545933808594e-05,
+      "isolated_jerk_pct": 9.045274642545865,
+      "passed": false
+    },
+    "wait": {
+      "distance_H": 0.4885225962132193,
+      "speed": 0.5175854427319595,
+      "acceleration": 0.8441211057432105,
+      "jerk": 2.0668112784693133,
+      "rotation_step_degrees": 0.012217486521184961,
+      "isolated_rotation_deg": 7.259555646489668e-06,
+      "isolated_jerk_pct": 1.1707636499044591,
+      "passed": true
+    },
+    "balloon": {
+      "distance_H": 1.3903927923411588,
+      "speed": 0.24464034790191455,
+      "acceleration": 0.35968154323473306,
+      "jerk": 0.8147381408003567,
+      "rotation_step_degrees": 0.004285688814018845,
+      "isolated_rotation_deg": 2.1858105345483672e-06,
+      "isolated_jerk_pct": 1.0390154493403405,
+      "passed": true
+    },
+    "science": {
+      "distance_H": 1.0888610994018917,
+      "speed": 0.15023471724400728,
+      "acceleration": 0.19331847111607003,
+      "jerk": 0.3817963188521491,
+      "rotation_step_degrees": 0.011251604727321186,
+      "isolated_rotation_deg": 2.8706176461966437e-06,
+      "isolated_jerk_pct": 0.5831231632623342,
+      "passed": true
+    },
+    "finale": {
+      "distance_H": 11.6628104443236,
+      "speed": 3.1029358824117836,
+      "acceleration": 4.262152947798395,
+      "jerk": 10.061644754870528,
+      "rotation_step_degrees": 0.6467831816766557,
+      "isolated_rotation_deg": 0.0003473080361882097,
+      "isolated_jerk_pct": 0.661449200127442,
+      "passed": true
+    }
+  },
+  "feet": {
+    "max_px": 48.8518028710182,
+    "samples": 7328,
+    "held": 7279,
+    "passed": false
+  },
+  "passed": false
+}

@@ -1,0 +1,46 @@
+{
+  "episode": "synthetic-example",
+  "frames": 60,
+  "fps": 30,
+  "beats": [
+    {
+      "id": "lift",
+      "range": [
+        12,
+        14
+      ],
+      "line": "Packet uthaaya",
+      "actor": "C033",
+      "move": "M049",
+      "proof": "The torn wrapper clears the road with the pinching hand.",
+      "camera": "Low three-quarter insert",
+      "before": "Wrapper on road",
+      "after": "Wrapper in hand",
+      "sound": "Paper crinkle at pinch",
+      "target": "wrapper5",
+      "owner": "C033.right",
+      "min_visible": 1,
+      "gap_mm": 2,
+      "penetration_mm": 1,
+      "foot_slide_mm": 2
+    },
+    {
+      "id": "queue",
+      "range": [
+        55,
+        56
+      ],
+      "line": "Bheed aayi",
+      "actor": "C033",
+      "move": "M001",
+      "proof": "Three customers arrive together.",
+      "camera": "Side-track queue",
+      "before": "One waiting",
+      "after": "Three customers visible",
+      "sound": "Footsteps grow",
+      "target": "C033",
+      "owner": "self",
+      "min_visible": 3
+    }
+  ]
+}

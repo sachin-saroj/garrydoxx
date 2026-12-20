@@ -1,0 +1,112 @@
+{
+  "episode": "pani-puri-99k",
+  "engine": "garrydoxx-js-webgl-1",
+  "units": "meters",
+  "assets": [
+    {
+      "id": "puri_hero",
+      "class": "A",
+      "name": "Sculpted Crispy Pani Puri (5-state)",
+      "source": "custom_module:modules/hero_food.js",
+      "license": "Original Studio",
+      "states": ["empty", "cracked", "filled", "waterFilled", "served"],
+      "geometry_features": ["displaced_blister_shell", "beveled_cracked_rim", "hollow_inner_cavity", "mashed_potato_chana", "translucent_spiced_water", "normal_roughness_maps"]
+    },
+    {
+      "id": "puri_cart",
+      "class": "A",
+      "name": "Nagpur Street Pani Puri Cart",
+      "source": "custom_module:modules/hero_cart.js",
+      "license": "Original Studio",
+      "dimensions_m": [1.82, 2.08, 0.96],
+      "structural_parts": ["welded_steel_chassis", "4x_spoked_rubber_tires", "hinged_cabinet_doors_handles", "beveled_stainless_countertop", "clear_glass_display_vitrine", "2x_steel_handis_with_rims", "transparent_puri_jar", "chutney_masala_katoris", "serving_ladle_grip", "stacked_steel_plates", "upi_qr_stand", "mounted_99k_board"]
+    },
+    {
+      "id": "sign_99k_board",
+      "class": "A",
+      "name": "Physical ₹99,000 Lifetime Pass Board",
+      "source": "custom_module:modules/hero_cart.js",
+      "license": "Original Studio",
+      "geometry_features": ["extruded_frame", "board_thickness_22mm", "steel_mounting_brackets_bolts", "printed_canvas_face"]
+    },
+    {
+      "id": "agreement_clipboard",
+      "class": "A",
+      "name": "Wooden Clipboard, Metal Clip & Fictional Agreement Sheet",
+      "source": "custom_module:modules/hero_props.js",
+      "license": "Original Studio"
+    },
+    {
+      "id": "pen_hero",
+      "class": "A",
+      "name": "Grip-Ready Ballpoint Pen (round/pinch handle)",
+      "source": "custom_module:modules/hero_props.js",
+      "license": "Original Studio"
+    },
+    {
+      "id": "lifetime_pass_card",
+      "class": "A",
+      "name": "Laminated Gold Lifetime Pani Puri Pass Card",
+      "source": "custom_module:modules/hero_props.js",
+      "license": "Original Studio"
+    },
+    {
+      "id": "smartphone_hero",
+      "class": "A",
+      "name": "Beveled Smartphone with Live Camera / UPI UI Screen",
+      "source": "custom_module:modules/hero_props.js",
+      "license": "Original Studio"
+    },
+    {
+      "id": "desk_calendar_board",
+      "class": "A",
+      "name": "Stall Calculation Board & Layered Desk Calendar (9 Years)",
+      "source": "custom_module:modules/hero_props.js",
+      "license": "Original Studio"
+    },
+    {
+      "id": "serving_plate_hero",
+      "class": "A",
+      "name": "Lathed Stainless Serving Plate with Beaded Rim",
+      "source": "custom_module:modules/hero_food.js",
+      "license": "Original Studio"
+    },
+    {
+      "id": "nagpur_storefronts",
+      "class": "B",
+      "name": "Distinct Nagpur Street Storefronts & Rolling Shutters",
+      "source": "custom_module:modules/nagpur_street.js",
+      "license": "Original Studio",
+      "texture_sets": ["medieval_blocks_02", "large_sandstone_blocks_01", "crepe_satin", "american_walnut_veneer"]
+    },
+    {
+      "id": "street_surfaces",
+      "class": "B",
+      "name": "Layered Paver Sidewalk, Curb & Asphalt Street",
+      "source": "custom_module:modules/nagpur_street.js",
+      "license": "Original Studio",
+      "texture_sets": ["asphalt_02", "red_sandstone_pavement"]
+    },
+    {
+      "id": "indian_vehicles",
+      "class": "B",
+      "name": "Detailed Scooter & Bajaj-Style Auto-Rickshaw",
+      "source": "custom_module:modules/nagpur_street.js",
+      "license": "Original Studio"
+    },
+    {
+      "id": "brass_pots_polyhaven",
+      "class": "B",
+      "name": "Brass Pot & Diya Counter Accents",
+      "source": "polyhaven:brass_vase_01.glb,brass_diya_lantern.glb",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "distant_skyline_blocks",
+      "class": "C",
+      "name": "Distant City Skyline Silhouettes",
+      "source": "kenney:city-kit/building-small-a..d.glb",
+      "license": "MIT / CC0"
+    }
+  ]
+}

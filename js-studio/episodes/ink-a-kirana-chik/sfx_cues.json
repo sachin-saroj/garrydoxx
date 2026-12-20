@@ -1,0 +1,19 @@
+{
+  "music": "sneaky_snitch.mp3",
+  "music_db": -15.5,
+  "sfx_db": -6.0,
+  "twist_drop": "4.6,5.2",
+  "sfx": [
+    { "sfx": "bazaar_chatter", "sec": 0.0, "dur": 10.0, "gain": 0.14, "pan": -0.2, "loop": true },
+    { "sfx": "wrapper_crinkle", "sec": 0.4, "gain": 0.72, "pan": -0.25 },
+    { "sfx": "counter_tap", "sec": 1.3, "gain": 0.68, "pan": 0.1 },
+    { "sfx": "sachet_drop", "sec": 1.9, "gain": 0.70, "pan": 0.0 },
+    { "sfx": "step_stone", "sec": 2.9, "gain": 0.45, "pan": -0.3 },
+    { "sfx": "card_slide", "sec": 5.1, "gain": 0.85, "pan": 0.15 },
+    { "sfx": "sub_drop", "sec": 5.3, "gain": 0.55, "pan": 0.0 },
+    { "sfx": "wrapper_crinkle", "sec": 6.9, "gain": 0.75, "pan": -0.2 },
+    { "sfx": "wooden_knock", "sec": 7.6, "gain": 0.72, "pan": 0.2 },
+    { "sfx": "wrapper_crinkle", "sec": 8.4, "gain": 0.75, "pan": -0.15 },
+    { "sfx": "bell_ting", "sec": 9.3, "gain": 0.68, "pan": 0.1 }
+  ]
+}

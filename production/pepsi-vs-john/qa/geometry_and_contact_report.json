@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "timing_source": "evaluated_engine_audit+cast_review",
+  "fps": 30,
+  "frames": 2248,
+  "source_audio_sha256": "0ca120bae922c335b938dd69c3f3a6af605fdf1e8412a2c3a83738626d49c8eb",
+  "cast_review": {
+    "frames": 2248,
+    "contacts": 799,
+    "challenge_runs": 14,
+    "max_px": 4.687428401686771e-13,
+    "max_mm": 6.5454309242405e-11,
+    "foot_mm": null,
+    "artistic": "REVIEW"
+  },
+  "grip_summary": [
+    {
+      "id": "john_can",
+      "lock_start_frame": 0,
+      "lock_end_frame": 134,
+      "samples_evaluated": 135,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 0.72,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "manager_can",
+      "lock_start_frame": 186,
+      "lock_end_frame": 263,
+      "samples_evaluated": 78,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 0.72,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "john_brochure",
+      "lock_start_frame": 355,
+      "lock_end_frame": 423,
+      "samples_evaluated": 69,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 1.18,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "john_page",
+      "lock_start_frame": 878,
+      "lock_end_frame": 956,
+      "samples_evaluated": 79,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 1.18,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "john_calc",
+      "lock_start_frame": 1064,
+      "lock_end_frame": 1088,
+      "samples_evaluated": 25,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 0.72,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "john_cheque",
+      "lock_start_frame": 1268,
+      "lock_end_frame": 1352,
+      "samples_evaluated": 85,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 1.18,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "john_cheque_give",
+      "lock_start_frame": 1396,
+      "lock_end_frame": 1432,
+      "samples_evaluated": 37,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 1.18,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "manager_cheque_recv",
+      "lock_start_frame": 1424,
+      "lock_end_frame": 1468,
+      "samples_evaluated": 45,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 1.18,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "manager_return",
+      "lock_start_frame": 1556,
+      "lock_end_frame": 1602,
+      "samples_evaluated": 47,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 1.18,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "john_dossier",
+      "lock_start_frame": 1728,
+      "lock_end_frame": 1778,
+      "samples_evaluated": 51,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 1.18,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "judge_file",
+      "lock_start_frame": 1888,
+      "lock_end_frame": 1945,
+      "samples_evaluated": 58,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 1.18,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "john_can_end",
+      "lock_start_frame": 2060,
+      "lock_end_frame": 2100,
+      "samples_evaluated": 41,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 0.72,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    },
+    {
+      "id": "john_folder",
+      "lock_start_frame": 2154,
+      "lock_end_frame": 2202,
+      "samples_evaluated": 49,
+      "all_locked": true,
+      "max_screen_error_px": 0.0,
+      "max_tip_gap_mm": 1.18,
+      "max_penetration_mm": 0.0,
+      "spatial_grip_evidence": {}
+    }
+  ]
+}

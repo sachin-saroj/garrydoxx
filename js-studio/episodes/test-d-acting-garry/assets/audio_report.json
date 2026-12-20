@@ -1,0 +1,66 @@
+{
+  "voice_source": "None",
+  "slice_start_s": 0.0,
+  "slice_end_s": null,
+  "speed_factor": 1.0,
+  "music": "sad_trio.mp3",
+  "sfx_count": 6,
+  "sfx_used": [
+    {
+      "id": "SFX002",
+      "name": "step_wood",
+      "sec": 0.3,
+      "gain": 0.55,
+      "pan": -0.4,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX002",
+      "name": "step_wood",
+      "sec": 0.75,
+      "gain": 0.55,
+      "pan": -0.3,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX011",
+      "name": "shoe_scuff",
+      "sec": 1.6,
+      "gain": 0.65,
+      "pan": -0.15,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX034",
+      "name": "ledger_slam",
+      "sec": 2.9,
+      "gain": 0.58,
+      "pan": 0.0,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX124",
+      "name": "pop_ui",
+      "sec": 5.3,
+      "gain": 0.62,
+      "pan": 0.4,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX132",
+      "name": "ceramic_clink",
+      "sec": 6.4,
+      "gain": 0.55,
+      "pan": 0.45,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    }
+  ],
+  "loudness": {
+    "integrated_lufs": -14.23,
+    "true_peak_dbtp": -1.74,
+    "lra": 2.2,
+    "duration_s": 8.0
+  },
+  "captions_json": null,
+  "sound_m4a": "js-studio\\episodes\\test-d-acting-garry\\assets\\sound.m4a"
+}

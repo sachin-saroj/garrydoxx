@@ -1,0 +1,2228 @@
+{
+  "version": "1.2",
+  "cast": [
+    {
+      "group": "Ghar & mohalla",
+      "items": [
+        {
+          "id": "C001",
+          "name": "Dadi storyteller",
+          "cue": "silver plait + shawl",
+          "status": "planned"
+        },
+        {
+          "id": "C002",
+          "name": "Nana chess player",
+          "cue": "rim glasses + waistcoat",
+          "status": "planned"
+        },
+        {
+          "id": "C003",
+          "name": "Working maa",
+          "cue": "cotton kurta + tote",
+          "status": "planned"
+        },
+        {
+          "id": "C004",
+          "name": "Papa home cook",
+          "cue": "rolled sleeves + apron",
+          "status": "planned"
+        },
+        {
+          "id": "C005",
+          "name": "College didi",
+          "cue": "high pony + denim sling",
+          "status": "planned"
+        },
+        {
+          "id": "C006",
+          "name": "School bhai",
+          "cue": "spiky fringe + shorts",
+          "status": "planned"
+        },
+        {
+          "id": "C007",
+          "name": "Toddler",
+          "cue": "soft curls + dungarees",
+          "status": "planned"
+        },
+        {
+          "id": "C008",
+          "name": "Retired neighbour",
+          "cue": "side part + cardigan",
+          "status": "planned"
+        },
+        {
+          "id": "C009",
+          "name": "Housing society secretary",
+          "cue": "moustache + file",
+          "status": "planned"
+        },
+        {
+          "id": "C010",
+          "name": "Weekend gardener",
+          "cue": "sun visor + gloves",
+          "status": "planned"
+        },
+        {
+          "id": "C011",
+          "name": "Newspaper reader",
+          "cue": "reading glasses + vest",
+          "status": "planned"
+        },
+        {
+          "id": "C012",
+          "name": "Visiting cousin",
+          "cue": "bob cut + travel bag",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "School & college",
+      "items": [
+        {
+          "id": "C013",
+          "name": "Primary schoolgirl",
+          "cue": "double braids + pinafore",
+          "status": "planned"
+        },
+        {
+          "id": "C014",
+          "name": "Primary schoolboy",
+          "cue": "cropped hair + backpack",
+          "status": "planned"
+        },
+        {
+          "id": "C015",
+          "name": "Class monitor",
+          "cue": "armband + badge",
+          "status": "planned"
+        },
+        {
+          "id": "C016",
+          "name": "Science teacher",
+          "cue": "lab coat + low bun",
+          "status": "planned"
+        },
+        {
+          "id": "C017",
+          "name": "Maths tutor",
+          "cue": "striped kurta + pen",
+          "status": "planned"
+        },
+        {
+          "id": "C018",
+          "name": "Principal",
+          "cue": "grey bob + blazer",
+          "status": "planned"
+        },
+        {
+          "id": "C019",
+          "name": "Librarian",
+          "cue": "chain glasses + stole",
+          "status": "planned"
+        },
+        {
+          "id": "C020",
+          "name": "Lab assistant",
+          "cue": "goggles + smock",
+          "status": "planned"
+        },
+        {
+          "id": "C021",
+          "name": "Hostel student",
+          "cue": "hoodie + duffel",
+          "status": "planned"
+        },
+        {
+          "id": "C022",
+          "name": "College debater",
+          "cue": "curly crop + lanyard",
+          "status": "planned"
+        },
+        {
+          "id": "C023",
+          "name": "Sports coach",
+          "cue": "tracksuit + whistle",
+          "status": "planned"
+        },
+        {
+          "id": "C024",
+          "name": "School bus attendant",
+          "cue": "braided bun + safety vest",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Kirana & bazaar",
+      "items": [
+        {
+          "id": "C025",
+          "name": "Kirana malik",
+          "cue": "side part + pencil behind ear",
+          "status": "planned"
+        },
+        {
+          "id": "C026",
+          "name": "Kirana assistant",
+          "cue": "rolled cuffs + towel",
+          "status": "planned"
+        },
+        {
+          "id": "C027",
+          "name": "Saree shop owner",
+          "cue": "printed sari + measuring tape",
+          "status": "planned"
+        },
+        {
+          "id": "C028",
+          "name": "Sabzi vendor",
+          "cue": "head cloth + basket",
+          "status": "planned"
+        },
+        {
+          "id": "C029",
+          "name": "Fruit seller",
+          "cue": "visor + striped shirt",
+          "status": "planned"
+        },
+        {
+          "id": "C030",
+          "name": "Flower vendor",
+          "cue": "flower braid + garlands",
+          "status": "planned"
+        },
+        {
+          "id": "C031",
+          "name": "Street bookseller",
+          "cue": "round glasses + satchel",
+          "status": "planned"
+        },
+        {
+          "id": "C032",
+          "name": "Bargaining customer",
+          "cue": "patterned dupatta + jhola",
+          "status": "planned"
+        },
+        {
+          "id": "C033",
+          "name": "Sachet collector",
+          "cue": "short curls + cloth pouch",
+          "status": "planned"
+        },
+        {
+          "id": "C034",
+          "name": "Wholesale buyer",
+          "cue": "waistcoat + ledger",
+          "status": "planned"
+        },
+        {
+          "id": "C035",
+          "name": "Weighing clerk",
+          "cue": "square specs + vest",
+          "status": "planned"
+        },
+        {
+          "id": "C036",
+          "name": "Bazaar porter",
+          "cue": "padded shoulder + scarf",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Food & hospitality",
+      "items": [
+        {
+          "id": "C037",
+          "name": "Chaiwala",
+          "cue": "tea stained apron + checked shirt",
+          "status": "planned"
+        },
+        {
+          "id": "C038",
+          "name": "Idli stall owner",
+          "cue": "cotton sari + steel ladle",
+          "status": "planned"
+        },
+        {
+          "id": "C039",
+          "name": "Dosa cook",
+          "cue": "chef cap + short sleeves",
+          "status": "planned"
+        },
+        {
+          "id": "C040",
+          "name": "Dhaba chef",
+          "cue": "beard + shoulder towel",
+          "status": "planned"
+        },
+        {
+          "id": "C041",
+          "name": "Tiffin carrier",
+          "cue": "white cap + tiffin frame",
+          "status": "planned"
+        },
+        {
+          "id": "C042",
+          "name": "Mithai maker",
+          "cue": "kurta + apron",
+          "status": "planned"
+        },
+        {
+          "id": "C043",
+          "name": "Bakery owner",
+          "cue": "head wrap + mitts",
+          "status": "planned"
+        },
+        {
+          "id": "C044",
+          "name": "Caf\u00e9 barista",
+          "cue": "bun + crossback apron",
+          "status": "planned"
+        },
+        {
+          "id": "C045",
+          "name": "Restaurant server",
+          "cue": "bow tie + waist apron",
+          "status": "planned"
+        },
+        {
+          "id": "C046",
+          "name": "Hotel receptionist",
+          "cue": "side fringe + blazer",
+          "status": "planned"
+        },
+        {
+          "id": "C047",
+          "name": "Wedding caterer",
+          "cue": "rolled turban + serving jacket",
+          "status": "planned"
+        },
+        {
+          "id": "C048",
+          "name": "Canteen cashier",
+          "cue": "short fringe + change pouch",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Transport & travel",
+      "items": [
+        {
+          "id": "C049",
+          "name": "Auto driver",
+          "cue": "khaki shirt + scarf",
+          "status": "planned"
+        },
+        {
+          "id": "C050",
+          "name": "Bus conductor",
+          "cue": "ticket sling + pencil",
+          "status": "planned"
+        },
+        {
+          "id": "C051",
+          "name": "City bus driver",
+          "cue": "epaulettes + heavy moustache",
+          "status": "planned"
+        },
+        {
+          "id": "C052",
+          "name": "Metro commuter",
+          "cue": "work bag + earbuds",
+          "status": "planned"
+        },
+        {
+          "id": "C053",
+          "name": "Cycle courier",
+          "cue": "helmet + compact pack",
+          "status": "planned"
+        },
+        {
+          "id": "C054",
+          "name": "Railway porter",
+          "cue": "number badge + head pad",
+          "status": "planned"
+        },
+        {
+          "id": "C055",
+          "name": "Train passenger",
+          "cue": "travel pillow + suitcase",
+          "status": "planned"
+        },
+        {
+          "id": "C056",
+          "name": "Platform vendor",
+          "cue": "tea urn + waist belt",
+          "status": "planned"
+        },
+        {
+          "id": "C057",
+          "name": "Taxi driver",
+          "cue": "flat cap + glasses",
+          "status": "planned"
+        },
+        {
+          "id": "C058",
+          "name": "Truck driver",
+          "cue": "long sleeves + beard",
+          "status": "planned"
+        },
+        {
+          "id": "C059",
+          "name": "Station master",
+          "cue": "peaked cap + watch",
+          "status": "planned"
+        },
+        {
+          "id": "C060",
+          "name": "Tourist guide",
+          "cue": "sun hat + guidebook",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Gaon & agriculture",
+      "items": [
+        {
+          "id": "C061",
+          "name": "Paddy farmer",
+          "cue": "rolled trousers + hand towel",
+          "status": "planned"
+        },
+        {
+          "id": "C062",
+          "name": "Cotton grower",
+          "cue": "sun wrap + cotton shirt",
+          "status": "planned"
+        },
+        {
+          "id": "C063",
+          "name": "Dairy farmer",
+          "cue": "braid + milk pail",
+          "status": "planned"
+        },
+        {
+          "id": "C064",
+          "name": "Farm worker",
+          "cue": "wide hat + field gloves",
+          "status": "planned"
+        },
+        {
+          "id": "C065",
+          "name": "Tractor driver",
+          "cue": "checked scarf + sturdy boots",
+          "status": "planned"
+        },
+        {
+          "id": "C066",
+          "name": "Fisherwoman",
+          "cue": "tied sari + fish basket",
+          "status": "planned"
+        },
+        {
+          "id": "C067",
+          "name": "Beekeeper",
+          "cue": "veil hood + gloves",
+          "status": "planned"
+        },
+        {
+          "id": "C068",
+          "name": "Village postmaster",
+          "cue": "sweater vest + stamp",
+          "status": "planned"
+        },
+        {
+          "id": "C069",
+          "name": "Panchayat member",
+          "cue": "cotton jacket + folder",
+          "status": "planned"
+        },
+        {
+          "id": "C070",
+          "name": "Rural teacher",
+          "cue": "long braid + books",
+          "status": "planned"
+        },
+        {
+          "id": "C071",
+          "name": "Pottery seller",
+          "cue": "sleeveless vest + clay pot",
+          "status": "planned"
+        },
+        {
+          "id": "C072",
+          "name": "Handloom weaver",
+          "cue": "thread spool + work shawl",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Office & business",
+      "items": [
+        {
+          "id": "C073",
+          "name": "Young founder",
+          "cue": "curly hair + rolled sleeves",
+          "status": "planned"
+        },
+        {
+          "id": "C074",
+          "name": "Factory owner",
+          "cue": "safari suit + spectacles",
+          "status": "planned"
+        },
+        {
+          "id": "C075",
+          "name": "Sales rep",
+          "cue": "sample case + open collar",
+          "status": "planned"
+        },
+        {
+          "id": "C076",
+          "name": "Bank manager",
+          "cue": "grey temples + tie",
+          "status": "planned"
+        },
+        {
+          "id": "C077",
+          "name": "Accountant",
+          "cue": "visor glasses + pen pouch",
+          "status": "planned"
+        },
+        {
+          "id": "C078",
+          "name": "Office intern",
+          "cue": "loose shirt + ID card",
+          "status": "planned"
+        },
+        {
+          "id": "C079",
+          "name": "HR lead",
+          "cue": "asymmetric bob + scarf",
+          "status": "planned"
+        },
+        {
+          "id": "C080",
+          "name": "Software developer",
+          "cue": "messy hair + hoodie",
+          "status": "planned"
+        },
+        {
+          "id": "C081",
+          "name": "Receptionist",
+          "cue": "high bun + formal jacket",
+          "status": "planned"
+        },
+        {
+          "id": "C082",
+          "name": "Courier coordinator",
+          "cue": "cap + clipboard",
+          "status": "planned"
+        },
+        {
+          "id": "C083",
+          "name": "Investor",
+          "cue": "round frames + linen jacket",
+          "status": "planned"
+        },
+        {
+          "id": "C084",
+          "name": "Customer support agent",
+          "cue": "headset + collared tee",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Health & science",
+      "items": [
+        {
+          "id": "C085",
+          "name": "Family doctor",
+          "cue": "stethoscope + kurta",
+          "status": "planned"
+        },
+        {
+          "id": "C086",
+          "name": "Staff nurse",
+          "cue": "tied hair + scrubs",
+          "status": "planned"
+        },
+        {
+          "id": "C087",
+          "name": "Pharmacist",
+          "cue": "white tunic + reading glasses",
+          "status": "planned"
+        },
+        {
+          "id": "C088",
+          "name": "Paramedic",
+          "cue": "reflective jacket + kit",
+          "status": "planned"
+        },
+        {
+          "id": "C089",
+          "name": "Dentist",
+          "cue": "face shield + mask",
+          "status": "planned"
+        },
+        {
+          "id": "C090",
+          "name": "Surgeon",
+          "cue": "surgical cap + gown",
+          "status": "planned"
+        },
+        {
+          "id": "C091",
+          "name": "Hospital patient",
+          "cue": "loose gown + slippers",
+          "status": "planned"
+        },
+        {
+          "id": "C092",
+          "name": "Hospital attendant",
+          "cue": "folded shawl + bag",
+          "status": "planned"
+        },
+        {
+          "id": "C093",
+          "name": "Lab scientist",
+          "cue": "lab goggles + curls",
+          "status": "planned"
+        },
+        {
+          "id": "C094",
+          "name": "Field researcher",
+          "cue": "field vest + notebook",
+          "status": "planned"
+        },
+        {
+          "id": "C095",
+          "name": "Astronomer",
+          "cue": "star scarf + telescope case",
+          "status": "planned"
+        },
+        {
+          "id": "C096",
+          "name": "Space traveller",
+          "cue": "pressure suit + open visor",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Trades & industry",
+      "items": [
+        {
+          "id": "C097",
+          "name": "Electrician",
+          "cue": "tool belt + gloves",
+          "status": "planned"
+        },
+        {
+          "id": "C098",
+          "name": "Plumber",
+          "cue": "overalls + pipe wrench",
+          "status": "planned"
+        },
+        {
+          "id": "C099",
+          "name": "Carpenter",
+          "cue": "canvas apron + pencil",
+          "status": "planned"
+        },
+        {
+          "id": "C100",
+          "name": "Cycle mechanic",
+          "cue": "cap + oil marks",
+          "status": "planned"
+        },
+        {
+          "id": "C101",
+          "name": "Tailor",
+          "cue": "fabric tape + spectacles",
+          "status": "planned"
+        },
+        {
+          "id": "C102",
+          "name": "Construction supervisor",
+          "cue": "hard hat + vest",
+          "status": "planned"
+        },
+        {
+          "id": "C103",
+          "name": "Factory operator",
+          "cue": "hair cover + uniform",
+          "status": "planned"
+        },
+        {
+          "id": "C104",
+          "name": "Packaging worker",
+          "cue": "gloves + sleeve covers",
+          "status": "planned"
+        },
+        {
+          "id": "C105",
+          "name": "Warehouse picker",
+          "cue": "utility vest + scanner",
+          "status": "planned"
+        },
+        {
+          "id": "C106",
+          "name": "Auto mechanic",
+          "cue": "bandana + coveralls",
+          "status": "planned"
+        },
+        {
+          "id": "C107",
+          "name": "Painter",
+          "cue": "paint flecks + bucket",
+          "status": "planned"
+        },
+        {
+          "id": "C108",
+          "name": "Repair technician",
+          "cue": "head torch + parts bag",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Public services",
+      "items": [
+        {
+          "id": "C109",
+          "name": "Traffic officer",
+          "cue": "white cap + gloves",
+          "status": "planned"
+        },
+        {
+          "id": "C110",
+          "name": "Constable",
+          "cue": "uniform + duty belt",
+          "status": "planned"
+        },
+        {
+          "id": "C111",
+          "name": "Firefighter",
+          "cue": "visor + turnout coat",
+          "status": "planned"
+        },
+        {
+          "id": "C112",
+          "name": "Postal carrier",
+          "cue": "satchel + brim cap",
+          "status": "planned"
+        },
+        {
+          "id": "C113",
+          "name": "Sanitation worker",
+          "cue": "reflective vest + broom",
+          "status": "planned"
+        },
+        {
+          "id": "C114",
+          "name": "Court clerk",
+          "cue": "files + half frames",
+          "status": "planned"
+        },
+        {
+          "id": "C115",
+          "name": "Lawyer",
+          "cue": "black coat + neck bands",
+          "status": "planned"
+        },
+        {
+          "id": "C116",
+          "name": "Judge",
+          "cue": "grey hair + robe",
+          "status": "planned"
+        },
+        {
+          "id": "C117",
+          "name": "Election officer",
+          "cue": "ID lanyard + register",
+          "status": "planned"
+        },
+        {
+          "id": "C118",
+          "name": "Municipal engineer",
+          "cue": "blueprints + hard hat",
+          "status": "planned"
+        },
+        {
+          "id": "C119",
+          "name": "Forest ranger",
+          "cue": "field hat + binoculars",
+          "status": "planned"
+        },
+        {
+          "id": "C120",
+          "name": "Rescue volunteer",
+          "cue": "orange vest + radio",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Media & sport",
+      "items": [
+        {
+          "id": "C121",
+          "name": "Field reporter",
+          "cue": "windswept bob + mic",
+          "status": "planned"
+        },
+        {
+          "id": "C122",
+          "name": "Camera operator",
+          "cue": "shoulder rig + headphones",
+          "status": "planned"
+        },
+        {
+          "id": "C123",
+          "name": "Photojournalist",
+          "cue": "camera strap + field vest",
+          "status": "planned"
+        },
+        {
+          "id": "C124",
+          "name": "Radio host",
+          "cue": "headphones + curls",
+          "status": "planned"
+        },
+        {
+          "id": "C125",
+          "name": "Film director",
+          "cue": "cap + storyboard",
+          "status": "planned"
+        },
+        {
+          "id": "C126",
+          "name": "Theatre actor",
+          "cue": "dramatic brows + stole",
+          "status": "planned"
+        },
+        {
+          "id": "C127",
+          "name": "Cricket batter",
+          "cue": "helmet + batting pads",
+          "status": "planned"
+        },
+        {
+          "id": "C128",
+          "name": "Wicket keeper",
+          "cue": "keeper gloves + knee pads",
+          "status": "planned"
+        },
+        {
+          "id": "C129",
+          "name": "Football player",
+          "cue": "jersey + long socks",
+          "status": "planned"
+        },
+        {
+          "id": "C130",
+          "name": "Kabaddi player",
+          "cue": "wrist tape + shorts",
+          "status": "planned"
+        },
+        {
+          "id": "C131",
+          "name": "Sprinter",
+          "cue": "race bib + spikes",
+          "status": "planned"
+        },
+        {
+          "id": "C132",
+          "name": "Street musician",
+          "cue": "instrument case + scarf",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "group": "Period & folklore",
+      "items": [
+        {
+          "id": "C133",
+          "name": "Ancient merchant",
+          "cue": "wrap coat + scales",
+          "status": "planned"
+        },
+        {
+          "id": "C134",
+          "name": "Royal adviser",
+          "cue": "embroidered sash + scroll",
+          "status": "planned"
+        },
+        {
+          "id": "C135",
+          "name": "Palace messenger",
+          "cue": "travel cloak + pouch",
+          "status": "planned"
+        },
+        {
+          "id": "C136",
+          "name": "Court poet",
+          "cue": "quill + draped shawl",
+          "status": "planned"
+        },
+        {
+          "id": "C137",
+          "name": "Queen",
+          "cue": "braided hair + diadem",
+          "status": "planned"
+        },
+        {
+          "id": "C138",
+          "name": "King",
+          "cue": "crown + layered robe",
+          "status": "planned"
+        },
+        {
+          "id": "C139",
+          "name": "Travelling scholar",
+          "cue": "cloth bundle + sandals",
+          "status": "planned"
+        },
+        {
+          "id": "C140",
+          "name": "Village storyteller",
+          "cue": "hand drum + bright scarf",
+          "status": "planned"
+        },
+        {
+          "id": "C141",
+          "name": "Silent film projectionist",
+          "cue": "vest + film reel",
+          "status": "planned"
+        },
+        {
+          "id": "C142",
+          "name": "1940s printer",
+          "cue": "ink apron + parted hair",
+          "status": "planned"
+        },
+        {
+          "id": "C143",
+          "name": "1970s shop clerk",
+          "cue": "wide collar + ledger",
+          "status": "planned"
+        },
+        {
+          "id": "C144",
+          "name": "1980s distributor",
+          "cue": "flared trousers + sample bag",
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "group": "Travel",
+      "items": [
+        {
+          "id": "M001",
+          "name": "Walk",
+          "cue": "Alternating planted steps",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M002",
+          "name": "Run",
+          "cue": "Forward lean and airborne stride",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M003",
+          "name": "Turn",
+          "cue": "Eyes lead a planted pivot",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M004",
+          "name": "Jump",
+          "cue": "Compress, rise, land and settle",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M005",
+          "name": "StepBack",
+          "cue": "Look back and shift support",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M006",
+          "name": "Sidestep",
+          "cue": "Transfer weight sideways",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M007",
+          "name": "ClimbStairs",
+          "cue": "Foot lands on each tread",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M008",
+          "name": "StopShort",
+          "cue": "Brake, overshoot and settle",
+          "status": "planned",
+          "requested": false
+        }
+      ]
+    },
+    {
+      "group": "Posture",
+      "items": [
+        {
+          "id": "M009",
+          "name": "Duck",
+          "cue": "Drop head below obstacle",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M010",
+          "name": "Kneel",
+          "cue": "One knee touches ground",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M011",
+          "name": "Sit",
+          "cue": "Seat takes weight",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M012",
+          "name": "Lean",
+          "cue": "Shift centre toward support",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M013",
+          "name": "StandUp",
+          "cue": "Rise from seat with forward lean",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M014",
+          "name": "Squat",
+          "cue": "Hips down with heels grounded",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M015",
+          "name": "BendDown",
+          "cue": "Hinge at hips and bend knees",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M016",
+          "name": "RiseFromKneel",
+          "cue": "Push through planted foot",
+          "status": "planned",
+          "requested": false
+        }
+      ]
+    },
+    {
+      "group": "Greetings",
+      "items": [
+        {
+          "id": "M017",
+          "name": "Wave",
+          "cue": "Open palm swings from wrist",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M018",
+          "name": "Salute",
+          "cue": "Hand reaches brow and returns",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M019",
+          "name": "Tiphat",
+          "cue": "Grip brim, tilt and release",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M020",
+          "name": "Namaste",
+          "cue": "Palms meet with slight bow",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M021",
+          "name": "Handshake",
+          "cue": "Two hands meet and separate",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M022",
+          "name": "Beckon",
+          "cue": "Curl palm toward body",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M023",
+          "name": "Bow",
+          "cue": "Torso dips and returns",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M024",
+          "name": "HighFive",
+          "cue": "Palms meet at shared target",
+          "status": "planned",
+          "requested": false
+        }
+      ]
+    },
+    {
+      "group": "Conversation",
+      "items": [
+        {
+          "id": "M025",
+          "name": "Talk",
+          "cue": "Phrase-timed mouth and gesture",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M026",
+          "name": "Nod",
+          "cue": "Head dips in agreement",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M027",
+          "name": "No",
+          "cue": "Head turns side to side",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M028",
+          "name": "Shrug",
+          "cue": "Shoulders lift, palms open",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M029",
+          "name": "Point",
+          "cue": "Eyes lead extended finger",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M030",
+          "name": "Thumb",
+          "cue": "Thumbs-up with wrist turn",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M031",
+          "name": "Explain",
+          "cue": "Alternate open palms toward subject",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M032",
+          "name": "Interrupt",
+          "cue": "Raise palm to stop speaker",
+          "status": "planned",
+          "requested": false
+        }
+      ]
+    },
+    {
+      "group": "Reactions",
+      "items": [
+        {
+          "id": "M033",
+          "name": "Flinch",
+          "cue": "Brief defensive twitch",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M034",
+          "name": "Gasp",
+          "cue": "Inhale, widen eyes, jaw drops",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M035",
+          "name": "Laugh",
+          "cue": "Shoulder pulses with face change",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M036",
+          "name": "Cheer",
+          "cue": "Celebratory arm pumps",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M037",
+          "name": "Armsup",
+          "cue": "Both arms rise and hold",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M038",
+          "name": "Fist",
+          "cue": "Close hand into a firm fist",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M039",
+          "name": "Recoil",
+          "cue": "Whole body shifts away and recovers",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M040",
+          "name": "DoubleTake",
+          "cue": "Look away then snap gaze back",
+          "status": "planned",
+          "requested": false
+        }
+      ]
+    },
+    {
+      "group": "Body language",
+      "items": [
+        {
+          "id": "M041",
+          "name": "Belly",
+          "cue": "Hold stomach and bend slightly",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M042",
+          "name": "Feel",
+          "cue": "Touch and inspect a surface",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M043",
+          "name": "Hips",
+          "cue": "Hands rest on hips",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M044",
+          "name": "Pocket",
+          "cue": "Hand slides into pocket",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M045",
+          "name": "FoldArms",
+          "cue": "Arms cross with correct depth",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M046",
+          "name": "ScratchHead",
+          "cue": "Fingertips reach scalp",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M047",
+          "name": "WipeSweat",
+          "cue": "Wrist sweeps across brow",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M048",
+          "name": "Facepalm",
+          "cue": "Palm meets forehead",
+          "status": "planned",
+          "requested": false
+        }
+      ]
+    },
+    {
+      "group": "Prop handling",
+      "items": [
+        {
+          "id": "M049",
+          "name": "PickUp",
+          "cue": "Pinch or grip then lift",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M050",
+          "name": "PutDown",
+          "cue": "Release only on support",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M051",
+          "name": "Give",
+          "cue": "Hold until recipient takes load",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M052",
+          "name": "Receive",
+          "cue": "Grip before sender releases",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M053",
+          "name": "Push",
+          "cue": "Brace and extend into load",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M054",
+          "name": "Pull",
+          "cue": "Lean back against resistance",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M055",
+          "name": "Catch",
+          "cue": "Absorb incoming momentum",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M056",
+          "name": "Throw",
+          "cue": "Release into an arc",
+          "status": "planned",
+          "requested": false
+        }
+      ]
+    },
+    {
+      "group": "Work & shop",
+      "items": [
+        {
+          "id": "M057",
+          "name": "Hammer",
+          "cue": "Tap a workpiece with a tool",
+          "status": "planned",
+          "requested": true
+        },
+        {
+          "id": "M058",
+          "name": "CountPackets",
+          "cue": "Touch each visible wrapper once",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M059",
+          "name": "SlideBack",
+          "cue": "Return rejected item along counter",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M060",
+          "name": "Sort",
+          "cue": "Separate goods into groups",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M061",
+          "name": "Weigh",
+          "cue": "Place on scale and wait",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M062",
+          "name": "PackBag",
+          "cue": "Insert objects through bag opening",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M063",
+          "name": "ScanItem",
+          "cue": "Present barcode to scanner",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M064",
+          "name": "PayCash",
+          "cue": "Transfer notes with no duplicates",
+          "status": "planned",
+          "requested": false
+        }
+      ]
+    },
+    {
+      "group": "Daily life",
+      "items": [
+        {
+          "id": "M065",
+          "name": "Drink",
+          "cue": "Rim meets lip and tilts",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M066",
+          "name": "Eat",
+          "cue": "Bring bite to mouth",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M067",
+          "name": "Read",
+          "cue": "Eyes scan lines of text",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M068",
+          "name": "Write",
+          "cue": "Pen tip stays on paper",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M069",
+          "name": "PhoneCall",
+          "cue": "Phone meets ear",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M070",
+          "name": "CarryBox",
+          "cue": "Both hands support weight",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M071",
+          "name": "OpenDoor",
+          "cue": "Turn handle and follow hinge",
+          "status": "planned",
+          "requested": false
+        },
+        {
+          "id": "M072",
+          "name": "Cycle",
+          "cue": "Feet follow pedals and hands hold bar",
+          "status": "planned",
+          "requested": false
+        }
+      ]
+    }
+  ],
+  "stage": "design only",
+  "catalogue": {
+    "mascot": {
+      "label": "Garry",
+      "status": "planned",
+      "names": [
+        "Garry"
+      ]
+    },
+    "expressions": {
+      "label": "Faces",
+      "status": "planned",
+      "names": [
+        "Happy",
+        "Confused",
+        "Suspicious",
+        "Disgusted",
+        "Shocked",
+        "Terrified",
+        "Embarrassed",
+        "Proud",
+        "Arrogant",
+        "Evil smile",
+        "Fake smile",
+        "Nervous laugh",
+        "Crying",
+        "Laughing tears",
+        "Exhausted",
+        "Realisation",
+        "Disappointed",
+        "Deadpan",
+        "Angry",
+        "Thinking",
+        "Neutral",
+        "Curious",
+        "Delighted",
+        "Relieved",
+        "Hopeful",
+        "Anxious",
+        "Puzzled",
+        "Jealous",
+        "Admiring",
+        "Bored",
+        "Drowsy",
+        "Determined",
+        "Focussed",
+        "Startled",
+        "Surprised",
+        "Panicked",
+        "Grateful",
+        "Apologetic",
+        "Frustrated",
+        "Smug",
+        "Playful",
+        "Grieving",
+        "Worried",
+        "Incredulous",
+        "Awestruck",
+        "Shy",
+        "Impatient",
+        "Regretful",
+        "Triumphant",
+        "Concerned"
+      ]
+    },
+    "hands": {
+      "label": "Hand poses",
+      "status": "planned",
+      "names": [
+        "Relaxed",
+        "Open palm",
+        "Pinch",
+        "Wide pinch",
+        "Cylinder grip",
+        "Phone grip",
+        "Handle grip",
+        "Pencil grip",
+        "Two hand support",
+        "Point",
+        "Fist",
+        "Thumbs up",
+        "Thumbs down",
+        "Wave",
+        "Salute",
+        "Flat rest",
+        "Catch cup",
+        "Throw release",
+        "Knuckle rest",
+        "Hook carry",
+        "Palm offer",
+        "Namaste",
+        "Push brace",
+        "Pull grip",
+        "Soft touch"
+      ]
+    },
+    "hair": {
+      "label": "Hair",
+      "status": "planned",
+      "names": [
+        "Bald",
+        "Buzz",
+        "Crew cut",
+        "Flat top",
+        "Side part",
+        "Centre part",
+        "High fade",
+        "Curly crop",
+        "Loose curls",
+        "Fringe",
+        "Quiff",
+        "Slick back",
+        "Spikes",
+        "Receding",
+        "Silver temples",
+        "Low bun",
+        "High bun",
+        "Messy bun",
+        "Short bob",
+        "Long bob",
+        "Pixie",
+        "Layered waves",
+        "Long straight",
+        "Short coils",
+        "Low pony",
+        "High pony",
+        "Side pony",
+        "Twin tails",
+        "Single braid",
+        "Twin braids",
+        "Fishtail braid",
+        "Braided bun",
+        "Flower braid",
+        "Top knot",
+        "Shoulder curls"
+      ]
+    },
+    "costumes": {
+      "label": "Wardrobe",
+      "status": "planned",
+      "names": [
+        "School uniform",
+        "College casual",
+        "Office sari",
+        "Kurta pajama",
+        "Salwar suit",
+        "Denim jacket",
+        "Track suit",
+        "Cricket whites",
+        "Football kit",
+        "Kabaddi kit",
+        "Lab coat",
+        "Scrubs",
+        "Patient gown",
+        "Chef whites",
+        "Chai apron",
+        "Vendor kurta",
+        "Dhoti shirt",
+        "Mechanic coverall",
+        "Reflective vest",
+        "Factory uniform",
+        "Delivery jacket",
+        "Postal uniform",
+        "Conductor uniform",
+        "Auto khaki",
+        "Safari suit",
+        "Business suit",
+        "Blazer",
+        "Cardigan",
+        "Winter shawl",
+        "Monsoon coat",
+        "Workshop apron",
+        "News vest",
+        "Stage costume",
+        "Regal robes",
+        "Merchant wrap",
+        "Court dress",
+        "Travel cloak",
+        "Field vest",
+        "Space suit",
+        "Fire coat",
+        "Forest uniform",
+        "Lawyer bands",
+        "Judge robe",
+        "Waiter vest",
+        "Caf\u00e9 apron",
+        "Retail polo",
+        "Construction vest",
+        "School teacher suit",
+        "Field research gear",
+        "Weaver cotton",
+        "Formal waistcoat",
+        "Wedding sherwani",
+        "Festival lehenga",
+        "Handloom sari",
+        "1980s distributor",
+        "1970s shop clerk",
+        "1940s printer",
+        "Home wear",
+        "Beach casual",
+        "Trekking gear"
+      ]
+    },
+    "locations": {
+      "label": "Sets",
+      "status": "planned",
+      "names": [
+        "Kitchen",
+        "Bedroom",
+        "Living room",
+        "Balcony",
+        "Kirana",
+        "Bazaar",
+        "Supermarket",
+        "Mall",
+        "Classroom",
+        "School ground",
+        "College",
+        "Laboratory",
+        "Hospital",
+        "Clinic",
+        "Operating room",
+        "Railway station",
+        "Bus stop",
+        "Airport",
+        "Office",
+        "Bank",
+        "Factory",
+        "Warehouse",
+        "Indian street",
+        "Village",
+        "Highway",
+        "Park",
+        "Palace",
+        "Ancient market",
+        "Historical town",
+        "Space station",
+        "Underwater",
+        "Courtroom"
+      ]
+    },
+    "lights": {
+      "label": "Light",
+      "status": "planned",
+      "names": [
+        "Morning",
+        "Midday",
+        "Golden hour",
+        "Overcast",
+        "Night street",
+        "Indoor warm",
+        "Hospital",
+        "Industrial",
+        "Historical",
+        "Dramatic"
+      ]
+    },
+    "camera": {
+      "label": "Shots",
+      "status": "planned",
+      "names": [
+        "Extreme close up",
+        "Close up",
+        "Medium close up",
+        "Medium",
+        "Full",
+        "Wide",
+        "Extreme wide",
+        "Ground level",
+        "Over shoulder",
+        "POV",
+        "Top down",
+        "Low angle",
+        "High angle",
+        "Tracking",
+        "Orbit",
+        "Crane",
+        "Dolly zoom",
+        "Whip pan",
+        "Rack focus",
+        "Insert"
+      ]
+    },
+    "effects": {
+      "label": "Effects",
+      "status": "planned",
+      "names": [
+        "Dust",
+        "Smoke",
+        "Steam",
+        "Rain",
+        "Sparks",
+        "Water splash",
+        "Speed lines",
+        "Sweat drops",
+        "Tears",
+        "Impact ring",
+        "Motion trails",
+        "Falling papers",
+        "Light rays",
+        "Leaf fall",
+        "Financial chart",
+        "Scientific cutaway",
+        "Fog",
+        "Bloom",
+        "Vignette",
+        "Motion blur",
+        "Contact shadow",
+        "Depth of field",
+        "AO",
+        "Colour grading",
+        "Wind ripple",
+        "Water rings",
+        "Condensation",
+        "Soap bubbles",
+        "Cloud drift",
+        "Glint",
+        "Reflection",
+        "Sun flare",
+        "Footprints",
+        "Skid dust",
+        "Confetti",
+        "Ink emphasis",
+        "Heat haze",
+        "Diagram reveal",
+        "Time lapse",
+        "Focus highlight"
+      ]
+    },
+    "crowd": {
+      "label": "Crowd",
+      "status": "planned",
+      "names": [
+        "Browse",
+        "Shop",
+        "Restock",
+        "Queue",
+        "Join queue",
+        "Leave queue",
+        "Converse",
+        "Look over",
+        "Recoil",
+        "Cheer",
+        "Clap",
+        "Pass by",
+        "Cross street",
+        "Enter shop",
+        "Exit shop",
+        "Cycle past",
+        "Carry bags",
+        "Pay",
+        "Receive goods",
+        "Read sign",
+        "Wait seated",
+        "Check phone",
+        "Call vendor",
+        "Load crate",
+        "Make way"
+      ]
+    }
+  },
+  "packs": {
+    "props": {
+      "status": "planned quotas",
+      "allocation": {
+        "furniture": 25,
+        "transport": 25,
+        "kitchen": 25,
+        "packaging": 25,
+        "retail": 25,
+        "documents": 25,
+        "electronics": 25,
+        "workshop": 25,
+        "medical": 25,
+        "education": 25,
+        "period decor": 25,
+        "street furniture": 25
+      }
+    },
+    "materials": {
+      "status": "planned quotas",
+      "allocation": {
+        "timber": 15,
+        "masonry": 15,
+        "metal": 15,
+        "glass": 15,
+        "plastic": 15,
+        "fabric": 15,
+        "road": 15,
+        "vegetation": 15,
+        "paper": 15,
+        "ceramics": 15
+      }
+    },
+    "sfx": {
+      "status": "planned quotas",
+      "allocation": {
+        "steps": 15,
+        "cloth": 15,
+        "paper": 15,
+        "shop": 15,
+        "street": 15,
+        "crowd": 15,
+        "doors": 15,
+        "transport": 15,
+        "impacts": 15,
+        "weather": 15
+      }
+    }
+  },
+  "specs": [
+    {
+      "name": "Scope",
+      "title": "Library targets and ownership",
+      "intro": "Counts are planned minimums. Only tested assets with stable IDs and usage rights can be marked approved.",
+      "rows": [
+        [
+          "Library",
+          "Target",
+          "Planned coverage"
+        ],
+        [
+          "cast",
+          144,
+          "Indian role briefs C001\u2013C144"
+        ],
+        [
+          "moves",
+          72,
+          "Action briefs M001\u2013M072"
+        ],
+        [
+          "mascot",
+          1,
+          "Separate Garry capybara rig"
+        ],
+        [
+          "expressions",
+          50,
+          "Named presets in catalogue and JSON"
+        ],
+        [
+          "hands",
+          25,
+          "Named presets in catalogue and JSON"
+        ],
+        [
+          "hair",
+          35,
+          "Named presets in catalogue and JSON"
+        ],
+        [
+          "costumes",
+          60,
+          "Named presets in catalogue and JSON"
+        ],
+        [
+          "locations",
+          30,
+          "Named presets in catalogue and JSON"
+        ],
+        [
+          "props",
+          300,
+          "furniture \u00d7 25, transport \u00d7 25, kitchen \u00d7 25, packaging \u00d7 25, retail \u00d7 25, documents \u00d7 25, electronics \u00d7 25, workshop \u00d7 25, medical \u00d7 25, education \u00d7 25, period decor \u00d7 25, street furniture \u00d7 25"
+        ],
+        [
+          "materials",
+          150,
+          "timber \u00d7 15, masonry \u00d7 15, metal \u00d7 15, glass \u00d7 15, plastic \u00d7 15, fabric \u00d7 15, road \u00d7 15, vegetation \u00d7 15, paper \u00d7 15, ceramics \u00d7 15"
+        ],
+        [
+          "lights",
+          10,
+          "Named presets in catalogue and JSON"
+        ],
+        [
+          "camera",
+          20,
+          "Named presets in catalogue and JSON"
+        ],
+        [
+          "effects",
+          40,
+          "Named presets in catalogue and JSON"
+        ],
+        [
+          "sfx",
+          150,
+          "steps \u00d7 15, cloth \u00d7 15, paper \u00d7 15, shop \u00d7 15, street \u00d7 15, crowd \u00d7 15, doors \u00d7 15, transport \u00d7 15, impacts \u00d7 15, weather \u00d7 15"
+        ],
+        [
+          "crowd",
+          25,
+          "Named presets in catalogue and JSON"
+        ]
+      ],
+      "note": "A costume swap, mirrored action or intensity setting does not count as another identity, motion or expression. Allocate unique assets within each pack after look approval."
+    },
+    {
+      "name": "Performance",
+      "title": "Performance",
+      "intro": "Searchable planning index. Suitability depends on the cast, era, physical targets and camera.",
+      "rows": [
+        [
+          "Type",
+          "Planned presets"
+        ],
+        [
+          "expressions",
+          "Happy, Confused, Suspicious, Disgusted, Shocked, Terrified, Embarrassed, Proud, Arrogant, Evil smile, Fake smile, Nervous laugh, Crying, Laughing tears, Exhausted, Realisation, Disappointed, Deadpan, Angry, Thinking, Neutral, Curious, Delighted, Relieved, Hopeful, Anxious, Puzzled, Jealous, Admiring, Bored, Drowsy, Determined, Focussed, Startled, Surprised, Panicked, Grateful, Apologetic, Frustrated, Smug, Playful, Grieving, Worried, Incredulous, Awestruck, Shy, Impatient, Regretful, Triumphant, Concerned"
+        ],
+        [
+          "hands",
+          "Relaxed, Open palm, Pinch, Wide pinch, Cylinder grip, Phone grip, Handle grip, Pencil grip, Two hand support, Point, Fist, Thumbs up, Thumbs down, Wave, Salute, Flat rest, Catch cup, Throw release, Knuckle rest, Hook carry, Palm offer, Namaste, Push brace, Pull grip, Soft touch"
+        ],
+        [
+          "hair",
+          "Bald, Buzz, Crew cut, Flat top, Side part, Centre part, High fade, Curly crop, Loose curls, Fringe, Quiff, Slick back, Spikes, Receding, Silver temples, Low bun, High bun, Messy bun, Short bob, Long bob, Pixie, Layered waves, Long straight, Short coils, Low pony, High pony, Side pony, Twin tails, Single braid, Twin braids, Fishtail braid, Braided bun, Flower braid, Top knot, Shoulder curls"
+        ],
+        [
+          "costumes",
+          "School uniform, College casual, Office sari, Kurta pajama, Salwar suit, Denim jacket, Track suit, Cricket whites, Football kit, Kabaddi kit, Lab coat, Scrubs, Patient gown, Chef whites, Chai apron, Vendor kurta, Dhoti shirt, Mechanic coverall, Reflective vest, Factory uniform, Delivery jacket, Postal uniform, Conductor uniform, Auto khaki, Safari suit, Business suit, Blazer, Cardigan, Winter shawl, Monsoon coat, Workshop apron, News vest, Stage costume, Regal robes, Merchant wrap, Court dress, Travel cloak, Field vest, Space suit, Fire coat, Forest uniform, Lawyer bands, Judge robe, Waiter vest, Caf\u00e9 apron, Retail polo, Construction vest, School teacher suit, Field research gear, Weaver cotton, Formal waistcoat, Wedding sherwani, Festival lehenga, Handloom sari, 1980s distributor, 1970s shop clerk, 1940s printer, Home wear, Beach casual, Trekking gear"
+        ]
+      ],
+      "note": "Each preset needs a thumbnail or playback proof, compatibility list, version, limitations and approval before reuse."
+    },
+    {
+      "name": "World presets",
+      "title": "World presets",
+      "intro": "Searchable planning index. Suitability depends on the cast, era, physical targets and camera.",
+      "rows": [
+        [
+          "Type",
+          "Planned presets"
+        ],
+        [
+          "locations",
+          "Kitchen, Bedroom, Living room, Balcony, Kirana, Bazaar, Supermarket, Mall, Classroom, School ground, College, Laboratory, Hospital, Clinic, Operating room, Railway station, Bus stop, Airport, Office, Bank, Factory, Warehouse, Indian street, Village, Highway, Park, Palace, Ancient market, Historical town, Space station, Underwater, Courtroom"
+        ],
+        [
+          "lights",
+          "Morning, Midday, Golden hour, Overcast, Night street, Indoor warm, Hospital, Industrial, Historical, Dramatic"
+        ],
+        [
+          "camera",
+          "Extreme close up, Close up, Medium close up, Medium, Full, Wide, Extreme wide, Ground level, Over shoulder, POV, Top down, Low angle, High angle, Tracking, Orbit, Crane, Dolly zoom, Whip pan, Rack focus, Insert"
+        ],
+        [
+          "effects",
+          "Dust, Smoke, Steam, Rain, Sparks, Water splash, Speed lines, Sweat drops, Tears, Impact ring, Motion trails, Falling papers, Light rays, Leaf fall, Financial chart, Scientific cutaway, Fog, Bloom, Vignette, Motion blur, Contact shadow, Depth of field, AO, Colour grading, Wind ripple, Water rings, Condensation, Soap bubbles, Cloud drift, Glint, Reflection, Sun flare, Footprints, Skid dust, Confetti, Ink emphasis, Heat haze, Diagram reveal, Time lapse, Focus highlight"
+        ],
+        [
+          "crowd",
+          "Browse, Shop, Restock, Queue, Join queue, Leave queue, Converse, Look over, Recoil, Cheer, Clap, Pass by, Cross street, Enter shop, Exit shop, Cycle past, Carry bags, Pay, Receive goods, Read sign, Wait seated, Check phone, Call vendor, Load crate, Make way"
+        ]
+      ],
+      "note": "Each preset needs a thumbnail or playback proof, compatibility list, version, limitations and approval before reuse."
+    },
+    {
+      "name": "Blending",
+      "title": "Performance, blending and voice",
+      "intro": "Test Walk \u2192 StopShort \u2192 BendDown \u2192 PickUp \u2192 StandUp \u2192 Turn \u2192 Run, then interrupt a carry mid-walk.",
+      "rows": [
+        [
+          "Layer",
+          "Implementation contract",
+          "Acceptance"
+        ],
+        [
+          "Base",
+          "Root owns displacement. Sync steps by support foot, blend hips and legs through compatible entry and exit poses.",
+          "Foot stays planted through transition. No speed or direction jump."
+        ],
+        [
+          "Upper body",
+          "Mask torso, arm, hand, gaze and face independently. Resolve contact before free gestures. Preserve held props during speech.",
+          "Walk, look aside and talk while carrying without sliding or duplicates."
+        ],
+        [
+          "Interruptions",
+          "Queue safe exits. During grip transfer hold the current owner until new contact is valid. Abort with a controlled recovery.",
+          "Scrub before and after interruption. Restore state from saved timeline."
+        ],
+        [
+          "Faces",
+          "Author brows, pupils, eyelids, mouth, jaw and secondary accents with subtle, normal and strong weights. Use anticipation, peak and settle.",
+          "Test across hair, glasses and side views. Preserve recognisable Garry."
+        ],
+        [
+          "Voice",
+          "Map each line to narrator, speaker or listener. Align Hindi and Hinglish syllables, vowel shapes, lip closures, breaths and pauses on the original track.",
+          "Only visible speakers articulate. Listeners react with gaze and delayed expressions. Manually inspect close-up cues."
+        ],
+        [
+          "Hands",
+          "Declare grip axis, support surface, object size and grip sockets. Author pose-specific wrist limits and elbow poles.",
+          "Held range passes every frame including transitions. Compare camera silhouette and geometry."
+        ]
+      ],
+      "note": "If a move conflicts with a locked limb, choose another hand or reschedule. Never drop a held object silently."
+    },
+    {
+      "name": "Continuity",
+      "title": "Assets, scene memory and rights",
+      "intro": "Every episode pins a versioned manifest. Check snapshots on both sides of each cut.",
+      "rows": [
+        [
+          "Record",
+          "Required fields or review"
+        ],
+        [
+          "Asset",
+          "Stable ID, author, source URL or local origin, licence and proof, commercial scope, attribution, allowed changes, modifications, version, hash, preview and compatible actions. Block missing or incompatible rights."
+        ],
+        [
+          "Environment",
+          "Region, era, layout, travel paths, scale, entrances, materials, wear, light direction and crowd zones. Check wide and insert in clay and final lighting."
+        ],
+        [
+          "Interactive prop",
+          "Dimensions, mass cue, pivot, collision proxy, grip points, support, labels, allowed actions and state changes. Check ownership and conservation of quantity."
+        ],
+        [
+          "Cast memory",
+          "Character ID, height, age band, costume, hair, emotion, gaze, posture, role and previous episode use. Preserve recurring identity. Flag recent accidental repeats."
+        ],
+        [
+          "Shot memory",
+          "Time, actor transforms, prop ID and owner, count and condition, set state, daylight, screen direction, camera axis, sound tail and deliberate changes."
+        ],
+        [
+          "Effects",
+          "Event, start, peak, fade, occlusion, depth and seed. Verify readability and timing. Scientific cutaways and financial charts require source review."
+        ],
+        [
+          "Audio",
+          "Original VO hash, speaker map, cue sheet, cleared sound ID, attribution, surface, sync frame and mix settings. Check the decoded master."
+        ]
+      ],
+      "note": "Save manifest with the project and its render. Do not redistribute third-party or reference assets without clearance."
+    },
+    {
+      "name": "Recovery",
+      "title": "Guardrails and recovery",
+      "intro": "Test failures deliberately. A check must reject the broken fixture and accept its corrected counterpart before we rely on it.",
+      "rows": [
+        [
+          "Failure",
+          "Repair and evidence"
+        ],
+        [
+          "Lost grip or wrong owner",
+          "Stop at first invalid frame, fix sockets or timing, resample entire hold and adjacent transitions. Reject even a one-frame deliberate slip."
+        ],
+        [
+          "Crop or camera pumping",
+          "Check screen bounds and projected turn. Restage, reframe and replay the full shot with captions."
+        ],
+        [
+          "Missing pickup or crowd",
+          "Verify required event, visible object and distinct participating actors. Review muted playback. A moving camera cannot satisfy an action."
+        ],
+        [
+          "Timing mismatch",
+          "Compare cue with actual visible result. Change the action timing, preserve voice. Review before and after."
+        ],
+        [
+          "Empty or repeated set",
+          "Inspect geometry, depth, context and cast reuse. Add motivated activity and check action visibility again."
+        ],
+        [
+          "Missing asset or memory pressure",
+          "Preflight dependencies and licences. Log GPU renderer, VRAM if available, peak RAM, render time, texture sizes and cache. Profile lower LOD, batching, shadow or effect settings. Review visual differences."
+        ],
+        [
+          "Crash or partial frames",
+          "Write temporary frames, validate before promotion. Retry transient failures twice then stop and log. Resume from last verified checkpoint with matching manifest and seed. Rebuild stale ranges and verify boundary frames."
+        ],
+        [
+          "Final QA failed",
+          "Keep candidate in review or rejected. No promotion until required checks pass on the exact encoded hash. Record evidence, first bad frame, cause, fix and retest."
+        ]
+      ],
+      "note": "No live downloads, workspace rewrites, publication or Git push during preparation. Report unavailable measurements explicitly."
+    },
+    {
+      "name": "Adoption",
+      "title": "Skill structure and adoption plan",
+      "intro": "The proposed master SKILL.md will route tasks to direction, characters, environments, engine, audio, templates, references, benchmarks, tests, quality and production memory.",
+      "rows": [
+        [
+          "Stage",
+          "Required output"
+        ],
+        [
+          "01\u201302",
+          "Read js-studio/WORKFLOW.md. Verify approved pilot and local runtime."
+        ],
+        [
+          "03\u201305",
+          "Independent JS foundation, deterministic render, cast designer and 6 \u00d7 8 compatible action sample. Test grip, facial timing, gait and interruption."
+        ],
+        [
+          "06\u201309",
+          "Market, lighting, camera, crowd, effects and sound. Check clean rendering on target hardware including preview and final profiles."
+        ],
+        [
+          "10",
+          "Negative tests for motion, logic, frame boundaries, asset failures and delivery. Verify a known failing clip still fails."
+        ],
+        [
+          "11",
+          "Two 6s proofs, same original cues. Review against #25 and supplied references. Compare identical blocking if choosing a renderer."
+        ],
+        [
+          "12",
+          "Only after review expand approved assets. Verify another story, location and grip. Record actual approved counts separately."
+        ],
+        [
+          "13",
+          "Verify JS discovery and onboarding. Never auto-switch on error. Check the repo workflow before changing engine selection."
+        ],
+        [
+          "Recovery",
+          "Keep the active JS renderer. Stop on unresolved errors. Switching requires explicit user direction."
+        ]
+      ],
+      "note": "This is a preparation checklist. Production assets, engine, skill installation and runtime tests are pending."
+    }
+  ],
+  "targets": {
+    "cast": 144,
+    "moves": 72,
+    "mascot": 1,
+    "expressions": 50,
+    "hands": 25,
+    "hair": 35,
+    "costumes": 60,
+    "locations": 30,
+    "props": 300,
+    "materials": 150,
+    "lights": 10,
+    "camera": 20,
+    "effects": 40,
+    "sfx": 150,
+    "crowd": 25
+  }
+}

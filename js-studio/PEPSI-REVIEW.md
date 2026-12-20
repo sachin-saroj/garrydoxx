@@ -1,0 +1,9 @@
+# Pepsi vs John — first 2248-frame checkpoint review
+Read this for pepsi-vs-john before the next full run. This describes the first trace at 00:59 on 20 December. Later attempts require fresh review. Keep the original sound and existing work. Use PERFORMANCE.md. No upload approval.
+
+* S01 / 77 and S15 / 2084. The jet exits the right edge. Stage a readable full aircraft in a lit hangar with a runway or set depth. Track its complete geometry. In the first render john_can had no travel. Have John lift it for the scale comparison and look across to the jet.
+* S02 / 243. John disappears from inspection at 195 while half his face remains visible. Reblock the two-shot or cut to an intentional manager close-up. S03 must still track the manager while he is visible. Check S09 from 1256, S11 and S12 similarly. First trace had 623 actor-coverage warnings. Never remove a face from targets to repair an unsafe crop.
+* S04 / 561, S06 / 949 and S07 / 1092. Keep the page movement. Show the TV, cut-in on the fine print and calculator key contact, then reaction. Give home and reception distinct period sets and lighting. S05 show recognizable rewards, not tiny shapes on display blocks.
+* S08 / 1182. Bars hide the jet. Show the cash and the plane together from an unobstructed angle. S09 and S11 show ownership changes at the cheque. The first trace had manager_return locked only from 1556 to 1581. Check through 1602 in the revision. Never falsify closure or drop the finger check.
+* S13 / 1821, S14 / 1949. Give the court scale, furniture, a raised bench and witnesses. The verdict text was clipped at both edges. Show the judge acting on a physical file with a legible short result. S16 / 2183 move the caption clear of the shelf and finish with a visible folder action.
+* First attempt failed Finger gap 0. Approach and release must be animated outside the locked schedule. Recheck all 16 fresh checkpoints and opening through final frame before claiming success.

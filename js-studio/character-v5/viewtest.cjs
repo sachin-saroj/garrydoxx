@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),fs=require('fs')
+;(async()=>{let b=await chromium.launch({channel:'chrome'})
+try{const p=await b.newPage();p.on('pageerror',e=>console.error(e.message.slice(0,110)));await p.goto(require('url').pathToFileURL(require('path').resolve('Cast-Studio.html')).href);await p.waitForFunction(()=>window.probe!==undefined,null,{timeout:3500})
+const r=await p.evaluate(()=>window.probe());console.log(r.length,r.filter(a=>a[1]<6).length,r.filter(a=>a[2]>1).slice(0,12),Math.max(...r.map(a=>a[2])))
+fs.writeFileSync('tests.json',JSON.stringify(r))
+}finally{await b.close()}})()

@@ -1,0 +1,15 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "plot-beehive-tax",
+  "frames": 1575,
+  "fps": 30,
+  "seed": 164,
+  "shots": [
+    { "id": "shot_01_plot_hook", "start": 0, "end": 193 },
+    { "id": "shot_02_city_stakes", "start": 194, "end": 355 },
+    { "id": "shot_03_office_mock", "start": 356, "end": 678 },
+    { "id": "shot_04_farmer_rule", "start": 679, "end": 988 },
+    { "id": "shot_05_rich_hack", "start": 989, "end": 1253 },
+    { "id": "shot_06_satellite_closer", "start": 1254, "end": 1574 }
+  ]
+}

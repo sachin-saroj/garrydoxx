@@ -35,64 +35,70 @@ def costume(scene, rig, role):
         add_ink_hull(obj, .0025)
         rig["bind"](obj, bone)
 
-    # Change the head and hair silhouette together, keeping the face fitted.
-    width, height = {"driver": (1.09,.92), "cook": (1.12,.96),
-                     "waiter": (.88,1.06), "clerk": (.94,1.03),
-                     "student": (.92,.94), "traveller": (1,1)}[role]
-    for child in rig["arm"].children:
-        if child.type != "MESH" or not child.vertex_groups.get("Head"):
-            continue
-        for v in child.data.vertices:
-            v.co.x *= width
-            v.co.z = 1.38 + (v.co.z-1.38)*height
-        if role in ("clerk","student","waiter") and child.name.endswith(("_HairTuft","_Hair")):
-            child.hide_render = True
-            child.hide_viewport = True
+    is_garry = any(c.name.endswith("_Muzzle") for c in rig["arm"].children)
+
+    # Change the head and hair silhouette together on human rigs, preserving Garry's sculpted capybara geometry.
+    if not is_garry:
+        width, height = {"driver": (1.09,.92), "cook": (1.12,.96),
+                         "waiter": (.88,1.06), "clerk": (.94,1.03),
+                         "student": (.92,.94), "traveller": (1,1)}[role]
+        for child in rig["arm"].children:
+            if child.type != "MESH" or not child.vertex_groups.get("Head"):
+                continue
+            for v in child.data.vertices:
+                v.co.x *= width
+                v.co.z = 1.38 + (v.co.z-1.38)*height
+            if role in ("clerk","student","waiter") and child.name.endswith(("_HairTuft","_Hair")):
+                child.hide_render = True
+                child.hide_viewport = True
     umber = make_std_mat(prefix+" curls","#37212a")
-    if role == "student":
+    if not is_garry and role == "student":
         for i in range(7):
             piece(" curls",((i-3)*.071,-.076,1.59-.012*(i-3)**2),(.144,.37,.156),
                   umber,"Head",rounded=True)
         for side in (-1,1):
             piece(" headphones",(side*.259,0,1.37),(.08,.17,.185),gold,"Head",rounded=True)
-    if role == "waiter":
+    if not is_garry and role == "waiter":
         piece(" pompadour",(0,.022,1.585),(.495,.474,.26),umber,"Head",rounded=True)
         piece(" fringe",(-.083,-.152,1.58),(.36,.216,.132),umber,"Head",angle=-14,rounded=True)
-    if role == "clerk":
+    if not is_garry and role == "clerk":
         for side in (-1,1):
             piece(" grey temples",(side*.232,0,1.44),(.076,.26,.183),ivory,"Head",rounded=True)
-    if role == "cook":
+    if not is_garry and role == "cook":
         for side in (-1,1):
             piece(" handlebar",(side*.052,-.264,1.314),(.122,.037,.037),umber,
                   "Head",angle=side*14,rounded=True)
     if role == "cook":
-        for child in rig["arm"].children:
-            if child.name.endswith(("_HairTuft", "_Hair")):
-                child.hide_render = True
-        for x in (-.135, 0, .135):
-            piece(" toque", (x,0,1.705-abs(x)*.31), (.26,.39,.22),ivory,"Head",rounded=True)
-        piece(" hat band",(0,0,1.564),(.49,.40,.106),ivory,"Head")
+        if not is_garry:
+            for child in rig["arm"].children:
+                if child.name.endswith(("_HairTuft", "_Hair")):
+                    child.hide_render = True
+            for x in (-.135, 0, .135):
+                piece(" toque", (x,0,1.705-abs(x)*.31), (.26,.39,.22),ivory,"Head",rounded=True)
+            piece(" hat band",(0,0,1.564),(.49,.40,.106),ivory,"Head")
         piece(" apron",(0,-.157,.764),(.31,.025,.307),ivory)
         piece(" pocket",(0,-.175,.712),(.19,.012,.092),red)
-    if role == "driver":
+    if not is_garry and role == "driver":
         piece(" peak",(0,-.21,1.516),(.48,.29,.043),navy,"Head",rounded=True)
         piece(" badge",(0,-.245,1.581),(.075,.03,.075),gold,"Head",rounded=True)
         for x in (-.116,.116):
             piece(" epaulette",(x,-.085,1.016),(.093,.04,.033),gold)
-    if role in {"waiter","clerk","driver"}:
+    if role in {"waiter","clerk","driver","cook"}:
         for child in rig["arm"].children:
             if child.name.endswith(("_Pocket","_Cord_L","_Cord_R","_Zip")):
                 child.hide_viewport = child.hide_render = True
-            elif child.type == "MESH" and child.vertex_groups.get("Pelvis"):
+            elif role != "cook" and child.type == "MESH" and child.vertex_groups.get("Pelvis"):
                 for v in child.data.vertices:
                     v.co.x *= {"waiter":.89,"driver":1.1,"clerk":1.02}[role]
-        for j in range(3):
-            piece(" button",(0,-.16,.747+j*.069),(.025,.014,.025),gold,rounded=True)
+        if role != "cook":
+            for j in range(3):
+                piece(" button",(0,-.16,.747+j*.069),(.025,.014,.025),gold,rounded=True)
     if role == "clerk":
         piece(" badge",(-.087,-.147,.93),(.094,.018,.06),ivory)
         piece(" pen",(-.105,-.16,.967),(.012,.013,.066),red)
-        for side in (-1,1):
-            piece(" collar",(side*.052,-.127,1.032),(.085,.032,.083),ivory,angle=side*22)
+        if not is_garry:
+            for side in (-1,1):
+                piece(" collar",(side*.052,-.127,1.032),(.085,.032,.083),ivory,angle=side*22)
     if role == "waiter":
         for side in (-1,1):
             piece(" tie",(side*.047,-.119,1.027),(.092,.039,.063),red,angle=side*18)

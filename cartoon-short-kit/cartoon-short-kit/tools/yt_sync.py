@@ -842,38 +842,68 @@ def cmd_track(args) -> int:
 
 def cmd_update_video(args) -> int:
     sess = build_session()
-    cur = _api_get(sess, f"{YT_V3}/videos", {"part": "snippet", "id": args.video_id})
+    want_snippet = any(x is not None for x in (args.title, args.desc, args.tags))
+    want_status = getattr(args, "privacy", None) is not None
+    if not want_snippet and not want_status:
+        raise ValueError("Provide at least one of --title, --desc, --tags, or --privacy.")
+
+    fetch_parts = ",".join(p for p, cond in (("snippet", want_snippet), ("status", want_status)) if cond)
+    cur = _api_get(sess, f"{YT_V3}/videos", {"part": fetch_parts, "id": args.video_id})
     items = cur.get("items", [])
     if not items:
         raise RuntimeError(f"Video not found: {args.video_id}")
-    sn = items[0]["snippet"]
-    new_sn: dict[str, Any] = {
-        "title": args.title.strip() if args.title else sn["title"],
-        "description": args.desc if args.desc is not None else sn.get("description", ""),
-        "categoryId": sn.get("categoryId", "24"),
-    }
-    if sn.get("defaultLanguage"):
-        new_sn["defaultLanguage"] = sn["defaultLanguage"]
-    if sn.get("defaultAudioLanguage"):
-        new_sn["defaultAudioLanguage"] = sn["defaultAudioLanguage"]
 
-    if args.tags is not None:
-        tags = [t.strip() for t in args.tags.split(",") if t.strip()]
-        if sum(len(t) for t in tags) > 480:
-            raise ValueError("Combined tags exceed safe 480-character limit.")
-        new_sn["tags"] = tags
-    elif sn.get("tags"):
-        new_sn["tags"] = sn["tags"]
+    payload: dict[str, Any] = {"id": args.video_id}
+    if want_snippet:
+        sn = items[0]["snippet"]
+        new_sn: dict[str, Any] = {
+            "title": args.title.strip() if args.title else sn["title"],
+            "description": args.desc if args.desc is not None else sn.get("description", ""),
+            "categoryId": sn.get("categoryId", "24"),
+        }
+        if sn.get("defaultLanguage"):
+            new_sn["defaultLanguage"] = sn["defaultLanguage"]
+        if sn.get("defaultAudioLanguage"):
+            new_sn["defaultAudioLanguage"] = sn["defaultAudioLanguage"]
 
-    if len(new_sn["title"]) > 100:
-        raise ValueError(f"Title exceeds 100 chars ({len(new_sn['title'])}).")
+        if args.tags is not None:
+            tags = [t.strip() for t in args.tags.split(",") if t.strip()]
+            if sum(len(t) for t in tags) > 480:
+                raise ValueError("Combined tags exceed safe 480-character limit.")
+            new_sn["tags"] = tags
+        elif sn.get("tags"):
+            new_sn["tags"] = sn["tags"]
 
-    res = _api_put(sess, f"{YT_V3}/videos", {"part": "snippet"}, {"id": args.video_id, "snippet": new_sn})
+        if len(new_sn["title"]) > 100:
+            raise ValueError(f"Title exceeds 100 chars ({len(new_sn['title'])}).")
+        payload["snippet"] = new_sn
+
+    if want_status:
+        st = items[0].get("status", {})
+        new_st: dict[str, Any] = {
+            "privacyStatus": args.privacy,
+            "selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids", False),
+            "embeddable": st.get("embeddable", True),
+        }
+        if "publicStatsViewable" in st:
+            new_st["publicStatsViewable"] = st["publicStatsViewable"]
+        if "license" in st:
+            new_st["license"] = st["license"]
+        if args.privacy == "private" and st.get("publishAt"):
+            new_st["publishAt"] = st["publishAt"]
+        payload["status"] = new_st
+
+    res = _api_put(sess, f"{YT_V3}/videos", {"part": fetch_parts}, payload)
     out_sn = res.get("snippet", {})
-    print(
-        f"Updated [{args.video_id}] title={out_sn.get('title')!r} "
-        f"| tags={len(out_sn.get('tags', []))} | desc_len={len(out_sn.get('description', ''))}"
-    )
+    out_st = res.get("status", {})
+    parts_msg = [f"Updated [{args.video_id}]"]
+    if want_snippet:
+        parts_msg.append(
+            f"title={out_sn.get('title')!r} | tags={len(out_sn.get('tags', []))} | desc_len={len(out_sn.get('description', ''))}"
+        )
+    if want_status:
+        parts_msg.append(f"privacy={out_st.get('privacyStatus')}")
+    print(" ".join(parts_msg))
     return 0
 
 
@@ -1124,6 +1154,25 @@ def _load_thumb_bytes(path: Path) -> tuple[bytes, str]:
     return proc.stdout, "image/jpeg"
 
 
+def cmd_set_thumbnail(args) -> int:
+    thumb_path = Path(args.thumbnail)
+    if not thumb_path.exists():
+        raise FileNotFoundError(f"Thumbnail file not found: {thumb_path}")
+    tbytes, ctype = _load_thumb_bytes(thumb_path)
+    sess = build_session()
+    t_resp = sess.post(
+        "https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
+        params={"videoId": args.video_id, "uploadType": "media"},
+        data=tbytes,
+        headers={"Content-Type": ctype},
+        timeout=30,
+    )
+    if not t_resp.ok:
+        raise RuntimeError(f"Thumbnail set failed ({t_resp.status_code}): {t_resp.text[:400]}")
+    print(f"Thumbnail set OK for video={args.video_id} ({ctype}, {len(tbytes) // 1024} KB)")
+    return 0
+
+
 def cmd_upload(args) -> int:
     vid_path = Path(args.file)
     sys.path.insert(0,str(REPO_ROOT/'js-studio'))
@@ -1308,11 +1357,16 @@ def main() -> int:
     p_ics = sub.add_parser("install-comment-scheduler", help="Register Windows Task Scheduler to auto-run sync-comments every 15m")
     p_ics.add_argument("--apply", action="store_true")
 
-    p_uv = sub.add_parser("update-video", help="Update video title, description, or tags safely")
+    p_uv = sub.add_parser("update-video", help="Update video title, description, tags, or privacy safely")
     p_uv.add_argument("--video-id", required=True)
     p_uv.add_argument("--title")
     p_uv.add_argument("--desc")
     p_uv.add_argument("--tags", help="Comma-separated tag list")
+    p_uv.add_argument("--privacy", choices=["public", "unlisted", "private"], help="Set video privacy status")
+
+    p_st = sub.add_parser("set-thumbnail", help="Upload custom thumbnail for an existing YouTube video")
+    p_st.add_argument("--video-id", required=True)
+    p_st.add_argument("--thumbnail", required=True)
 
     p_uc = sub.add_parser("update-channel", help="Update channel branding keywords/description")
     p_uc.add_argument("--keywords")
@@ -1359,6 +1413,7 @@ def main() -> int:
         "sync-comments": cmd_sync_comments,
         "install-comment-scheduler": cmd_install_comment_scheduler,
         "update-video": cmd_update_video,
+        "set-thumbnail": cmd_set_thumbnail,
         "update-channel": cmd_update_channel,
         "upload": cmd_upload,
         "insights-report": cmd_insights_report,

@@ -1,3 +1,8 @@
+if ($env:GARRYDOX_ALLOW_LEGACY_ENGINE -ne "1") {
+  Write-Error "BLOCKED: Legacy Remotion renderer is disabled. Use garrydoxx-js-webgl-1 via python js-studio/studio.py. Set GARRYDOX_ALLOW_LEGACY_ENGINE=1 only with explicit user approval."
+  exit 2
+}
+
 # Windows version of render.command. Run from PowerShell:  .\render.ps1
 # Checks -> pick the LIGHT (Lite / Full / Both) -> render on YOUR computer into out\.
 Set-Location -LiteralPath $PSScriptRoot

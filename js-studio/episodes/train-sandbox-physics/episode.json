@@ -1,0 +1,20 @@
+{
+  "engine": "garrydoxx-js-webgl-1",
+  "slug": "train-sandbox-physics",
+  "frames": 2601,
+  "fps": 30,
+  "seed": 164,
+  "shots": [
+    { "id": "shot_01_yard_hook", "start": 0, "end": 160 },
+    { "id": "shot_02_mock_tea", "start": 161, "end": 340 },
+    { "id": "shot_03_mountain_contract", "start": 341, "end": 540 },
+    { "id": "shot_04_signal_race", "start": 541, "end": 815 },
+    { "id": "shot_05_storm_threat", "start": 816, "end": 993 },
+    { "id": "shot_06_black_ice_macro", "start": 994, "end": 1329 },
+    { "id": "shot_07_wheelspin_chai", "start": 1330, "end": 1695 },
+    { "id": "shot_08_sand_button", "start": 1696, "end": 1805 },
+    { "id": "shot_09_sand_macro", "start": 1806, "end": 2085 },
+    { "id": "shot_10_summit_rescue", "start": 2086, "end": 2285 },
+    { "id": "shot_11_wag7_closer", "start": 2286, "end": 2600 }
+  ]
+}

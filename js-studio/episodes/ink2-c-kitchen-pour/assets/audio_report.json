@@ -1,0 +1,58 @@
+{
+  "voice_source": "None",
+  "slice_start_s": 0.0,
+  "slice_end_s": null,
+  "speed_factor": 1.0,
+  "music": "investigations.mp3",
+  "sfx_count": 5,
+  "sfx_used": [
+    {
+      "id": "SFX074",
+      "name": "cooker_whistle",
+      "sec": 0.4,
+      "gain": 0.28,
+      "pan": 0.4,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX130",
+      "name": "metal_clang",
+      "sec": 1.25,
+      "gain": 0.55,
+      "pan": -0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX075",
+      "name": "tea_pour",
+      "sec": 2.55,
+      "gain": 0.85,
+      "pan": 0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX132",
+      "name": "ceramic_clink",
+      "sec": 6.1,
+      "gain": 0.68,
+      "pan": -0.1,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    },
+    {
+      "id": "SFX131",
+      "name": "glass_tink",
+      "sec": 6.8,
+      "gain": 0.62,
+      "pan": 0.2,
+      "license": "CC0-1.0 (Workspace procedural acoustic synthesis)"
+    }
+  ],
+  "loudness": {
+    "integrated_lufs": -14.51,
+    "true_peak_dbtp": -2.11,
+    "lra": 3.0,
+    "duration_s": 7.5
+  },
+  "captions_json": null,
+  "sound_m4a": "js-studio\\episodes\\test-c-kitchen-pour\\assets\\sound.m4a"
+}

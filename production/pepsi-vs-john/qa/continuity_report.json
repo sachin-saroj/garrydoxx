@@ -1,0 +1,1462 @@
+{
+  "schema_version": "1.0",
+  "timing_source": "evaluated_engine_audit+world_review",
+  "fps": 30,
+  "frames": 2248,
+  "source_audio_sha256": "0ca120bae922c335b938dd69c3f3a6af605fdf1e8412a2c3a83738626d49c8eb",
+  "shot_contiguity": {
+    "shots": 16,
+    "gaps": 0,
+    "overlaps": 0,
+    "first_frame": 0,
+    "last_frame": 2247
+  },
+  "camera_continuity": {
+    "intra_shot_jumps_gt_25cm": 0,
+    "cam_obstacle_hits": 0,
+    "overlap_hits": 0
+  },
+  "world_review": {
+    "0": {
+      "id": "L02_ad_stage",
+      "focus": 3.2114549170980897,
+      "mean": 60.7,
+      "contrast": 40.6,
+      "darkPct": 7.19,
+      "whitePct": 0.0,
+      "flatTilePct": 28.5
+    },
+    "15": {
+      "id": "L02_ad_stage",
+      "focus": 3.2075082618759714,
+      "mean": 60.8,
+      "contrast": 40.6,
+      "darkPct": 7.27,
+      "whitePct": 0.0,
+      "flatTilePct": 27.8
+    },
+    "30": {
+      "id": "L02_ad_stage",
+      "focus": 3.1967693997150466,
+      "mean": 60.8,
+      "contrast": 40.8,
+      "darkPct": 7.29,
+      "whitePct": 0.2,
+      "flatTilePct": 26.4
+    },
+    "45": {
+      "id": "L02_ad_stage",
+      "focus": 3.1808514034410846,
+      "mean": 61.0,
+      "contrast": 41.0,
+      "darkPct": 7.34,
+      "whitePct": 0.2,
+      "flatTilePct": 24.3
+    },
+    "60": {
+      "id": "L02_ad_stage",
+      "focus": 3.1612896285853225,
+      "mean": 61.4,
+      "contrast": 42.0,
+      "darkPct": 7.54,
+      "whitePct": 0.29,
+      "flatTilePct": 25.7
+    },
+    "75": {
+      "id": "L02_ad_stage",
+      "focus": 3.139589315838529,
+      "mean": 61.5,
+      "contrast": 42.1,
+      "darkPct": 7.77,
+      "whitePct": 0.29,
+      "flatTilePct": 25.7
+    },
+    "90": {
+      "id": "L02_ad_stage",
+      "focus": 3.117353207349046,
+      "mean": 61.4,
+      "contrast": 41.8,
+      "darkPct": 7.96,
+      "whitePct": 0.23,
+      "flatTilePct": 25.0
+    },
+    "105": {
+      "id": "L02_ad_stage",
+      "focus": 3.0963675388440306,
+      "mean": 61.5,
+      "contrast": 42.0,
+      "darkPct": 8.18,
+      "whitePct": 0.23,
+      "flatTilePct": 24.3
+    },
+    "120": {
+      "id": "L02_ad_stage",
+      "focus": 3.0785470905604617,
+      "mean": 61.8,
+      "contrast": 42.7,
+      "darkPct": 8.26,
+      "whitePct": 0.31,
+      "flatTilePct": 24.3
+    },
+    "135": {
+      "id": "L02_ad_stage",
+      "focus": 3.065804073536693,
+      "mean": 61.8,
+      "contrast": 42.7,
+      "darkPct": 8.41,
+      "whitePct": 0.31,
+      "flatTilePct": 22.9
+    },
+    "150": {
+      "id": "L02_ad_stage",
+      "focus": 3.0599754816728075,
+      "mean": 61.0,
+      "contrast": 40.6,
+      "darkPct": 8.19,
+      "whitePct": 0.0,
+      "flatTilePct": 24.3
+    },
+    "154": {
+      "id": "L01_office",
+      "focus": 3.2389705739347887,
+      "mean": 131.9,
+      "contrast": 78.1,
+      "darkPct": 5.42,
+      "whitePct": 0.0,
+      "flatTilePct": 24.3
+    },
+    "165": {
+      "id": "L01_office",
+      "focus": 3.2380500353265718,
+      "mean": 132.7,
+      "contrast": 78.1,
+      "darkPct": 5.64,
+      "whitePct": 0.17,
+      "flatTilePct": 23.6
+    },
+    "180": {
+      "id": "L01_office",
+      "focus": 3.234131353531647,
+      "mean": 132.4,
+      "contrast": 78.4,
+      "darkPct": 5.94,
+      "whitePct": 0.17,
+      "flatTilePct": 23.6
+    },
+    "195": {
+      "id": "L01_office",
+      "focus": 3.227705912034756,
+      "mean": 132.6,
+      "contrast": 78.3,
+      "darkPct": 5.69,
+      "whitePct": 0.23,
+      "flatTilePct": 24.3
+    },
+    "210": {
+      "id": "L01_office",
+      "focus": 3.2194293500061497,
+      "mean": 132.9,
+      "contrast": 78.5,
+      "darkPct": 5.98,
+      "whitePct": 0.4,
+      "flatTilePct": 25.7
+    },
+    "225": {
+      "id": "L01_office",
+      "focus": 3.2099896265137065,
+      "mean": 132.7,
+      "contrast": 78.6,
+      "darkPct": 6.17,
+      "whitePct": 0.4,
+      "flatTilePct": 25.7
+    },
+    "240": {
+      "id": "L01_office",
+      "focus": 3.2000707106612767,
+      "mean": 132.6,
+      "contrast": 78.7,
+      "darkPct": 6.2,
+      "whitePct": 0.4,
+      "flatTilePct": 25.7
+    },
+    "255": {
+      "id": "L01_office",
+      "focus": 3.1903024803321713,
+      "mean": 132.7,
+      "contrast": 78.9,
+      "darkPct": 6.23,
+      "whitePct": 0.4,
+      "flatTilePct": 25.7
+    },
+    "270": {
+      "id": "L01_office",
+      "focus": 3.181228437663214,
+      "mean": 131.2,
+      "contrast": 78.8,
+      "darkPct": 5.84,
+      "whitePct": 0.0,
+      "flatTilePct": 27.1
+    },
+    "285": {
+      "id": "L01_office",
+      "focus": 3.1733119387508455,
+      "mean": 132.2,
+      "contrast": 79.1,
+      "darkPct": 6.38,
+      "whitePct": 0.24,
+      "flatTilePct": 26.4
+    },
+    "300": {
+      "id": "L01_office",
+      "focus": 3.166978160039191,
+      "mean": 132.2,
+      "contrast": 79.1,
+      "darkPct": 6.28,
+      "whitePct": 0.33,
+      "flatTilePct": 26.4
+    },
+    "315": {
+      "id": "L01_office",
+      "focus": 3.162664422294115,
+      "mean": 132.3,
+      "contrast": 79.0,
+      "darkPct": 6.26,
+      "whitePct": 0.23,
+      "flatTilePct": 26.4
+    },
+    "330": {
+      "id": "L01_office",
+      "focus": 3.1608456445119524,
+      "mean": 132.0,
+      "contrast": 79.0,
+      "darkPct": 6.26,
+      "whitePct": 0.2,
+      "flatTilePct": 27.1
+    },
+    "345": {
+      "id": "L01_office",
+      "focus": 3.1719964761136668,
+      "mean": 135.3,
+      "contrast": 77.1,
+      "darkPct": 4.42,
+      "whitePct": 0.2,
+      "flatTilePct": 23.6
+    },
+    "360": {
+      "id": "L01_office",
+      "focus": 3.1553198395203994,
+      "mean": 135.6,
+      "contrast": 77.0,
+      "darkPct": 4.06,
+      "whitePct": 0.2,
+      "flatTilePct": 23.6
+    },
+    "375": {
+      "id": "L01_office",
+      "focus": 3.129701964820339,
+      "mean": 136.6,
+      "contrast": 76.9,
+      "darkPct": 3.98,
+      "whitePct": 0.4,
+      "flatTilePct": 22.9
+    },
+    "390": {
+      "id": "L01_office",
+      "focus": 3.098619817370384,
+      "mean": 136.9,
+      "contrast": 76.6,
+      "darkPct": 3.59,
+      "whitePct": 0.4,
+      "flatTilePct": 22.9
+    },
+    "405": {
+      "id": "L01_office",
+      "focus": 3.0655530654506586,
+      "mean": 137.1,
+      "contrast": 76.3,
+      "darkPct": 3.13,
+      "whitePct": 0.4,
+      "flatTilePct": 22.9
+    },
+    "420": {
+      "id": "L01_office",
+      "focus": 3.033985569931905,
+      "mean": 138.4,
+      "contrast": 76.0,
+      "darkPct": 2.86,
+      "whitePct": 0.53,
+      "flatTilePct": 22.2
+    },
+    "435": {
+      "id": "L01_office",
+      "focus": 3.007405760743568,
+      "mean": 138.9,
+      "contrast": 75.8,
+      "darkPct": 2.49,
+      "whitePct": 0.53,
+      "flatTilePct": 22.2
+    },
+    "450": {
+      "id": "L01_office",
+      "focus": 2.989305680370829,
+      "mean": 139.1,
+      "contrast": 75.6,
+      "darkPct": 2.37,
+      "whitePct": 0.53,
+      "flatTilePct": 22.2
+    },
+    "465": {
+      "id": "L03_room",
+      "focus": 3.4198353495168368,
+      "mean": 113.4,
+      "contrast": 68.1,
+      "darkPct": 5.44,
+      "whitePct": 0.22,
+      "flatTilePct": 27.8
+    },
+    "480": {
+      "id": "L03_room",
+      "focus": 3.4167498465711055,
+      "mean": 113.4,
+      "contrast": 68.1,
+      "darkPct": 5.49,
+      "whitePct": 0.22,
+      "flatTilePct": 27.8
+    },
+    "495": {
+      "id": "L03_room",
+      "focus": 3.4069901286324646,
+      "mean": 113.4,
+      "contrast": 68.1,
+      "darkPct": 5.53,
+      "whitePct": 0.22,
+      "flatTilePct": 27.8
+    },
+    "510": {
+      "id": "L03_room",
+      "focus": 3.392814455032248,
+      "mean": 113.6,
+      "contrast": 68.1,
+      "darkPct": 5.62,
+      "whitePct": 0.31,
+      "flatTilePct": 27.8
+    },
+    "525": {
+      "id": "L03_room",
+      "focus": 3.376552976262688,
+      "mean": 113.5,
+      "contrast": 68.1,
+      "darkPct": 5.65,
+      "whitePct": 0.31,
+      "flatTilePct": 28.5
+    },
+    "540": {
+      "id": "L03_room",
+      "focus": 3.360513688486163,
+      "mean": 113.1,
+      "contrast": 67.9,
+      "darkPct": 5.59,
+      "whitePct": 0.23,
+      "flatTilePct": 29.2
+    },
+    "555": {
+      "id": "L03_room",
+      "focus": 3.3470394320980983,
+      "mean": 113.0,
+      "contrast": 67.8,
+      "darkPct": 5.66,
+      "whitePct": 0.23,
+      "flatTilePct": 29.9
+    },
+    "570": {
+      "id": "L03_room",
+      "focus": 3.3371062248839536,
+      "mean": 113.0,
+      "contrast": 67.7,
+      "darkPct": 5.7,
+      "whitePct": 0.23,
+      "flatTilePct": 29.9
+    },
+    "585": {
+      "id": "L03_room",
+      "focus": 3.3306568122156293,
+      "mean": 113.3,
+      "contrast": 68.0,
+      "darkPct": 5.68,
+      "whitePct": 0.34,
+      "flatTilePct": 27.8
+    },
+    "600": {
+      "id": "L03_room",
+      "focus": 3.3271671957770326,
+      "mean": 113.4,
+      "contrast": 67.9,
+      "darkPct": 5.67,
+      "whitePct": 0.34,
+      "flatTilePct": 27.8
+    },
+    "615": {
+      "id": "L03_room",
+      "focus": 3.3257539115855757,
+      "mean": 113.2,
+      "contrast": 67.7,
+      "darkPct": 5.61,
+      "whitePct": 0.27,
+      "flatTilePct": 28.5
+    },
+    "630": {
+      "id": "L03_room",
+      "focus": 3.3255611693578735,
+      "mean": 113.2,
+      "contrast": 67.7,
+      "darkPct": 5.58,
+      "whitePct": 0.27,
+      "flatTilePct": 28.5
+    },
+    "645": {
+      "id": "L03_room",
+      "focus": 3.325713080620818,
+      "mean": 113.1,
+      "contrast": 67.6,
+      "darkPct": 5.66,
+      "whitePct": 0.2,
+      "flatTilePct": 28.5
+    },
+    "657": {
+      "id": "L02_ad_stage",
+      "focus": 4.036496109954603,
+      "mean": 56.2,
+      "contrast": 30.3,
+      "darkPct": 13.51,
+      "whitePct": 0.2,
+      "flatTilePct": 44.4
+    },
+    "660": {
+      "id": "L02_ad_stage",
+      "focus": 4.036774762020939,
+      "mean": 56.2,
+      "contrast": 30.3,
+      "darkPct": 13.53,
+      "whitePct": 0.2,
+      "flatTilePct": 44.4
+    },
+    "675": {
+      "id": "L02_ad_stage",
+      "focus": 4.046017079607823,
+      "mean": 56.5,
+      "contrast": 33.9,
+      "darkPct": 14.57,
+      "whitePct": 0.2,
+      "flatTilePct": 41.7
+    },
+    "690": {
+      "id": "L02_ad_stage",
+      "focus": 4.066786320645933,
+      "mean": 56.3,
+      "contrast": 36.4,
+      "darkPct": 15.61,
+      "whitePct": 0.0,
+      "flatTilePct": 40.3
+    },
+    "705": {
+      "id": "L02_ad_stage",
+      "focus": 4.096967097982795,
+      "mean": 57.2,
+      "contrast": 39.1,
+      "darkPct": 15.85,
+      "whitePct": 0.39,
+      "flatTilePct": 36.8
+    },
+    "720": {
+      "id": "L02_ad_stage",
+      "focus": 4.134434898569705,
+      "mean": 57.1,
+      "contrast": 39.0,
+      "darkPct": 16.14,
+      "whitePct": 0.39,
+      "flatTilePct": 36.8
+    },
+    "735": {
+      "id": "L02_ad_stage",
+      "focus": 4.177034912515224,
+      "mean": 55.7,
+      "contrast": 39.2,
+      "darkPct": 17.47,
+      "whitePct": 0.39,
+      "flatTilePct": 33.3
+    },
+    "750": {
+      "id": "L02_ad_stage",
+      "focus": 4.222578765203141,
+      "mean": 55.4,
+      "contrast": 39.1,
+      "darkPct": 17.6,
+      "whitePct": 0.39,
+      "flatTilePct": 35.4
+    },
+    "765": {
+      "id": "L02_ad_stage",
+      "focus": 4.268873242530676,
+      "mean": 54.6,
+      "contrast": 36.9,
+      "darkPct": 17.57,
+      "whitePct": 0.0,
+      "flatTilePct": 35.4
+    },
+    "780": {
+      "id": "L02_ad_stage",
+      "focus": 4.31376082928718,
+      "mean": 55.6,
+      "contrast": 32.6,
+      "darkPct": 14.56,
+      "whitePct": 0.0,
+      "flatTilePct": 43.8
+    },
+    "795": {
+      "id": "L02_ad_stage",
+      "focus": 4.355136124065806,
+      "mean": 55.9,
+      "contrast": 30.2,
+      "darkPct": 13.58,
+      "whitePct": 0.02,
+      "flatTilePct": 49.3
+    },
+    "810": {
+      "id": "L02_ad_stage",
+      "focus": 4.39092849937673,
+      "mean": 56.2,
+      "contrast": 31.1,
+      "darkPct": 13.33,
+      "whitePct": 0.27,
+      "flatTilePct": 50.7
+    },
+    "825": {
+      "id": "L02_ad_stage",
+      "focus": 4.419073385019901,
+      "mean": 56.3,
+      "contrast": 31.1,
+      "darkPct": 13.09,
+      "whitePct": 0.28,
+      "flatTilePct": 52.1
+    },
+    "840": {
+      "id": "L02_ad_stage",
+      "focus": 4.43749474962704,
+      "mean": 56.2,
+      "contrast": 30.9,
+      "darkPct": 12.95,
+      "whitePct": 0.27,
+      "flatTilePct": 52.8
+    },
+    "855": {
+      "id": "L02_ad_stage",
+      "focus": 4.4441018965694425,
+      "mean": 56.2,
+      "contrast": 30.8,
+      "darkPct": 12.96,
+      "whitePct": 0.26,
+      "flatTilePct": 52.8
+    },
+    "856": {
+      "id": "L03_room",
+      "focus": 2.8538058692999195,
+      "mean": 112.1,
+      "contrast": 67.0,
+      "darkPct": 4.09,
+      "whitePct": 0.26,
+      "flatTilePct": 25.7
+    },
+    "870": {
+      "id": "L03_room",
+      "focus": 2.8485883968500474,
+      "mean": 111.9,
+      "contrast": 66.9,
+      "darkPct": 4.11,
+      "whitePct": 0.26,
+      "flatTilePct": 25.7
+    },
+    "885": {
+      "id": "L03_room",
+      "focus": 2.8319810080782015,
+      "mean": 111.9,
+      "contrast": 66.7,
+      "darkPct": 4.15,
+      "whitePct": 0.16,
+      "flatTilePct": 22.2
+    },
+    "900": {
+      "id": "L03_room",
+      "focus": 2.8073383620595314,
+      "mean": 111.4,
+      "contrast": 66.6,
+      "darkPct": 4.21,
+      "whitePct": 0.17,
+      "flatTilePct": 22.2
+    },
+    "915": {
+      "id": "L03_room",
+      "focus": 2.778172596178581,
+      "mean": 110.6,
+      "contrast": 66.3,
+      "darkPct": 4.4,
+      "whitePct": 0.17,
+      "flatTilePct": 24.3
+    },
+    "930": {
+      "id": "L03_room",
+      "focus": 2.7480211026481083,
+      "mean": 110.1,
+      "contrast": 66.1,
+      "darkPct": 4.46,
+      "whitePct": 0.17,
+      "flatTilePct": 23.6
+    },
+    "945": {
+      "id": "L03_room",
+      "focus": 2.7204574407662916,
+      "mean": 109.7,
+      "contrast": 66.4,
+      "darkPct": 4.76,
+      "whitePct": 0.23,
+      "flatTilePct": 22.2
+    },
+    "960": {
+      "id": "L03_room",
+      "focus": 2.696327982536513,
+      "mean": 109.0,
+      "contrast": 66.4,
+      "darkPct": 4.91,
+      "whitePct": 0.23,
+      "flatTilePct": 22.9
+    },
+    "975": {
+      "id": "L03_room",
+      "focus": 2.6778090675881296,
+      "mean": 108.5,
+      "contrast": 66.7,
+      "darkPct": 5.06,
+      "whitePct": 0.4,
+      "flatTilePct": 20.1
+    },
+    "990": {
+      "id": "L03_room",
+      "focus": 2.6647072225613635,
+      "mean": 108.0,
+      "contrast": 66.6,
+      "darkPct": 5.1,
+      "whitePct": 0.4,
+      "flatTilePct": 20.8
+    },
+    "1005": {
+      "id": "L03_room",
+      "focus": 2.656052105944637,
+      "mean": 107.9,
+      "contrast": 66.7,
+      "darkPct": 5.22,
+      "whitePct": 0.4,
+      "flatTilePct": 20.1
+    },
+    "1020": {
+      "id": "L03_room",
+      "focus": 2.650850861562712,
+      "mean": 107.8,
+      "contrast": 66.9,
+      "darkPct": 5.21,
+      "whitePct": 0.4,
+      "flatTilePct": 20.1
+    },
+    "1035": {
+      "id": "L03_room",
+      "focus": 2.648096992759434,
+      "mean": 107.8,
+      "contrast": 66.7,
+      "darkPct": 5.0,
+      "whitePct": 0.21,
+      "flatTilePct": 20.1
+    },
+    "1050": {
+      "id": "L03_room",
+      "focus": 2.651987322179916,
+      "mean": 106.8,
+      "contrast": 66.4,
+      "darkPct": 5.06,
+      "whitePct": 0.21,
+      "flatTilePct": 18.8
+    },
+    "1065": {
+      "id": "L03_room",
+      "focus": 2.674606876189942,
+      "mean": 107.2,
+      "contrast": 66.5,
+      "darkPct": 5.1,
+      "whitePct": 0.21,
+      "flatTilePct": 20.1
+    },
+    "1080": {
+      "id": "L03_room",
+      "focus": 2.7111225131479126,
+      "mean": 108.7,
+      "contrast": 66.8,
+      "darkPct": 4.96,
+      "whitePct": 0.26,
+      "flatTilePct": 18.8
+    },
+    "1095": {
+      "id": "L03_room",
+      "focus": 2.759434012271809,
+      "mean": 110.9,
+      "contrast": 67.3,
+      "darkPct": 4.9,
+      "whitePct": 0.0,
+      "flatTilePct": 21.5
+    },
+    "1110": {
+      "id": "L03_room",
+      "focus": 2.811955665582981,
+      "mean": 114.3,
+      "contrast": 68.2,
+      "darkPct": 4.33,
+      "whitePct": 0.25,
+      "flatTilePct": 22.2
+    },
+    "1125": {
+      "id": "L03_room",
+      "focus": 2.8523937618102853,
+      "mean": 115.3,
+      "contrast": 68.2,
+      "darkPct": 4.27,
+      "whitePct": 0.25,
+      "flatTilePct": 27.1
+    },
+    "1140": {
+      "id": "L03_room",
+      "focus": 2.866839657061327,
+      "mean": 116.0,
+      "contrast": 68.5,
+      "darkPct": 4.29,
+      "whitePct": 0.27,
+      "flatTilePct": 28.5
+    },
+    "1142": {
+      "id": "L02_ad_stage",
+      "focus": 4.2714868741968335,
+      "mean": 57.8,
+      "contrast": 32.5,
+      "darkPct": 12.72,
+      "whitePct": 0.27,
+      "flatTilePct": 43.8
+    },
+    "1155": {
+      "id": "L02_ad_stage",
+      "focus": 4.276497218389577,
+      "mean": 57.8,
+      "contrast": 32.4,
+      "darkPct": 12.85,
+      "whitePct": 0.27,
+      "flatTilePct": 43.8
+    },
+    "1170": {
+      "id": "L02_ad_stage",
+      "focus": 4.291517927432349,
+      "mean": 57.9,
+      "contrast": 31.9,
+      "darkPct": 13.0,
+      "whitePct": 0.0,
+      "flatTilePct": 40.3
+    },
+    "1185": {
+      "id": "L02_ad_stage",
+      "focus": 4.311143622608666,
+      "mean": 58.2,
+      "contrast": 33.2,
+      "darkPct": 13.32,
+      "whitePct": 0.29,
+      "flatTilePct": 37.5
+    },
+    "1200": {
+      "id": "L02_ad_stage",
+      "focus": 4.329742549320379,
+      "mean": 58.3,
+      "contrast": 33.2,
+      "darkPct": 13.55,
+      "whitePct": 0.29,
+      "flatTilePct": 34.7
+    },
+    "1215": {
+      "id": "L02_ad_stage",
+      "focus": 4.341565782515954,
+      "mean": 58.3,
+      "contrast": 32.8,
+      "darkPct": 13.64,
+      "whitePct": 0.23,
+      "flatTilePct": 33.3
+    },
+    "1223": {
+      "id": "L03_room",
+      "focus": 4.108279273622162,
+      "mean": 104.6,
+      "contrast": 68.5,
+      "darkPct": 11.9,
+      "whitePct": 0.0,
+      "flatTilePct": 22.9
+    },
+    "1230": {
+      "id": "L03_room",
+      "focus": 4.109208127148516,
+      "mean": 104.9,
+      "contrast": 68.9,
+      "darkPct": 12.05,
+      "whitePct": 0.15,
+      "flatTilePct": 20.8
+    },
+    "1245": {
+      "id": "L03_room",
+      "focus": 4.116831062415937,
+      "mean": 105.0,
+      "contrast": 69.4,
+      "darkPct": 12.34,
+      "whitePct": 0.32,
+      "flatTilePct": 18.8
+    },
+    "1260": {
+      "id": "L03_room",
+      "focus": 4.13073704400292,
+      "mean": 104.5,
+      "contrast": 69.2,
+      "darkPct": 12.35,
+      "whitePct": 0.32,
+      "flatTilePct": 20.8
+    },
+    "1275": {
+      "id": "L03_room",
+      "focus": 4.1492274582630895,
+      "mean": 103.9,
+      "contrast": 69.0,
+      "darkPct": 12.49,
+      "whitePct": 0.32,
+      "flatTilePct": 20.1
+    },
+    "1290": {
+      "id": "L03_room",
+      "focus": 4.17051767381061,
+      "mean": 103.3,
+      "contrast": 68.9,
+      "darkPct": 12.53,
+      "whitePct": 0.32,
+      "flatTilePct": 18.8
+    },
+    "1305": {
+      "id": "L03_room",
+      "focus": 4.19270763800463,
+      "mean": 102.4,
+      "contrast": 68.3,
+      "darkPct": 12.63,
+      "whitePct": 0.17,
+      "flatTilePct": 16.7
+    },
+    "1320": {
+      "id": "L03_room",
+      "focus": 4.214848614722432,
+      "mean": 102.1,
+      "contrast": 68.0,
+      "darkPct": 12.87,
+      "whitePct": 0.17,
+      "flatTilePct": 16.7
+    },
+    "1335": {
+      "id": "L03_room",
+      "focus": 4.235754914534715,
+      "mean": 103.6,
+      "contrast": 68.9,
+      "darkPct": 12.87,
+      "whitePct": 0.26,
+      "flatTilePct": 14.6
+    },
+    "1350": {
+      "id": "L03_room",
+      "focus": 4.25259162815218,
+      "mean": 104.1,
+      "contrast": 69.0,
+      "darkPct": 13.16,
+      "whitePct": 0.26,
+      "flatTilePct": 15.3
+    },
+    "1365": {
+      "id": "L03_room",
+      "focus": 4.261453837892916,
+      "mean": 103.8,
+      "contrast": 68.8,
+      "darkPct": 13.16,
+      "whitePct": 0.13,
+      "flatTilePct": 16.0
+    },
+    "1372": {
+      "id": "L01_office",
+      "focus": 3.315135935646005,
+      "mean": 131.8,
+      "contrast": 77.1,
+      "darkPct": 5.13,
+      "whitePct": 0.13,
+      "flatTilePct": 21.5
+    },
+    "1380": {
+      "id": "L01_office",
+      "focus": 3.314246056839055,
+      "mean": 131.8,
+      "contrast": 77.1,
+      "darkPct": 5.12,
+      "whitePct": 0.13,
+      "flatTilePct": 21.5
+    },
+    "1395": {
+      "id": "L01_office",
+      "focus": 3.3083941485385555,
+      "mean": 132.3,
+      "contrast": 77.0,
+      "darkPct": 4.96,
+      "whitePct": 0.22,
+      "flatTilePct": 21.5
+    },
+    "1410": {
+      "id": "L01_office",
+      "focus": 3.2984132030261053,
+      "mean": 132.6,
+      "contrast": 77.2,
+      "darkPct": 5.05,
+      "whitePct": 0.3,
+      "flatTilePct": 18.8
+    },
+    "1425": {
+      "id": "L01_office",
+      "focus": 3.285875186557235,
+      "mean": 132.7,
+      "contrast": 77.2,
+      "darkPct": 5.08,
+      "whitePct": 0.3,
+      "flatTilePct": 18.8
+    },
+    "1440": {
+      "id": "L01_office",
+      "focus": 3.272342434828672,
+      "mean": 132.6,
+      "contrast": 77.2,
+      "darkPct": 4.99,
+      "whitePct": 0.3,
+      "flatTilePct": 18.8
+    },
+    "1455": {
+      "id": "L01_office",
+      "focus": 3.259361516351164,
+      "mean": 132.2,
+      "contrast": 77.2,
+      "darkPct": 5.06,
+      "whitePct": 0.23,
+      "flatTilePct": 19.4
+    },
+    "1470": {
+      "id": "L01_office",
+      "focus": 3.2484619806858026,
+      "mean": 132.1,
+      "contrast": 77.4,
+      "darkPct": 5.1,
+      "whitePct": 0.23,
+      "flatTilePct": 20.1
+    },
+    "1485": {
+      "id": "L01_office",
+      "focus": 3.24116031972926,
+      "mean": 132.3,
+      "contrast": 77.2,
+      "darkPct": 4.82,
+      "whitePct": 0.21,
+      "flatTilePct": 19.4
+    },
+    "1500": {
+      "id": "L01_office",
+      "focus": 3.141026981939997,
+      "mean": 132.9,
+      "contrast": 77.9,
+      "darkPct": 4.76,
+      "whitePct": 0.0,
+      "flatTilePct": 25.0
+    },
+    "1515": {
+      "id": "L01_office",
+      "focus": 3.1361107266252484,
+      "mean": 133.7,
+      "contrast": 77.8,
+      "darkPct": 4.82,
+      "whitePct": 0.18,
+      "flatTilePct": 24.3
+    },
+    "1530": {
+      "id": "L01_office",
+      "focus": 3.124207851603675,
+      "mean": 134.1,
+      "contrast": 77.7,
+      "darkPct": 4.82,
+      "whitePct": 0.21,
+      "flatTilePct": 24.3
+    },
+    "1545": {
+      "id": "L01_office",
+      "focus": 3.107697643915144,
+      "mean": 133.5,
+      "contrast": 77.6,
+      "darkPct": 4.33,
+      "whitePct": 0.0,
+      "flatTilePct": 25.0
+    },
+    "1560": {
+      "id": "L01_office",
+      "focus": 3.0889601250829397,
+      "mean": 135.1,
+      "contrast": 77.6,
+      "darkPct": 4.37,
+      "whitePct": 0.31,
+      "flatTilePct": 24.3
+    },
+    "1575": {
+      "id": "L01_office",
+      "focus": 3.0703770826044363,
+      "mean": 135.5,
+      "contrast": 77.5,
+      "darkPct": 4.23,
+      "whitePct": 0.31,
+      "flatTilePct": 24.3
+    },
+    "1590": {
+      "id": "L01_office",
+      "focus": 3.054332470859263,
+      "mean": 135.3,
+      "contrast": 77.1,
+      "darkPct": 3.74,
+      "whitePct": 0.11,
+      "flatTilePct": 24.3
+    },
+    "1605": {
+      "id": "L01_office",
+      "focus": 3.0432120970317613,
+      "mean": 135.9,
+      "contrast": 77.1,
+      "darkPct": 3.73,
+      "whitePct": 0.24,
+      "flatTilePct": 24.3
+    },
+    "1620": {
+      "id": "L01_office",
+      "focus": 3.1370360888012847,
+      "mean": 134.2,
+      "contrast": 77.6,
+      "darkPct": 4.61,
+      "whitePct": 0.0,
+      "flatTilePct": 24.3
+    },
+    "1635": {
+      "id": "L01_office",
+      "focus": 3.132017450879135,
+      "mean": 135.0,
+      "contrast": 77.6,
+      "darkPct": 4.83,
+      "whitePct": 0.19,
+      "flatTilePct": 23.6
+    },
+    "1650": {
+      "id": "L01_office",
+      "focus": 3.1171677484094134,
+      "mean": 134.3,
+      "contrast": 77.6,
+      "darkPct": 4.63,
+      "whitePct": 0.0,
+      "flatTilePct": 24.3
+    },
+    "1665": {
+      "id": "L01_office",
+      "focus": 3.0970181633948206,
+      "mean": 136.0,
+      "contrast": 77.8,
+      "darkPct": 5.0,
+      "whitePct": 0.46,
+      "flatTilePct": 22.2
+    },
+    "1680": {
+      "id": "L01_office",
+      "focus": 3.076205717468431,
+      "mean": 136.2,
+      "contrast": 77.9,
+      "darkPct": 4.9,
+      "whitePct": 0.46,
+      "flatTilePct": 22.2
+    },
+    "1695": {
+      "id": "L01_office",
+      "focus": 3.0593672247495833,
+      "mean": 135.8,
+      "contrast": 77.8,
+      "darkPct": 4.72,
+      "whitePct": 0.35,
+      "flatTilePct": 22.9
+    },
+    "1710": {
+      "id": "L01_office",
+      "focus": 3.050461519681045,
+      "mean": 136.0,
+      "contrast": 77.7,
+      "darkPct": 4.63,
+      "whitePct": 0.35,
+      "flatTilePct": 22.9
+    },
+    "1725": {
+      "id": "L01_office",
+      "focus": 3.044023296075381,
+      "mean": 135.6,
+      "contrast": 77.5,
+      "darkPct": 4.61,
+      "whitePct": 0.22,
+      "flatTilePct": 23.6
+    },
+    "1740": {
+      "id": "L01_office",
+      "focus": 3.038037875167948,
+      "mean": 135.5,
+      "contrast": 77.5,
+      "darkPct": 4.53,
+      "whitePct": 0.22,
+      "flatTilePct": 23.6
+    },
+    "1755": {
+      "id": "L01_office",
+      "focus": 3.032933210424754,
+      "mean": 135.7,
+      "contrast": 77.5,
+      "darkPct": 4.37,
+      "whitePct": 0.22,
+      "flatTilePct": 23.6
+    },
+    "1770": {
+      "id": "L01_office",
+      "focus": 3.0291376018145177,
+      "mean": 135.7,
+      "contrast": 77.5,
+      "darkPct": 4.46,
+      "whitePct": 0.2,
+      "flatTilePct": 23.6
+    },
+    "1785": {
+      "id": "L01_office",
+      "focus": 3.027079577929974,
+      "mean": 134.8,
+      "contrast": 77.5,
+      "darkPct": 4.11,
+      "whitePct": 0.0,
+      "flatTilePct": 25.0
+    },
+    "1793": {
+      "id": "L04_courtroom",
+      "focus": 6.653758657614573,
+      "mean": 56.0,
+      "contrast": 40.0,
+      "darkPct": 10.18,
+      "whitePct": 0.0,
+      "flatTilePct": 40.3
+    },
+    "1800": {
+      "id": "L04_courtroom",
+      "focus": 6.64488282086628,
+      "mean": 57.0,
+      "contrast": 42.3,
+      "darkPct": 10.48,
+      "whitePct": 0.29,
+      "flatTilePct": 36.8
+    },
+    "1815": {
+      "id": "L04_courtroom",
+      "focus": 6.58351036517454,
+      "mean": 57.1,
+      "contrast": 42.4,
+      "darkPct": 10.44,
+      "whitePct": 0.29,
+      "flatTilePct": 33.3
+    },
+    "1830": {
+      "id": "L04_courtroom",
+      "focus": 6.504338766125505,
+      "mean": 57.2,
+      "contrast": 42.7,
+      "darkPct": 10.28,
+      "whitePct": 0.31,
+      "flatTilePct": 25.7
+    },
+    "1845": {
+      "id": "L04_courtroom",
+      "focus": 6.455936889472962,
+      "mean": 56.2,
+      "contrast": 40.6,
+      "darkPct": 10.01,
+      "whitePct": 0.0,
+      "flatTilePct": 27.8
+    },
+    "1860": {
+      "id": "L04_courtroom",
+      "focus": 4.483043966196023,
+      "mean": 57.9,
+      "contrast": 34.4,
+      "darkPct": 3.06,
+      "whitePct": 0.32,
+      "flatTilePct": 33.3
+    },
+    "1875": {
+      "id": "L04_courtroom",
+      "focus": 4.485588491647838,
+      "mean": 57.9,
+      "contrast": 34.4,
+      "darkPct": 3.06,
+      "whitePct": 0.32,
+      "flatTilePct": 34.0
+    },
+    "1890": {
+      "id": "L04_courtroom",
+      "focus": 4.489793415369734,
+      "mean": 57.9,
+      "contrast": 34.4,
+      "darkPct": 2.99,
+      "whitePct": 0.32,
+      "flatTilePct": 34.7
+    },
+    "1905": {
+      "id": "L04_courtroom",
+      "focus": 4.495288311927379,
+      "mean": 58.0,
+      "contrast": 34.5,
+      "darkPct": 3.13,
+      "whitePct": 0.3,
+      "flatTilePct": 34.0
+    },
+    "1920": {
+      "id": "L04_courtroom",
+      "focus": 4.501738176436675,
+      "mean": 57.7,
+      "contrast": 33.6,
+      "darkPct": 3.01,
+      "whitePct": 0.3,
+      "flatTilePct": 35.4
+    },
+    "1935": {
+      "id": "L04_courtroom",
+      "focus": 4.508844594032146,
+      "mean": 57.9,
+      "contrast": 34.5,
+      "darkPct": 3.11,
+      "whitePct": 0.34,
+      "flatTilePct": 33.3
+    },
+    "1950": {
+      "id": "L04_courtroom",
+      "focus": 4.5163062616952505,
+      "mean": 58.0,
+      "contrast": 34.7,
+      "darkPct": 3.07,
+      "whitePct": 0.34,
+      "flatTilePct": 31.9
+    },
+    "1965": {
+      "id": "L04_courtroom",
+      "focus": 4.523780553698042,
+      "mean": 58.1,
+      "contrast": 35.0,
+      "darkPct": 3.08,
+      "whitePct": 0.34,
+      "flatTilePct": 32.6
+    },
+    "1980": {
+      "id": "L04_courtroom",
+      "focus": 4.530930833067179,
+      "mean": 58.2,
+      "contrast": 35.3,
+      "darkPct": 3.0,
+      "whitePct": 0.34,
+      "flatTilePct": 31.9
+    },
+    "1995": {
+      "id": "L04_courtroom",
+      "focus": 4.537385993909267,
+      "mean": 57.8,
+      "contrast": 34.4,
+      "darkPct": 2.88,
+      "whitePct": 0.24,
+      "flatTilePct": 32.6
+    },
+    "2010": {
+      "id": "L04_courtroom",
+      "focus": 4.542777616404764,
+      "mean": 57.8,
+      "contrast": 34.4,
+      "darkPct": 2.87,
+      "whitePct": 0.24,
+      "flatTilePct": 33.3
+    },
+    "2025": {
+      "id": "L04_courtroom",
+      "focus": 4.546745006286839,
+      "mean": 57.9,
+      "contrast": 34.6,
+      "darkPct": 2.91,
+      "whitePct": 0.28,
+      "flatTilePct": 32.6
+    },
+    "2040": {
+      "id": "L04_courtroom",
+      "focus": 4.54893068298051,
+      "mean": 56.8,
+      "contrast": 32.0,
+      "darkPct": 2.58,
+      "whitePct": 0.0,
+      "flatTilePct": 35.4
+    },
+    "2049": {
+      "id": "L02_ad_stage",
+      "focus": 3.067589712789627,
+      "mean": 58.3,
+      "contrast": 40.8,
+      "darkPct": 11.32,
+      "whitePct": 0.0,
+      "flatTilePct": 36.1
+    },
+    "2055": {
+      "id": "L02_ad_stage",
+      "focus": 3.0643106846045347,
+      "mean": 58.3,
+      "contrast": 40.9,
+      "darkPct": 11.34,
+      "whitePct": 0.0,
+      "flatTilePct": 36.1
+    },
+    "2070": {
+      "id": "L02_ad_stage",
+      "focus": 3.0336062915065187,
+      "mean": 59.2,
+      "contrast": 43.5,
+      "darkPct": 11.99,
+      "whitePct": 0.29,
+      "flatTilePct": 33.3
+    },
+    "2085": {
+      "id": "L02_ad_stage",
+      "focus": 2.9858972292186237,
+      "mean": 59.5,
+      "contrast": 44.3,
+      "darkPct": 12.62,
+      "whitePct": 0.29,
+      "flatTilePct": 31.9
+    },
+    "2100": {
+      "id": "L02_ad_stage",
+      "focus": 2.9401007215912,
+      "mean": 59.4,
+      "contrast": 44.4,
+      "darkPct": 13.28,
+      "whitePct": 0.2,
+      "flatTilePct": 31.2
+    },
+    "2115": {
+      "id": "L02_ad_stage",
+      "focus": 2.9151015692858446,
+      "mean": 58.8,
+      "contrast": 43.6,
+      "darkPct": 13.44,
+      "whitePct": 0.0,
+      "flatTilePct": 32.6
+    },
+    "2119": {
+      "id": "L03_room",
+      "focus": 3.019166347463951,
+      "mean": 109.4,
+      "contrast": 65.5,
+      "darkPct": 4.37,
+      "whitePct": 0.0,
+      "flatTilePct": 27.8
+    },
+    "2130": {
+      "id": "L03_room",
+      "focus": 3.0218997001201062,
+      "mean": 110.2,
+      "contrast": 66.2,
+      "darkPct": 4.43,
+      "whitePct": 0.3,
+      "flatTilePct": 23.6
+    },
+    "2145": {
+      "id": "L03_room",
+      "focus": 3.0331714826010705,
+      "mean": 110.1,
+      "contrast": 66.3,
+      "darkPct": 4.61,
+      "whitePct": 0.26,
+      "flatTilePct": 23.6
+    },
+    "2160": {
+      "id": "L03_room",
+      "focus": 3.0508458527744864,
+      "mean": 109.6,
+      "contrast": 65.8,
+      "darkPct": 4.42,
+      "whitePct": 0.18,
+      "flatTilePct": 22.9
+    },
+    "2175": {
+      "id": "L03_room",
+      "focus": 3.0723955678907577,
+      "mean": 109.4,
+      "contrast": 65.7,
+      "darkPct": 4.44,
+      "whitePct": 0.22,
+      "flatTilePct": 23.6
+    },
+    "2190": {
+      "id": "L03_room",
+      "focus": 3.0952933337940562,
+      "mean": 109.6,
+      "contrast": 65.7,
+      "darkPct": 4.33,
+      "whitePct": 0.22,
+      "flatTilePct": 25.0
+    },
+    "2205": {
+      "id": "L03_room",
+      "focus": 3.1170117943304203,
+      "mean": 109.2,
+      "contrast": 65.1,
+      "darkPct": 4.26,
+      "whitePct": 0.0,
+      "flatTilePct": 28.5
+    },
+    "2220": {
+      "id": "L03_room",
+      "focus": 3.1350235418691854,
+      "mean": 109.2,
+      "contrast": 65.3,
+      "darkPct": 4.37,
+      "whitePct": 0.0,
+      "flatTilePct": 28.5
+    },
+    "2235": {
+      "id": "L03_room",
+      "focus": 3.146801140158599,
+      "mean": 109.2,
+      "contrast": 65.3,
+      "darkPct": 4.5,
+      "whitePct": 0.0,
+      "flatTilePct": 28.5
+    },
+    "2247": {
+      "id": "L03_room",
+      "focus": 3.1500361936879373,
+      "mean": 109.2,
+      "contrast": 65.3,
+      "darkPct": 4.53,
+      "whitePct": 0.0,
+      "flatTilePct": 29.2
+    }
+  },
+  "mouth_silence_guard_violations": 257
+}
