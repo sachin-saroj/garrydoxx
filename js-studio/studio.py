@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = 'garrydoxx-js-webgl-1'
-ALLOWED_LIB_EXTS = {'.js', '.mjs', '.json', '.png', '.jpg', '.jpeg', '.svg', '.woff2'}
+ALLOWED_LIB_EXTS = {'.js', '.mjs', '.json', '.png', '.jpg', '.jpeg', '.svg', '.woff2', '.glb'}
 
 
 def need(ok, msg):
@@ -129,7 +129,7 @@ def adapt_runtime(folder: Path, start_frame: int, end_frame: int, total_frames: 
             'render.mjs',
             "const types={html:'text/html',js:'text/javascript',m4a:'audio/mp4'}",
             "const types={html:'text/html',js:'text/javascript',mjs:'text/javascript',json:'application/json',"
-            "png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',svg:'image/svg+xml',woff2:'font/woff2',m4a:'audio/mp4'}"
+            "png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',svg:'image/svg+xml',woff2:'font/woff2',glb:'model/gltf-binary',m4a:'audio/mp4'}"
         )
     if width != 810 or height != 1440:
         change('index.html', 'width=810 height=1440', f'width={width} height={height}')
@@ -188,6 +188,12 @@ def episode_source_hashes(source: Path, m_source: dict) -> dict:
     return ep_hashes
 
 
+def v6_files():
+    base=ROOT/'character-v6'
+    return [p.relative_to(base).as_posix() for p in sorted((base/'cast').glob('*.js'))]+[
+        'acting.mjs','roles.mjs','actor.mjs','nandu.mjs','contact.mjs','blocking.mjs','shop.mjs']
+
+
 def copy_episode_tree(source: Path, dest: Path, m_source: dict) -> list[str]:
     extra_files = []
     for f in m_source:
@@ -209,6 +215,11 @@ def copy_episode_tree(source: Path, dest: Path, m_source: dict) -> list[str]:
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(lib_dir / rel, target)
         extra_files.append('lib/' + rel)
+    for rel in v6_files():
+        target=dest/'lib/v6'/rel
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_bytes((ROOT/'character-v6'/rel).read_bytes().replace(b"'./three.module.js'",b"'../../vendor/three.module.js'"))
+        extra_files.append('lib/v6/'+rel)
     tex_dir = ROOT / 'assets' / 'textures'
     for rel in dir_hashes(tex_dir):
         target = dest / 'assets' / 'textures' / rel
@@ -301,27 +312,40 @@ def main():
         ep = ROOT / 'episodes' / a.episode
         need(ep.resolve() == ep, 'episode path redirected')
         if a.mode == 'new':
-            ep.mkdir(parents=True, exist_ok=False)
+            need(not ep.exists() or all(x.name in {'plan.json','RESEARCH_EVIDENCE.md','preview_qa','assets'} for x in ep.iterdir()), 'Refusing to replace existing episode')
+            ep.mkdir(parents=True, exist_ok=True)
             for f in m['source']:
                 if f in ['film.js', 'market.js']:
                     continue
                 dest = ep / f
                 dest.parent.mkdir(exist_ok=True)
                 if f == 'cast.js':
-                    dest.write_text("// world-review-v1\nexport {cast,member,actions,expressions,drawActor,skeleton,performance as act} from './lib/ensemble.js'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport {createActor3D} from './lib/volume.js'\nexport const c=document.querySelector('canvas').getContext('2d')\nc.scale(1.5,1.5)\n", encoding='utf8')
+                    dest.write_text("// world-review-v1\nexport {cast,act,signature,stride,handoff} from './lib/v6/acting.mjs'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport {targets} from './lib/v6/contact.mjs'\nexport const c=document.querySelector('canvas').getContext('2d')\nc.scale(1.5,1.5)\n", encoding='utf8')
                 else:
                     shutil.copyfile(source / f, dest)
             (ep / 'episode.json').write_text(
-                json.dumps(dict(engine=ENGINE, slug=a.episode, frames=225, fps=30, seed=164, worlds={}), indent=2),
+                json.dumps(dict(engine=ENGINE, slug=a.episode, frames=225, fps=30, seed=164, worlds={}, opening={}, performance={}, grips=[], spatialGrips=[]), indent=2),
                 encoding='utf-8',
             )
+            print('Read PERFORMANCE.md. Declare opening, performance per shot and runtime performanceTrace before episode rendering.')
             print('Before rendering, declare grips in episode.json as [actor, firstFrame, lastFrame] entries. Use [] for scenes without grips. See ENSEMBLE.md.')
             print('Plan worlds and return camera focus evidence per WORLD.md before episode encoding.')
             print('Created', ep, 'Author film.js and market.js for this story before preview.')
             return
         source = ep
+        from tools.production_lock import before,check_trace,key
+        try:
+            creative=before(ep,episode)
+        except (ValueError,OSError,KeyError,TypeError) as e:
+            raise SystemExit(f'BLOCKED: {e}') from None
+        need(all((ep/name).is_file() for name in ('film.js','market.js','cast.js')),
+             'Author film.js and market.js with the V6 cast.js before preview')
         config = json.loads((ep / 'episode.json').read_text(encoding='utf-8'))
         from tools.world_review import validate as validate_world
+        from tools.world_review import LEGACY
+        from tools.delivery_guard import preflight
+        if config.get('slug') not in LEGACY:
+            preflight(ep)
         validate_world(config)
         count = config.get('frames')
         seed = config.get('seed', 164)
@@ -353,6 +377,8 @@ def main():
 
     need(a.out is not None, 'use --out with an output directory')
     out = a.out.resolve()
+    if (episode or preview) and 'final' in {part.lower() for part in out.parts}:
+        raise SystemExit('Render a review candidate outside final. Use tools/delivery_guard.py after inspection.')
     if a.resume and (episode or preview):
         out.mkdir(parents=True, exist_ok=True)
     else:
@@ -404,9 +430,37 @@ def main():
     width, height = (1080, 1920) if episode else (810, 1440)
     need(isinstance(config.get('grips'),list), 'Declare grips before rendering. See ENSEMBLE.md for the required trace format.')
     shots = resolve_shots(config, count, max(30, a.chunk_size))
+    if episode and config.get('slug') not in LEGACY:
+        note = ROOT / (a.episode.split('-')[0].upper()+'-REVIEW.md')
+        if note.is_file():
+            print('Read current shot corrections:',note,flush=True)
+        plan = config.get('performance')
+        need(isinstance(plan,dict) and plan and config.get('opening',{}).get('mode') in ('original','pinned'),
+             'Before episode rendering declare opening and performance in episode.json. See PERFORMANCE.md. Preview remains available.')
+        for sh in config.get('shots',[]):
+            spec=plan.get(sh['id'],{})
+            need(spec.get('type') in ('acting','prop','transfer','hold') and type(spec.get('peak')) is int
+                 and sh['start']<=spec['peak']<=sh['end'], 'Plan action and peak for '+sh['id']+' in PERFORMANCE.md')
     audio_hash = sha(a.audio)
+    from itertools import groupby
+    from tools.performance import fingerprint, digest, action
+    from tools.shot_scan import inspect as inspect_motion
+    src_digest = fingerprint(source)
     ep_hashes = episode_source_hashes(source, m['source'])
+    if not config.get('performance'):
+        print('REVIEW ONLY: missing performance plan. See PERFORMANCE.md. Delivery disabled.', flush=True)
+
+    def diagnose(rows):
+        summary = inspect_motion(rows)
+        print('Shot evidence', rows[0]['shot'], summary, flush=True)
+        if config.get('performance') and episode:
+            for name, block in groupby(rows, key=lambda row: row['shot']):
+                seq=list(block)
+                if any(s['id']==name and s['start']==seq[0]['f'] and s['end']==seq[-1]['f'] for s in shots):
+                    action({**config, 'performance':{name:config['performance'][name]}, 'frames':len(seq)}, seq, start=seq[0]['f'])
     lib_hashes = dir_hashes(ROOT / 'lib')
+    lib_hashes.update({'v6/'+rel:sha(ROOT/'character-v6'/rel) for rel in v6_files()})
+    lib_hashes['capture']=sha(ROOT/'capture.js')
     tex_hashes = dir_hashes(ROOT / 'assets' / 'textures')
     for k, v in tex_hashes.items():
         lib_hashes['textures/' + k] = v
@@ -444,6 +498,7 @@ def main():
             if not a.no_checkpoints and checkpoint_valid(cp_dir, cp_key, start, end, (width, height)):
                 audit = json.loads((cp_dir / 'audit.json').read_text(encoding='utf-8'))
                 validate_world(config, audit['samples'])
+                diagnose(audit['samples'])
                 gpu_renderer = audit.get('renderer', gpu_renderer)
                 for f in range(start, end + 1):
                     fname = f'{f:03d}.jpg'
@@ -460,6 +515,7 @@ def main():
             stage_dir.mkdir(parents=True)
             audit = render_shot(source, m['source'], a.audio, shot, count, width, height, episode, stage_dir / 'frames')
             validate_world(config, audit['samples'])
+            diagnose(audit['samples'])
             gpu_renderer = audit.get('renderer', gpu_renderer)
             (stage_dir / 'audit.json').write_text(json.dumps(audit), encoding='utf-8')
             (stage_dir / 'manifest.json').write_text(json.dumps({
@@ -482,6 +538,11 @@ def main():
         need(verify_jpeg(assembled / expect[-1], (width, height)), 'last frame corrupt')
         need([s['f'] for s in all_samples] == list(range(count)), 'incomplete assembled renderer trace')
 
+        need(src_digest==fingerprint(source) and sha(a.audio)==audio_hash, 'Inputs changed during render. Resume with stable sources.')
+        if episode and config.get('performance'):
+            action(config, all_samples)
+        check_trace(all_samples)
+        need(key(ep)==creative,'Creative inputs changed while rendering')
         # Copy representative stills & audit.json
         (out / 'audit.json').write_text(json.dumps({'renderer': gpu_renderer, 'samples': all_samples}), encoding='utf-8')
         from tools.world_review import verify as verify_world
@@ -493,6 +554,8 @@ def main():
         for sh in shots:
             key_indices.add(sh['start'])
             key_indices.add(sh['end'])
+        key_indices.update(s['peak'] for s in config.get('performance',{}).values())
+        key_indices.update(i for i,row in enumerate(all_samples) if i and row.get('shot')!=all_samples[i-1].get('shot'))
         for idx in sorted(i for i in key_indices if 0 <= i < count):
             fname = f'{idx:03d}.jpg'
             shutil.copyfile(assembled / fname, out / fname)
@@ -532,6 +595,10 @@ def main():
             'audio': True,
             'audio_sha256': audio_hash,
             'movie_sha256': sha(movie_final),
+            'creative_sha256': creative,
+            'source_sha256': src_digest,
+            'audit_sha256': digest(out/'audit.json'),
+            'slug': a.episode,
             'artistic': 'REVIEW',
             'mode': a.mode,
             'shots': len(shots),

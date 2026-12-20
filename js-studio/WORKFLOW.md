@@ -1,8 +1,11 @@
 # GarryDoxx JS production handoff
 
+**Active V6 direction** — Read .agents/skills/garrydoxx-animation-studio/references/v6-production.md first for all new GarryDox episodes. Use illustrated C001–C144, GARRY and NANDU in garrydoxx-js-webgl-1. The V6 contract supersedes earlier casting, plan scoring, preview and release instructions. Only story gate exit 0 proceeds. Keep old rigs for historical edits. No automatic publishing.
+
+
 ## Entry point
 
-Read ENSEMBLE.md for the current actor library and mandatory per-frame evidence before starting an episode.
+Read character-v6/README.md for the current actor library and mandatory per-frame evidence before starting an episode.
 
 Use the repository root and read AGENTS.md, both .agents/rules production files and .agents/skills/garrydoxx-animation-studio/SKILL.md. Confirm the active renderer by running:
 
@@ -27,7 +30,7 @@ Run this editorial + visual-hook gate **before** building `market.js`/`film.js` 
 python js-studio/tools/hook_gate.py js-studio/episodes/<slug>/plan.json
 ```
 
-Use `js-studio/episodes/_template/plan.json` as the schema baseline. Every new episode plan MUST clear all checks below (`exit 0` clean pass, `exit 2` allowed with warnings after review, `exit 1` BLOCKED — fix plan before preview):
+Use `js-studio/episodes/_template/plan.json` as the schema baseline. Every new episode plan MUST clear all checks below (`exit 0` clean pass, `exit 2` requires corrections before rendering, `exit 1` BLOCKED — fix plan before preview):
 
 1. **Concrete subject + 2s paradox:** One event-first incident (*"Ek aadmi/cheez, ek jagah, ek ajeeb ghatna"*); internal twist lenses only. Must show a visually renderable hero object/person/place (`concrete_subject_in_frame: true`) + detectable contradiction in 0–2s (`paradox_detected_in_2s: true`), `<= 14` words.
 2. **Triple Hook (0–3s):** `triple_hook` must specify all three: **`context`** (immediate audio + visual + caption same event promise), **`lean`** (curiosity direction), and **`snapback`** (contrarian turn/twist tension — always truthful, never invented).

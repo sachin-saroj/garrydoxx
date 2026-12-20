@@ -3,6 +3,9 @@ trigger: always_on
 description: For every GarryDoxx Short, apply this production workflow with 01-garrydoxx-animation.md. Preserve original audio and show a corrected 6–10 second proof before full production unless the user waives that step.
 ---
 
+**Active V6 direction** — Read .agents/skills/garrydoxx-animation-studio/references/v6-production.md first for all new GarryDox episodes. Use illustrated C001–C144, GARRY and NANDU in garrydoxx-js-webgl-1. The V6 contract supersedes earlier casting, plan scoring, preview and release instructions. Only story gate exit 0 proceeds. Keep old rigs for historical edits. No automatic publishing.
+
+
 # GarryDoxx production master continued
 
 Applies to video work together with 01-garrydoxx-animation.md. Follow the user's current scope. These rules do not schedule jobs, authorize uploads or start a video upon loading.

@@ -1,16 +1,12 @@
-# Research Evidence — `shopping-cart-fake-crowd`
+# Shopping cart | historical incident
 
-- **Claim Type:** `real_event`
-- **Fact-Check Status:** `verified`
-- **Last Checked:** `2026-12-20`
+1937 mein Oklahoma City ke Sylvan Goldman ne shopping trolley chalane ke liye models hire kiye.
 
-## Documented Facts (Verified via Web Search)
-- **1937 Oklahoma City Origin:** Sylvan Goldman, owner of the **Humpty Dumpty** grocery chain in Oklahoma City, teamed up with mechanic **Fred Young** to invent the first folding shopping cart ("folding basket carriage", inspired by a folding chair with two wire baskets). *(Sources: Oklahoma Historical Society / okhistory.org, Economic Times)*
-- **Launch Flop (June 4, 1937):** When introduced in his Humpty Dumpty store, shoppers largely rejected the carts — women felt they resembled baby strollers, and men considered pushing a cart weak / emasculating. *(Sources: Montgomery College historical note)*
-- **Hired Fake Shoppers:** To break the social resistance, Goldman hired actors and models to walk up and down the aisles confidently pushing carts and loading groceries. Real shoppers imitated them quickly, sparking mainstream adoption. *(Sources: Montgomery College, Economic Times)*
+Smithsonian Magazine covers the June 1937 store introduction, shopper resistance and hiring models.
+https://www.smithsonianmag.com/history/industrious-grocer-1930s-wanted-make-easier-customers-buy-more-just-needed-push-180987633/
 
-## `dramatized_for_story`
-- The exact spoken dialogue lines and the evening closing image of *"the same morning mocker tugging on the last cart handle"* are dramatized story moments summarizing the documented turnaround.
+Oklahoma Historical Society describes Goldman, Humpty Dumpty, the 1937 cart and paid demonstration leading to uptake.
+https://www.okhistory.org/historycenter/atour
 
-## `needs_verification` (Before Final Upload)
-- Double-check **no rupee currency anachronism** creeps into voiceover/visuals when depicting 1937 Oklahoma (keep `"folded cash note"` generic rather than `"rupee note"` or `"$"`).
+## Dramatization
+The close-up payment, shoppers, dialogue, aisle order and final matching basket shots are illustrative reenactments. No same-day rush, exact number of days or invented sales total.

@@ -1,7 +1,7 @@
 # Research Evidence — `pen-cap-hole-lifesaver`
 
 - **Claim Type:** `real_event`
-- **Fact-Check Status:** `verified`
+- **Fact-Check Status:** pending editorial review
 - **Last Checked:** `2026-12-20`
 
 ## Documented Facts (Verified via Web Search)

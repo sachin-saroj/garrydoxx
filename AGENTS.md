@@ -1,4 +1,7 @@
-# GarryDox (`@garrydox`, formerly `SideNote`) — Workspace Agent Rules (Anti-Amnesia Protocol)
+# GarryDox (`@garrydoxx`, formerly `SideNote`) — Workspace Agent Rules (Anti-Amnesia Protocol)
+
+**Active V6 direction** — Read .agents/skills/garrydoxx-animation-studio/references/v6-production.md first for all new GarryDox episodes. Use illustrated C001–C144, GARRY and NANDU in garrydoxx-js-webgl-1. The V6 contract supersedes earlier casting, plan scoring, preview and release instructions. Only story gate exit 0 proceeds. Keep old rigs for historical edits. No automatic publishing.
+
 
 For every GarryDoxx video task, including resumed work, read and apply both parts of the permanent production master before planning or rendering. If a rule appears only as a summary, open the full file from the repository root.
 

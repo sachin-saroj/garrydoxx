@@ -1,75 +1,141 @@
 {
   "slug": "shopping-cart-fake-crowd",
-  "title": "Dukandaar Ne Khali Trolleys Ke Liye Actors Hire Kiye",
+  "title": "Is Dukaan Mein Customer Ko Paise Milte The",
   "language": "hinglish",
   "claim_type": "real_event",
   "fact_check_status": "verified",
   "research_evidence_path": "js-studio/episodes/shopping-cart-fake-crowd/RESEARCH_EVIDENCE.md",
   "internal_twist_lens": "money_trap_or_jugaad",
-  "event_summary": "1937 mein Sylvan Goldman ne pehli folding shopping cart banayi par logon ne usse haath tak nahi lagaya — unhone nakli shoppers ko paise dekar trolleys ghumwayi aur shaam tak poori dukaan mein bheed lag gayi.",
-  "hook_0_3s": "Is dukandaar ne khali trolleys ghumane ke liye actors hire kiye.",
+  "event_summary": "1937 mein Oklahoma City ke Sylvan Goldman ne shopping trolley chalane ke liye models hire kiye.",
+  "hook_0_3s": "Is dukandaar ne customers ko shopping karne ke paise diye.",
   "triple_hook": {
     "context": "1937 ke grocery store entrance pe chamakti wire shopping trolleys ki line.",
     "lean": "Dukaandaar ne socha log zyada saaman lenge — par kisi ne haath tak nahi lagaya.",
-    "snapback": "Tab usne nakli shoppers ko paise dekar khali trolleys ghumwayi, aur shaam tak bheed toot padi."
+    "snapback": "Isliye Goldman ne models hire kiye. Woh aam customers ki tarah trolley mein saamaan bharne lage."
   },
   "concrete_subject_in_frame": true,
   "concrete_subject_name": "1937 metal folding-chair-frame shopping cart with wire baskets",
   "paradox_detected_in_2s": true,
   "frame0_mid_action": true,
   "camera_moving_at_frame0": true,
-  "frame0_visual": "Hired actor rolling an empty metal wire cart swiftly down an empty grocery aisle as camera tracks beside the spinning wheel.",
+  "frame0_visual": "Shopkeeper presses a note into the shopper’s palm",
   "second_visual_beat_sec": 2.2,
-  "second_visual_beat_desc": "Owner slips a folded cash note into the actor's hand behind a cereal shelf.",
-  "thumbnail_text": "NAKLI BHEED",
+  "second_visual_beat_desc": "Shopper grips a cart instead of walking away",
+  "thumbnail_text": "PAID CUSTOMER",
   "thumbnail_hero_object": true,
   "thumbnail_scale_figure": true,
   "ending_type": "physical_image",
-  "ending_text": "Evening rush inside the grocery store — the same man who mocked the cart in the morning tugs stubbornly on the handle of the last folding basket while the owner quietly rolls another stack out from the back room.",
-  "duration_sec": 62,
+  "ending_text": "Real shopper pulls the next handle",
+  "duration_sec": 51,
   "shot_count": 15,
   "thumbnail": {
     "hero_object": "Vintage 1937 wire folding shopping cart spotlighted in an empty grocery aisle",
     "scale_figure": "Small deadpan Garry capybara leaning on the metal handle",
-    "text": "NAKLI BHEED",
+    "text": "PAID CUSTOMER",
     "word_count": 2
   },
   "description_lines": {
     "hook": "1937 mein pehli baar dukaan mein shopping trolley aayi — aur log use chhoone se bhi sharma rahe the.",
-    "context": "Sylvan Goldman ke is ajeeb idea ne aakhirkar poori duniya ke supermarkets badal diye."
+    "context": "Goldman ko apni dukaan mein customers hire karne pade."
   },
-  "hashtags": ["#GarryDox", "#Shorts", "#Hinglish", "#RealStory", "#Kahani"],
-  "pinned_comment": "Kya aap kabhi bina soche us dukaan mein gaye ho jahan pehle se bheed dikhi ho?",
+  "hashtags": [
+    "#shorts",
+    "#GarryDox",
+    "#hindistory",
+    "#kahani",
+    "#ShoppingCart"
+  ],
+  "pinned_comment": "Tum pehli trolley uthate ya kisi aur ka wait karte?",
   "script_beats": [
     {
-      "t": "0-2s",
+      "t": "0-3s",
       "beat": "hook",
-      "narration": "Is dukandaar ne khali trolleys ghumane ke liye actors hire kiye."
+      "narration": "Is dukandaar ne customers ko shopping karne ke paise diye.",
+      "action": "Shopkeeper presses a note into the shopper’s palm",
+      "consequence": "Shopper grips a cart instead of walking away"
     },
     {
-      "t": "2-4s",
+      "t": "3-7s",
       "beat": "context",
-      "narration": "Dekho hua kya — 1937 mein Sylvan Goldman ne pehli shopping trolley banayi thi."
+      "narration": "1937 mein Oklahoma City ke Sylvan Goldman ki dukaan mein ek dikkat thi.",
+      "action": "Track past baskets to Goldman watching checkout",
+      "consequence": "A customer stops at the shelf"
     },
     {
-      "t": "4-25s",
-      "beat": "setup_mockery",
-      "narration": "Unhe laga log zyada saaman lenge. Par entry par rakhi trolleys ko kisi ne chhua tak nahi! Aadmiyon ne bola hum itne kamzor nahi ki pahiye chahiye. Auraton ne has ke kaha, main abhi baby stroller chalana band karke aayi hoon!"
+      "t": "7-11s",
+      "beat": "stakes",
+      "narration": "Tokri bhaari hote hi log seedha bill banwane pahunch jaate.",
+      "action": "Wrist dips under basket weight",
+      "consequence": "Customer puts a tin back"
     },
     {
-      "t": "25-40s",
-      "beat": "escalation_wait_turn",
-      "narration": "Do din dukaan mein saari trolleys dhool khati rahi. Wait — toh Goldman ne trolley tod di? Nahi! Agli subah usne chupke se aam logon ko paise diye, aur kaha bas dukaan mein khali trolley ghumate raho aur ek-do cheezein daalte raho."
+      "t": "11-15s",
+      "beat": "decision",
+      "narration": "Goldman ne socha, tokri haath mein uthaane ki zaroorat hi kya hai?",
+      "action": "Goldman studies a folding chair and basket",
+      "consequence": "Camera drops to the chair feet"
     },
     {
-      "t": "40-56s",
-      "beat": "analogy_reveal",
-      "narration": "Asli baat yeh hai: insaan pehla kadam lene se darta hai, par bheed ko follow turant karta hai — bilkul khaali shaadi ke buffet par sab rukte hain, par jaise hi ek banda plate uthata hai poori line lag jaati hai."
+      "t": "15-20s",
+      "beat": "invention",
+      "narration": "Ek folding chair jaisa frame, neeche pahiye, aur upar neeche do tokriyaan. Trolley taiyaar!",
+      "action": "Fit baskets to wheeled frame",
+      "consequence": "Both baskets roll down aisle"
     },
     {
-      "t": "56-62s",
-      "beat": "physical_ending",
-      "narration": "Shaam ko wahi aadmi jo subah has raha tha — aakhiri trolley ke handle ke liye kheencha-taani kar raha tha."
+      "t": "20-26s",
+      "beat": "friction",
+      "narration": "Par kuch aadmiyon ko laga, itni si tokri ke liye pahiye liye toh log kamzor samjhenge.",
+      "action": "Buyer flexes and lifts his heavy basket",
+      "consequence": "He walks around the trolley"
+    },
+    {
+      "t": "26-31s",
+      "beat": "rejection",
+      "narration": "Kuch auraton ne kaha, bachchon ki gaadi dhakelna abhi toh chhoda hai!",
+      "action": "Shopper pushes handle back toward Goldman",
+      "consequence": "Goldman catches the rolling frame"
+    },
+    {
+      "t": "31-35s",
+      "beat": "question",
+      "narration": "Ab jis cheez ko koi chhoona nahi chahta, use chalwayega kaun?",
+      "action": "Hold on the untouched handle as hands pass",
+      "consequence": "Goldman looks from cart to crowd"
+    },
+    {
+      "t": "35-41s",
+      "beat": "payoff",
+      "narration": "Isliye Goldman ne models hire kiye. Woh aam customers ki tarah trolley mein saamaan bharne lage.",
+      "action": "Match the opening hand to the same paid shopper",
+      "consequence": "A tin drops into the basket"
+    },
+    {
+      "t": "41-46s",
+      "beat": "analogy",
+      "narration": "Jaise shaadi mein buffet pe pehli plate uthane mein sabko sharam aati hai.",
+      "action": "Witness looks at empty carts then at shopper",
+      "consequence": "His feet turn toward the rack"
+    },
+    {
+      "t": "46-51s",
+      "beat": "sting",
+      "narration": "Bas ek banda shuru kare. Ab Goldman ki trolley asli customers khud dhakel rahe the.",
+      "action": "Real shopper pulls the next handle",
+      "consequence": "Match back to the opening without the payment"
     }
-  ]
+  ],
+  "incident": "1937 mein Oklahoma City ke Sylvan Goldman ne shopping trolley chalane ke liye models hire kiye.",
+  "viewer_question": "Ab jis cheez ko koi chhoona nahi chahta, use chalwayega kaun?",
+  "evidence_sha256": "977def1d432b75d053fb926bcbbf90a5cf14831b05d8073f3f5f43a7cfd62e0e",
+  "verified_claims": [
+    {
+      "fact": "1937 mein Oklahoma City ke Sylvan Goldman ne shopping trolley chalane ke liye models hire kiye.",
+      "sources": [
+        "https://www.smithsonianmag.com/history/industrious-grocer-1930s-wanted-make-easier-customers-buy-more-just-needed-push-180987633/",
+        "https://www.okhistory.org/historycenter/atour"
+      ]
+    }
+  ],
+  "dramatization_notes": "The close-up payment, shoppers, dialogue, aisle order and final matching basket shots are illustrative reenactments. No same-day rush, exact number of days or invented sales total."
 }

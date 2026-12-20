@@ -117,7 +117,7 @@ def write_report(
         f"python js-studio/studio.py new --episode {slug}",
         f"# Author js-studio/episodes/{slug}/market.js and film.js (matching plan.json Frame 0 spec)",
         f"python js-studio/studio.py preview --episode {slug} --audio js-studio/episodes/{slug}/assets/preview_7_5s.m4a --out js-studio/runs/{slug}-preview-01",
-        f"python js-studio/tools/preview_hook_qa.py {slug} --video js-studio/runs/{slug}-preview-01/candidate.mp4",
+        f"python js-studio/tools/preview_hook_qa.py {slug} --video js-studio/runs/{slug}-preview-01/preview.mp4",
     ]
 
     lines = [
@@ -173,6 +173,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--video", help="Optional explicit path to rendered 6-10s preview MP4")
     args = parser.parse_args(argv)
 
+    import re
+    if not re.fullmatch('[a-z0-9][a-z0-9-]{1,55}',args.slug): return 1
     ep_dir = REPO_ROOT / "js-studio" / "episodes" / args.slug
     plan_path = ep_dir / "plan.json"
     if not plan_path.exists():
@@ -181,7 +183,14 @@ def main(argv: list[str] | None = None) -> int:
 
     plan = json.loads(plan_path.read_text(encoding="utf-8-sig"))
     out_dir = ep_dir / "preview_qa"
-    video_path = find_preview_video(args.slug, args.video)
+    video_path = Path(args.video).resolve() if args.video else None
+    if video_path:
+        manifest=json.loads((video_path.parent/'run.json').read_text(encoding='utf8'))
+        import hashlib
+        if not (video_path.name=='preview.mp4' and manifest.get('mode')=='preview'
+                and manifest.get('slug')==args.slug and manifest.get('frames')==225
+                and manifest.get('movie_sha256')==hashlib.sha256(video_path.read_bytes()).hexdigest()):
+            raise SystemExit('Wrong preview or changed video')
     ffmpeg_ok = shutil.which("ffmpeg") is not None
 
     extracted: list[Path] = []
@@ -213,7 +222,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  Contact sheet: {sheet_path.as_posix()}")
         print(f"  Report: {report_path.as_posix()}")
         print("  STATUS: FRAMES_EXTRACTED_PENDING_HUMAN_SIGNOFF")
-        return 0
+        return 2  # extraction never grants approval
 
     print(f"PREVIEW_QA [{args.slug}]: NO preview MP4 found (or ffmpeg unavailable) — did NOT fake output.")
     print(f"  Report: {report_path.as_posix()}")

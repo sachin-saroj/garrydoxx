@@ -1,5 +1,8 @@
 # GarryDoxx Episode Production Brief (Event-First Kahani)
 
+**Active V6 direction** — Read .agents/skills/garrydoxx-animation-studio/references/v6-production.md first for all new GarryDox episodes. Use illustrated C001–C144, GARRY and NANDU in garrydoxx-js-webgl-1. The V6 contract supersedes earlier casting, plan scoring, preview and release instructions. Only story gate exit 0 proceeds. Keep old rigs for historical edits. No automatic publishing.
+
+
 Copy into `shorts/<slug>/PRODUCTION_BRIEF.md` before building `js-studio/episodes/<slug>/`.
 Read [narrative research blueprint](narrative_research_blueprint.md) before filling Section 0–1.
 
@@ -48,7 +51,7 @@ Read [narrative research blueprint](narrative_research_blueprint.md) before fill
 | | `PRODUCTION_READY` / `NEW` | | | |
 
 ## 3. Cast Lineup & Compatibility
-- **Characters (GD01–GD54, distinct silhouettes, no recolour-only clones):**
+- **Characters (C001–C144, distinct silhouettes, no recolour-only clones):**
 - **Garry role (if cast — omit irrelevant cameos):**
 - **Moves & Grips:**
 

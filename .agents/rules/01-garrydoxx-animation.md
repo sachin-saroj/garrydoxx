@@ -3,6 +3,9 @@ trigger: always_on
 description: Direct new GarryDoxx Shorts with the approved JS studio and verify story-specific motion before rendering.
 ---
 
+**Active V6 direction** — Read .agents/skills/garrydoxx-animation-studio/references/v6-production.md first for all new GarryDox episodes. Use illustrated C001–C144, GARRY and NANDU in garrydoxx-js-webgl-1. The V6 contract supersedes earlier casting, plan scoring, preview and release instructions. Only story gate exit 0 proceeds. Keep old rigs for historical edits. No automatic publishing.
+
+
 # GarryDoxx JavaScript production master
 
 Apply the relevant sections to every future GarryDoxx video task, including resumed projects. A specific current user request takes priority. Loading this rule does not start a production, change a workspace or authorize publication. For a script, audit or still request, do only the requested work. For a full video, execute the production and deliver working files.
@@ -31,7 +34,7 @@ Look for Ref-1.mp4 through Ref-6.mp4 in the repository's Ricks Clips_s Reference
 
 Before modelling, choose each character's job, age, status, era, geography, motivation, relationship and emotional starting point. Vary head and body proportions, height, hairline, facial hair, eyebrows, clothing silhouette, accessories, posture, gestures, pace and gait. Check the lineup at phone size and in silhouette without colour. Give crowds distinct designs and tasks.
 
-For human roles choose GD01 through GD54 from js-studio/ENSEMBLE.md and lib/ensemble.js. Use member(id) and createActor3D() in production. Reserve drawActor() for gallery and head rendering. Test actual contact meshes with round, wrap or pinch. Keep one design per role. Driver, student, waiter, cook, clerk and traveller are starting points. Extend the library when the story needs a new character. A philosopher might have a worn robe and relaxed posture, a king layered textiles and measured gestures, a scammer calculated glances, a shopkeeper rolled sleeves and defensive hands, an engineer period workwear and precise movement. Avoid hoodie clones.
+
 
 ## 6. Garry
 

@@ -1126,6 +1126,9 @@ def _load_thumb_bytes(path: Path) -> tuple[bytes, str]:
 
 def cmd_upload(args) -> int:
     vid_path = Path(args.file)
+    sys.path.insert(0,str(REPO_ROOT/'js-studio'))
+    from tools.production_lock import upload_check
+    upload_check(vid_path.resolve())
     if not vid_path.exists():
         raise FileNotFoundError(f"Video file not found: {vid_path}")
 

@@ -1,0 +1,11 @@
+frames/
+node_modules/
+Cast-Studio.html
+*.wav
+*.mp4
+*.jpg
+!reference.jpg
+stats.json
+audit.json
+sample.json
+tests.json

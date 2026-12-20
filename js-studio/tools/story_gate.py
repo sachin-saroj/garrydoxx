@@ -9,16 +9,16 @@ packaging sanity before preview/final render:
   - Frame 0 visual hook (mid-action, camera moving, second visual beat <= 2.5s)
   - Fact-check evidence gate (`claim_type`, `fact_check_status`, `research_evidence_path`)
   - Natural Hinglish + Indian currency lock (blocks '$' in Hinglish plans)
-  - Packaging lint: blocks multi-`₹` poster titles (single price like ₹5/₹20 allowed),
-    blocks thumbnail > 2 words, blocks `₹`/crore/lakh poster text on thumbnails
+  - Packaging lint: blocks multi-`â‚¹` poster titles (single price like â‚¹5/â‚¹20 allowed),
+    blocks thumbnail > 2 words, blocks `â‚¹`/crore/lakh poster text on thumbnails
   - Physical-image ending (blocks verbal summary / moral / CTA)
   - Shot rhythm diagnostic (warns > 6.5s slow or < 2.0s choppy; guide, not quota)
-  - Rule-based transparent hook_score (0-100)
+  - Structural checks only, no automatic creative score
 
 Exit codes:
   0 = [PASS]    No errors, no warnings
   1 = [BLOCKED] One or more ERRORs (fix plan before preview/render)
-  2 = [WARN]    No errors, one or more WARNs (allowed after human review)
+  2 = [WARN]    No errors, one or more WARNs (resolve before rendering)
 """
 
 from __future__ import annotations
@@ -207,17 +207,17 @@ def validate_plan(
     # 5. Thumbnail Story-Frame & packaging lint (max 10 pts)
     thumb_words = _word_count(thumb_text)
     if thumb_words > 2:
-        errors.append(f"'thumbnail_text' has {thumb_words} words ({thumb_text!r}) — max 2 words (story-frame).")
+        errors.append(f"'thumbnail_text' has {thumb_words} words ({thumb_text!r}) â€” max 2 words (story-frame).")
     else:
         score += 5
-    # Block finance-poster numbers (₹ / crore / lakh / numeric price) on thumbnails
-    # even though a SINGLE concrete price (e.g. ₹5 or ₹20) is allowed inside the title/hook.
+    # Block finance-poster numbers (â‚¹ / crore / lakh / numeric price) on thumbnails
+    # even though a SINGLE concrete price (e.g. â‚¹5 or â‚¹20) is allowed inside the title/hook.
     if thumb_text and (
-        "₹" in thumb_text
+        "â‚¹" in thumb_text
         or re.search(r"\b(crore|cr|lakh|rupee|rs\.?)\b", thumb_text.lower())
     ):
         errors.append(
-            f"'thumbnail_text' ({thumb_text!r}) contains currency/poster pattern — keep story-frame 0-2 words without ₹/Crore/Lakh."
+            f"'thumbnail_text' ({thumb_text!r}) contains currency/poster pattern â€” keep story-frame 0-2 words without â‚¹/Crore/Lakh."
         )
     if not thumb_hero_ok:
         errors.append("'thumbnail_hero_object' must be true (1 clear lit hero object).")
@@ -252,7 +252,7 @@ def validate_plan(
         errors.append(f"Invalid 'claim_type': {claim_type!r} (expected one of {VALID_CLAIM_TYPES}).")
 
     if fact_status == "pending":
-        errors.append("'fact_check_status' is 'pending' — blocks final render/upload until evidence is verified.")
+        errors.append("'fact_check_status' is 'pending' â€” blocks final render/upload until evidence is verified.")
     elif fact_status and fact_status not in VALID_FACT_STATUSES:
         errors.append(f"Invalid 'fact_check_status': {fact_status!r} (expected one of {VALID_FACT_STATUSES}).")
 
@@ -282,13 +282,13 @@ def validate_plan(
     if language == "hinglish":
         triple_text = " ".join(str(triple.get(k) or "") for k in ("context", "lean", "snapback")) if isinstance(triple, dict) else ""
         if "$" in title:
-            errors.append("Title contains '$' while language is 'hinglish' (use Indian ₹ / Lakh / Crore).")
+            errors.append("Title contains '$' while language is 'hinglish' (use Indian â‚¹ / Lakh / Crore).")
         if "$" in hook:
-            errors.append("'hook_0_3s' contains '$' while language is 'hinglish' (use Indian ₹ / Lakh / Crore).")
+            errors.append("'hook_0_3s' contains '$' while language is 'hinglish' (use Indian â‚¹ / Lakh / Crore).")
         if "$" in triple_text:
-            errors.append("'triple_hook' contains '$' while language is 'hinglish' (use Indian ₹ / Lakh / Crore).")
+            errors.append("'triple_hook' contains '$' while language is 'hinglish' (use Indian â‚¹ / Lakh / Crore).")
         if "$" in script_text:
-            errors.append("'script_beats' contains '$' while language is 'hinglish' (use Indian ₹ / Lakh / Crore).")
+            errors.append("'script_beats' contains '$' while language is 'hinglish' (use Indian â‚¹ / Lakh / Crore).")
 
     # 10. Title checks (max 5 pts + packaging lint)
     if not title:
@@ -297,15 +297,15 @@ def validate_plan(
         title_l = title.lower()
         has_q = "?" in title or bool(re.search(r"\bkyun\b", title_l))
         if has_q:
-            warnings.append("Title contains '?' or 'kyun' — prefer an event-first paradox statement.")
+            warnings.append("Title contains '?' or 'kyun' â€” prefer an event-first paradox statement.")
         else:
             score += 5
-        # Single concrete price exception: one '₹' figure (e.g., "₹5 Ke Pen", "₹20 Ki Pudding")
-        # anchors a physical object and is ALLOWED in titles/hooks. Only repeated '₹X ... ₹Y'
+        # Single concrete price exception: one 'â‚¹' figure (e.g., "â‚¹5 Ke Pen", "â‚¹20 Ki Pudding")
+        # anchors a physical object and is ALLOWED in titles/hooks. Only repeated 'â‚¹X ... â‚¹Y'
         # money-poster patterns are blocked as ERROR.
-        if title.count("₹") >= 2:
+        if title.count("â‚¹") >= 2:
             errors.append(
-                f"Title contains {title.count('₹')} '₹' symbols (₹X ... ₹Y money-poster pattern) — keep story-first."
+                f"Title contains {title.count('â‚¹')} 'â‚¹' symbols (â‚¹X ... â‚¹Y money-poster pattern) â€” keep story-first."
             )
 
     # 11. Pacing / shot rhythm diagnostic (guide, not quota)
@@ -325,17 +325,22 @@ def validate_plan(
         avg_shot_len = float(duration_sec) / float(shot_count)
         if avg_shot_len > 6.5:
             warnings.append(
-                f"Average shot length is {avg_shot_len:.2f}s (> 6.5s) — slow pacing risk (target ~3-5s motivated beats)."
+                f"Average shot length is {avg_shot_len:.2f}s (> 6.5s) â€” slow pacing risk (target ~3-5s motivated beats)."
             )
         elif avg_shot_len < 2.0:
             warnings.append(
-                f"Average shot length is {avg_shot_len:.2f}s (< 2.0s) — choppy pacing risk (avoid fake hard-cut quotas)."
+                f"Average shot length is {avg_shot_len:.2f}s (< 2.0s) â€” choppy pacing risk (avoid fake hard-cut quotas)."
             )
 
+    if __package__:
+        from .editorial import check
+    else:
+        from editorial import check
+    errors.extend(check(plan,plan_path))
     stats = {
         "language": language,
         "hook_words": hook_words,
-        "hook_score": min(100, score),
+        "structure_points": min(100, score) if not errors else None,
         "second_visual_beat_sec": second_beat_sec,
         "thumb_words": thumb_words,
         "claim_type": claim_type or "missing",
@@ -374,7 +379,7 @@ def main(argv: list[str] | None = None, tool_label: str = "Story/Hook Gate") -> 
 
     print(f"{tool_label}: {path.as_posix()} | Title: {title}")
     print(
-        f"  Stats: lang={stats.get('language')} | hook_score={stats.get('hook_score')}/100 "
+        f"  Stats: lang={stats.get('language')} | structure_only={stats.get('structure_points')} (creative quality unscored) "
         f"| hook_words={stats.get('hook_words')} | beat2={beat2} | thumb_words={stats.get('thumb_words')} "
         f"| claim={stats.get('claim_type')} | fact_check={stats.get('fact_check_status')} "
         f"| duration={stats.get('duration_sec')}s | shots={stats.get('shot_count')} | avg_shot={avg_s}"
@@ -389,7 +394,7 @@ def main(argv: list[str] | None = None, tool_label: str = "Story/Hook Gate") -> 
         print(f"RESULT: [BLOCKED] ({len(errors)} error(s), {len(warnings)} warning(s))")
         return 1
     if warnings:
-        print(f"RESULT: [WARN] (0 errors, {len(warnings)} warning(s) — allowed after review)")
+        print(f"RESULT: [WARN] (0 errors, {len(warnings)} warning(s) â€” fix warnings before rendering)")
         return 2
     print("RESULT: [PASS] (0 errors, 0 warnings)")
     return 0

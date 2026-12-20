@@ -1,5 +1,8 @@
 # Camera, blocking and audio
 
+**Active V6 direction** — Read .agents/skills/garrydoxx-animation-studio/references/v6-production.md first for all new GarryDox episodes. Use illustrated C001–C144, GARRY and NANDU in garrydoxx-js-webgl-1. The V6 contract supersedes earlier casting, plan scoring, preview and release instructions. Only story gate exit 0 proceeds. Keep old rigs for historical edits. No automatic publishing.
+
+
 Keep the GarryDoxx renderer, original voice timing and WORLD.md and ENSEMBLE.md contracts. Use episodes/pressure-test as the integrated, wordless example. Its shot timing and music belong to this joke. Never duplicate that kitchen or score by default.
 
 ## Direct a beat

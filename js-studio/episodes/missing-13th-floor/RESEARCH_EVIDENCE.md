@@ -1,7 +1,7 @@
 # Research Evidence — `missing-13th-floor`
 
 - **Claim Type:** `real_system`
-- **Fact-Check Status:** `verified` *(Western/global building practice verified; Indian prevalence marked `needs_verification`)*
+- **Fact-Check Status:** pending editorial review *(Western/global building practice verified; Indian prevalence marked `needs_verification`)*
 - **Last Checked:** `2026-12-20`
 
 ## Documented Facts (Verified via Web Search)

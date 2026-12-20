@@ -1,7 +1,7 @@
 # Research Evidence — `elevator-placebo-button`
 
 - **Claim Type:** `real_system`
-- **Fact-Check Status:** `verified` *(core mechanism verified; see `needs_verification` note on Indian-specific lifts before claiming locally)*
+- **Fact-Check Status:** pending editorial review *(core mechanism verified; see `needs_verification` note on Indian-specific lifts before claiming locally)*
 - **Last Checked:** `2026-12-20`
 
 ## Documented Facts (Verified via Web Search)
