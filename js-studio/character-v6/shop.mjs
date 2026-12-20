@@ -1,11 +1,11 @@
 import * as T from './three.module.js'
-export function shop(scene){
+export function shop(scene,{houseLights=true}={}){
  scene.background=new T.Color(0x95dffc)
  const light=new T.DirectionalLight(0xffe4b5,2.08)
  light.position.set(-136,275,240);light.castShadow=true
  Object.assign(light.shadow.camera,{left:-330,right:330,top:300,bottom:-300,near:1,far:930})
  light.shadow.mapSize.set(2048,2048);light.shadow.normalBias=.34;light.shadow.bias=-.00025
- scene.add(light,new T.HemisphereLight(0xfff9e8,0xffcfaf,1.32))
+ if(houseLights)scene.add(light,new T.HemisphereLight(0xfff9e8,0xffcfaf,1.32))
  const cube=new T.BoxGeometry(),jar=new T.CylinderGeometry(1,1,1,14)
  const cache=new Map()
  function mat(col){if(col.isMaterial)return col

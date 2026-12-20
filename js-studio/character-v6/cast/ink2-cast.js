@@ -153,7 +153,7 @@ export function drawHumanHead(c, spec, opts = {}) {
 
 export function drawActor(c, charId, t, opt = {}) {
   const spec = typeof charId === 'string' ? resolveCharacter(charId) : charId;
-  if (spec.id === 'GARRY') return drawGarry(c, t, opt);
+  if (spec.id === 'GARRY' && !opt.volumeDesign) return drawGarry(c, t, opt);
 
   const dim = BUILD_DIM[spec.build] || BUILD_DIM.average;
   const ov = INK2_CHAR_OVERRIDES[spec.id] || {};
@@ -187,6 +187,7 @@ export function drawActor(c, charId, t, opt = {}) {
     sideProfile = false,
   } = opt;
 
+  opt.onDesign?.({dim,spec,costSpec,costumeInput,blink:opt.blink ?? ((t*1.35+(idSeed||.41))%4.1<.095)})
   const hip = dim.hipY + bend * 20 - hipBob;
   const rot = (dim.stoop || 0) + tilt + bend * 0.56;
   const X = Math.sin(rot), Y = Math.cos(rot);
@@ -230,14 +231,17 @@ export function drawActor(c, charId, t, opt = {}) {
 
   const ikR = solveIK2Link(shR, r, L1, L2, 1);
   drawLimbSegment(c, shR, ikR.elbow, ikR.hand, costSpec.base, INK, costSpec.sleeve, dim.armThick + 1.4, dim.armThick);
+  if(opt.meshHandR){c.save();c.globalAlpha=0}
   const handRInfo = drawHandLayered(c, {
     x: ikR.hand[0], y: ikR.hand[1], pose: rPose, wristAngle: rWrist,
     skin: '#fcfbff', skinShadow: '#d8dae8', held: heldR, gripPressure,
   });
 
+  if(opt.meshHandR)c.restore();
   c.restore();
 
   return {
+    neckBase:bone(0,dim.shoulderY),headCenter:bone(0,dim.shoulderY-28-dim.neck),
     shL, shR,
     elbowL: ikL.elbow, elbowR: ikR.elbow,
     handL: ikL.hand, handR: ikR.hand,

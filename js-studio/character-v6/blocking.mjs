@@ -20,19 +20,19 @@ const people=[
  ['C028',81,39,-24,.9,30.37,31.68,[31,-114],'Angry',[-36,-94],.38],
  ['C006',-118,-73,0,.87,30.72,32.33,[27,-83],'Hopeful',[-24,-109],.5],
  ['C033',111,74,0,.87,31.05,32.04,[34,-77],'Determined',[-11,-63],.64]]
-export function crowd(c,t,pack,stats,layers){
+export function crowd(c,t,pack,stats,layers,cinema=false){
  for(let j=0;j<people.length;j++){
  const [id,start,end,offset,s,pick,call,high,mood,free,duration]=people[j],dir=start<0?1:-1
  const y=0
  c=layers[j].ctx
- const g=(a,b)=>ramp(t,a,b),dip=g(pick-.31,pick)-g(pick+.1,pick+.49),rise=g(call-.2,call+.1),settle=g(call+duration,call+duration+.26)
+ const g=(a,b)=>ramp(t,a,b),dip=g(pick-(cinema?.42:.31),pick)-g(pick+.1,pick+.49),rise=g(call-.2,call+.1),settle=g(call+duration,call+duration+.26)
  const distance=Math.abs(end-start),progress=g(pick+.14,Math.max(pick+.64,call+.11)),x=start+(end-start)*progress
  layers[j].shadow.position.x=x;layers[j].shadow.scale.x=s
- const w=stride(distance*progress/s,distance/s/2)
+ const w=stride(distance*progress/s,distance/s/2,cinema)
  const base=[34,-10],ready=[28,-62]
- const hand=track(t,[[pick-.28,[24,-43]],[pick,base],[pick+.09,base],[pick+.52,ready],[call-.13,ready],[call+.12,high],[call+duration,high],[call+duration+.32,[high[0]+3,high[1]+19]]])
+ const hand=track(t,[[pick-.28,[24,-43]],[pick,base],[pick+.09,base],[pick+.52,ready],[call-(cinema?.23:.13),ready],[call+(cinema?.18:.12),high],[call+duration,high],[call+duration+.32,[high[0]+3,high[1]+19]]])
  const score={turn:dir,attention:[[0,[.82,1]],[pick+.21,[.82,1]],[call-.22,[1,-.47]],[call+.18,[.1,-.28]],[call+duration,[.4,.22]]],accents:[[pick,.9],[call,-.94],[call+duration,.4]],speech:[[call,call+.18],[call+.21,call+duration]]}
- const a=act(c,id,t,x,y,s,score,{...w,tilt:.05+.12*dip-.13*rise+.08*settle,bend:dip*.83,r:hand,l:mix(w.l,free,rise),rPose:'Pinch',lPose:j%2?'Open palm':'Fist',expr:choice(t,[[0,'Curious'],[pick,'Focussed'],[call-.15,mood],[call+duration+.2,j%2?'Hopeful':'Determined']]),hipBob:w.hipBob+rise*(1-settle)*(j%2?3:1)})
+ const a=act(c,id,t,x,y,s,score,{...w,tilt:.05+.12*dip-.13*rise+.08*settle,bend:dip*.83,r:hand,l:mix(w.l,cinema&&j===2?[-32,-68]:free,rise),rPose:'Pinch',lPose:j%2?'Open palm':'Fist',expr:choice(t,[[0,'Curious'],[pick,'Focussed'],[call-.15,mood],[call+duration+.2,j%2?'Hopeful':'Determined']]),hipBob:w.hipBob+rise*(1-settle)*(j%2?3:1)})
  const p=a.point('handR'),side=dir*5*s
  const target=[start+dir*39*s,y-10*s]
  const u=g(pick-.04,pick+.06),anchor=mix(target,[p[0]+side,p[1]],u)

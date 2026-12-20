@@ -37,11 +37,21 @@ def check_trace(rows):
     seen=set()
     for row in rows:
         ids=row.get('v6',[])
-        check(isinstance(ids,list) and len(ids)>=row['actors'],'Missing V6 acting on frame '+str(row['f']))
+        check(isinstance(ids,list) and len(ids)==row['actors'],'Missing V6 acting on frame '+str(row['f']))
         check(all(isinstance(i,str) and (i in ('GARRY','NANDU') or
                   (re.fullmatch(r'C[0-9]{3}',i) and 1<=int(i[1:])<=144)) for i in ids),'Unknown cast ID')
         seen.update(ids)
     check(seen,'No V6 performance recorded')
+    from .acting_review import review as inspect_joints
+    for r in rows:
+        recorded={a['id'] for a in r.get('actorsData',[])}
+        expected=set(r['v6'])
+        check(len(recorded)==len(r['v6']) and recorded==expected,'Missing dimensional cast at frame '+str(r['f']))
+        for a in r.get('actorsData',[]):
+            check(a.get('space')=='volume' and a.get('drawn')==3,
+                  f"Frame {r['f']} actor {a['id']} must draw inkVolume head and body")
+    report=inspect_joints(rows)
+    check(not report['review_fast_joints'],'Check abrupt local limb motion '+str(report['review_fast_joints'][:4]))
     return seen
 
 def review(ep):

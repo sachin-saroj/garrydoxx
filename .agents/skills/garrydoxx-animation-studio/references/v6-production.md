@@ -4,7 +4,7 @@ The project copy is authoritative. Use the existing garrydoxx-js-webgl-1 rendere
 
 ## Start here
 
-Read AGENTS.md and both production rules. From the repo run python js-studio/studio.py check and python js-studio/tools/test_production_lock.py --render. In js-studio/character-v6 run npm test, node run.cjs audit, node verify.cjs --audit, node run.cjs test and python sheet.py. Inspect board.jpg against reference.jpg, particularly the opposing grips, box weight and independent crowd responses. Open Cast-Studio.html for casting. If dependencies are unavailable report them and ask before downloading. No auto-fallback. The reference runner is a rehearsal, never a delivery path.
+Read AGENTS.md and both production rules. From the repo run python js-studio/studio.py check and python js-studio/tools/test_production_lock.py --render. In js-studio/character-v6 run npm test, node run.cjs audit, node verify.cjs --audit, node run.cjs test and python sheet.py. Inspect board.jpg against reference.jpg, particularly the opposing grips, box weight and independent crowd responses. Use references/ink146 for visual casting. The old browser only lists historical looks. If dependencies are unavailable report them and ask before downloading. No auto-fallback. The reference runner is a rehearsal, never a delivery path.
 
 ## Story and pacing
 
@@ -16,7 +16,7 @@ Run python js-studio/tools/story_gate.py js-studio/episodes/SLUG/plan.json. Only
 
 ## Visual direction
 
-The launcher supplies ./lib/v6/acting.mjs and ./lib/v6/contact.mjs. Import act, cast, stride, handoff and targets from ./cast.js. Choose C001–C144, GARRY or NANDU. Call act(ctx, castMember, seconds, x, feetY, scale, score) for each visible actor on every frame. Keep the renderer trace honest. See character-v6/story.mjs for score examples, scene.mjs for actor planes, blocking.mjs for camera and crowd, contact.mjs for opposing local sockets and shop.mjs for set construction. Use separate depth planes, real ground contact and cast shadows. Avoid an oversized empty foreground. Check a muted phone-size frame before polishing.
+Create each actor once with inkVolume(scene, id) from cast.js. At each sample call actor.pose(seconds, score, opts, hands) before WebGL render. Use the same scene and camera for the set, the real props and the characters. Root units are design units with Y up. Use a parent group for world scale and rotation. Set a unique ID per simultaneous actor. The old act(ctx, ...) drawing API is internal and for historical rehearsals only. Read cinema.md for the current renderer and rehearsal commands. Old scene.mjs, viewer and plane examples show timing or historical work only. Follow the dimensional proof for visual approval.
 
 The eyes find the object before the head turns. Anchor neck to torso. Shift hips over the supporting foot before reaching. Close fingers around the correct side of the prop before lift. Track the prop under camera movement. Release only once the second hand or surface supports it. A projected target alone cannot prove physical contact. Validate with independent sockets, perturbation tests and close-ups. Adapt projection when the drawing plane moves. Never claim universal gripping from the CHIK carton example. Give each witness a job, target and delayed response. Motivate camera travel with the actor's decision. Show the key contact uncut. Compare footage with sound and muted.
 

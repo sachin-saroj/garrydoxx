@@ -37,10 +37,17 @@ export function direct(id,t,score){
  if(score.speech)out.talk=score.speech.reduce((v,[a,b])=>Math.max(v,Math.sin(Math.PI*Math.max(0,Math.min(1,(t-a)/(b-a))))),0)
  return out
 }
-export function stride(distance,step=24){
+export function stride(distance,step=24,planted=true){
  let q=distance/step,n=Math.floor(q),u=q-n,feet=[],lift=[],footAngles=[]
  for(let i=0;i<2;i++){
  const swing=n%2===i
+ if(planted){
+  const phase=smooth(u), contact=swing?-.5+2*phase:.5
+  feet.push(step*(contact-u)+(i?-5:5))
+  lift.push(swing?Math.min(11,.48*step)*Math.sin(Math.PI*phase):0)
+  footAngles.push(swing?.29*Math.sin(2*Math.PI*phase):0)
+  continue
+ }
  feet.push(step*((swing?(-.5+2*smooth(u)):.5)-u)+(i?-8:8))
  lift.push(swing?11*Math.sin(Math.PI*u)**1.4:0)
  footAngles.push(swing?.35*Math.sin(2*Math.PI*u):0)
@@ -66,9 +73,13 @@ export function act(ctx,id,t,x,y,size,score,opts={}){
  pose.headTilt=(pose.headTilt||0)-.14*(pose.tilt||0)
 
  ctx.save();ctx.translate(x,y);ctx.scale(size,size)
- const joints=(id.id||id)==='NANDU'?nandu(ctx,t,pose):drawActor(ctx,id,t,pose);ctx.restore()
+ const joints=(id.id||id)==='NANDU'&&!opts.volumeDesign?nandu(ctx,t,pose):drawActor(ctx,id,t,pose);ctx.restore()
  const point=key=>joints?.[key]&&[x+joints[key][0]*size*pose.turn,y+joints[key][1]*size]
  if(Array.isArray(globalThis.__gdV6)) globalThis.__gdV6.push(id.id||id)
+ const report=opts.designProbe??globalThis.__performanceProbe
+ if(report&&joints?.headCenter) report({
+ id:id.id||id,t,x,y,size,turn:pose.turn,expr:pose.expr,
+ ...Object.fromEntries(['headCenter','headTop','neckBase','shL','shR','elbowL','elbowR','handL','handR','footL','footR'].map(k=>[k,point(k)]))})
  return {pose,point,joints}
 }
 // Beat-level timing is authored. Never guess the verb from motion or camera velocity.

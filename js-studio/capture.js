@@ -17,7 +17,11 @@ for(let w=Math.max(0,startFrame-2);w<startFrame;w++){
 let previousLocks=""
 for(let f=startFrame;f<=endFrame;f++){
  globalThis.__gdV6=[]
+ const joints=[]
+ globalThis.__performanceProbe=a=>joints.push(a)
  const sample=await draw(f)
+ globalThis.__performanceProbe=null
+ sample.actorsData=joints
  sample.v6=globalThis.__gdV6.slice()
  if(!sample || sample.f!==f || gl.isContextLost())throw Error('Invalid frame '+f)
  samples.push(sample)

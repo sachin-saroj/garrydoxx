@@ -8,7 +8,18 @@ import studio
 from tools import production_lock as lock
 from tools.story_gate import validate_plan
 
+def fixture(who):
+    a=dict(id=who,size=1,x=0,y=0,turn=1,headCenter=[0,-32,0],neckBase=[0,0,0],space='volume',drawn=3)
+    for k in ('L','R'):
+        a.update({'sh'+k:[0,0,0],'elbow'+k:[0,20,0],'hand'+k:[0,39,0],'foot'+k:[0,75,0]})
+    return a
+
 class Locks(unittest.TestCase):
+    def test_no_flat_fallback(self):
+        for who in ['C025','NANDU','GARRY']:
+            for missing in [[],[dict(fixture(who),drawn=0)],[dict(fixture(who),drawn=1)],[dict(fixture(who),space='card')]]:
+                with self.assertRaises(ValueError):
+                    lock.check_trace([dict(f=0,actors=1,v6=[who],actorsData=missing)])
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -47,7 +58,7 @@ class Locks(unittest.TestCase):
         movie=folder/'preview.mp4'
         movie.write_bytes(b'fixture')
         audit=folder/'audit.json'
-        audit.write_text(json.dumps(dict(samples=[dict(f=f,actors=1,v6=['C033']) for f in range(225)])))
+        audit.write_text(json.dumps(dict(samples=[dict(f=f,actors=1,v6=['GARRY'],actorsData=[fixture('GARRY')]) for f in range(225)])))
         with patch.object(lock,'ROOT',root):
             run=dict(audio=True,mode='preview',slug=self.ep.name,frames=225,fps=30,movie_sha256=lock.digest(movie),
                      creative_sha256=lock.key(self.ep),audit_sha256=lock.digest(audit))
@@ -63,6 +74,13 @@ class Locks(unittest.TestCase):
             approval.write_text(json.dumps(record))
             movie.write_bytes(b'changed')
             with self.assertRaises(ValueError):lock.review(self.ep)
+    def test_anatomy(self):
+        human=fixture('C033')
+        row=dict(f=1,actors=1,actorsData=[human],v6=['C033'])
+        lock.check_trace([row])
+        for bad in (dict(headCenter=[0,-50,0]),dict(handR=[0,77,0]),dict(headCenter=[30,0,0])):
+            with self.assertRaises(ValueError):
+                lock.check_trace([row,dict(row,f=2,actorsData=[{**human,**bad}])])
     def test_changed(self):
         a=lock.key(self.ep)
         (self.ep/'film.js').write_text('changed')
@@ -75,17 +93,22 @@ class Locks(unittest.TestCase):
                 target=self.ep/name
                 target.parent.mkdir(exist_ok=True,parents=True)
                 shutil.copy(ROOT/'pilot'/name,target)
-            (self.ep/'market.js').write_text("import * as T from './vendor/three.module.js';export const renderer=new T.WebGLRenderer()")
+            (self.ep/'market.js').write_text("import * as T from './vendor/three.module.js';export const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas')})")
             (self.ep/'film.js').write_text("""
-import {act,cast} from './lib/v6/acting.mjs'
-import {targets} from './lib/v6/contact.mjs'
-const ctx=document.querySelector('canvas').getContext('2d')
+import * as T from './vendor/three.module.js'
+import {inkVolume} from './lib/v6/dimension.mjs'
+import {renderer} from './market.js'
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,9/16,1,1000)
+scene.add(new T.HemisphereLight(0xffffff,0xffcccc,2))
+camera.position.set(0,80,300)
+const cast=['C025','NANDU','GARRY'].map(id=>inkVolume(scene,id))
 export function draw(f){
- ctx.fillStyle='#ffce72';ctx.fillRect(0,0,810,1440)
- act(ctx,cast[0],f/30,405,970,4,{attention:[[0,[1,0]]],accents:[[0,1]],tracks:{},states:{expr:[[0,'Curious']]}})
+ cast.forEach((actor,i)=>actor.root.visible=i===f)
+ cast[f].pose(f/30)
+ renderer.render(scene,camera)
  return {f,actors:1}
 }""")
             a=studio.render_shot(self.ep,m['source'],None,dict(id='v6',start=0,end=2),3,810,1440,False,self.ep/'out')
-            self.assertEqual(len(lock.check_trace(a['samples'])),1)
+            self.assertEqual(len(lock.check_trace(a['samples'])),3)
 
 if __name__=='__main__':unittest.main(argv=[sys.argv[0]])

@@ -8,7 +8,7 @@ export function targets(camera,obj,locals){
  return [camera.position.x+(v.x-camera.position.x)*d,-camera.position.y-(v.y-camera.position.y)*d]
  })
 }
-export function props(scene){
+export function props(scene,cinema=false){
  const dark=new T.MeshBasicMaterial({color:0x221828,side:T.BackSide})
  const skin=new T.MeshBasicMaterial({color:0xfff6e6})
  function mesh(p,g,m,x,y,z){
@@ -19,8 +19,8 @@ export function props(scene){
  c.fillStyle='#ffda62';for(let y of [16,470])c.fillRect(0,y,512,23)
  c.lineWidth=13;c.strokeStyle='#321525';c.strokeRect(3,3,506,506)
  if(bag){for(let j=0;j<15;j++){c.fillStyle='#fff6cc35';c.fillRect(j*36,4,14,53);c.fillRect(j*36,452,14,57)}
- c.fillStyle='#fff6ca';c.fillRect(8,136,496,185);c.fillStyle='#fff5bb';c.font='bold 60px Arial';c.textAlign='center';c.fillText('SHAMPOO',256,415)}
- c.fillStyle=fg;c.textAlign='center';c.font='900 182px Arial';c.fillText(title,256,bag?292:337,450)
+ c.fillStyle='#fff6ca';c.fillRect(8,cinema?72:136,496,cinema?143:185);c.fillStyle='#fff5bb';c.font='bold 60px Arial';c.textAlign='center';c.fillText('SHAMPOO',256,415)}
+ c.fillStyle=fg;c.textAlign='center';c.font=cinema&&bag?'900 146px Arial':'900 182px Arial';c.fillText(title,256,bag?(cinema?198:292):337,450)
  let map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace
  return new T.MeshStandardMaterial({map,emissiveMap:map,emissive:0x333333,roughness:.52})}
  const sachet=label('CHIK','#cf1535','#a51228',true)
@@ -60,11 +60,17 @@ export function props(scene){
  fresh.rotation.z=-.16*(1-e(20.68,21.23))+.15*e(21.7,21.97)-.21*e(22,22.42)
  carton.position.fromArray(k([34.14,[7,21,5]],[34.39,[7,31,6]],[34.93,[1,73,7]],[35.19,[-1,78,9]],[35.78,[0,56,16]],[35.86,[0,57,16]],[35.96,[0,56,16]]))
  carton.rotation.z=.077*(e(34.28,34.72)-e(34.77,35.45))
- const holds=[[1-e(20.22,20.38),e(19.95,20.1)-e(20.53,20.7)],[e(21.26,21.44),e(20.71,20.83)-e(21.52,21.71)],[e(34.15,34.42)-e(35.86,36.13),e(34.15,34.42)-e(35.86,36.13)]]
+ const holds=[[1-e(20.22,20.38),e(cinema?19.74:19.95,20.1)-e(20.53,20.7)],[e(21.26,21.44),e(20.71,20.83)-e(21.52,cinema?21.97:21.71)],[e(34.15,34.42)-e(35.86,36.13),e(34.15,34.42)-e(35.86,36.13)]]
  return groups.map((o,j)=>{
  let w=widths[j]
- fingers[j].forEach((g,i)=>{g.visible=holds[j][i]>.01;g.scale.setScalar(Math.max(.01,holds[j][i]))})
- return {points:targets(camera,o,[[-w,0,0],[w,0,0]]),holds:holds[j]}
+ fingers[j].forEach((g,i)=>{const h=holds[j][i]
+ g.visible=h>(cinema?.86:.01)
+ g.scale.setScalar(cinema?.95:Math.max(.01,h))
+ if(cinema&&j===0&&i===0){
+ g.position.x=-widths[0]-17*u
+ g.position.y=-11.4*u
+ }})
+ return {points:targets(camera,o,[[cinema&&j===0?-w-17*u:-w,cinema&&j===0?-11.4*u:0,0],[w,0,0]]),holds:holds[j]}
  })
  }
 }

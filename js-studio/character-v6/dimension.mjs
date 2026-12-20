@@ -1,0 +1,153 @@
+import * as T from './three.module.js'
+import {dress} from './wardrobe.mjs'
+import {act,cast} from './acting.mjs'
+import {drawHumanHead} from './cast/ink2-cast.js'
+import {drawCostumeTorso} from './cast/costumes.js'
+const V=(...p)=>new T.Vector3(...p),up=V(0,1,0),ink=0x20172b,skin=0xfff3df
+const ball=new T.SphereGeometry(1,24,16),rod=new T.CylinderGeometry(1,1,1,14)
+const line=new T.MeshBasicMaterial({color:ink,side:T.BackSide})
+function solid(g,geo,col,border=0){
+ const m=new T.Mesh(geo,col.isMaterial?col:new T.MeshStandardMaterial({color:col,roughness:.84}))
+ m.castShadow=m.receiveShadow=true;g.add(m)
+ if(border){const edge=new T.Mesh(geo,line);edge.scale.setScalar(1+border);m.add(edge)}
+ return m
+}
+function oval(g,c,x,y,z,b=.05){
+ const m=solid(g,ball,c,b);m.scale.set(x,y,z);return m
+}
+function link(g,c,r,b=.1){
+ const m=solid(g,rod,c,b),joint=oval(g,c,r,r,r,b)
+ return (a,end)=>{
+ const dir=end.clone().sub(a);m.position.lerpVectors(a,end,.5);m.scale.set(r,dir.length(),r)
+ m.quaternion.setFromUnitVectors(up,dir.normalize());joint.position.copy(end)
+ }
+}
+function surface(g,head,base){
+ const c=document.createElement('canvas');c.width=c.height=512
+ const ctx=c.getContext('2d'),map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+ const geo=head?new T.SphereGeometry(1,64,48):new T.LatheGeometry([[0,-.99],[.78,-.97],[1,-.7],[.97,-.3],[.81,.7],[.7,.94],[.36,1],[0,1]].map(p=>new T.Vector2(...p)),48)
+ const {position:p,uv}=geo.attributes
+ for(let i=0;i<p.count;i++){
+ const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
+ uv.setXY(i, .5+x*(head?.371:.435),head?.5+y*.37:.5+y*.32)
+ }
+ const mat=new T.MeshStandardMaterial({map,roughness:1})
+ mat.onBeforeCompile=s=>{
+ s.vertexShader='varying float depthLocal;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ndepthLocal=position.z;')
+ s.fragmentShader='varying float depthLocal;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(texture2D(map,vec2(.001,.5)).rgb,diffuseColor.rgb,smoothstep(-.055,.055,depthLocal));')
+ }
+ const obj=solid(g,geo,mat,.038)
+ return {obj,paint(fn){
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=base;ctx.fillRect(0,0,512,512)
+ ctx.translate(256,256);ctx.scale(6.4,6.4);fn(ctx);map.needsUpdate=true
+ }}
+}
+// Fixed-length chain with a stable bend plane. Return actual endpoint, even on a miss.
+function solve(a,target,pole,l,h){
+ const n=target.clone().sub(a),d=T.MathUtils.clamp(n.length(),Math.abs(l-h)+.001,l+h-.001)
+ if(!n.lengthSq())n.set(0,-1,0)
+ n.normalize()
+ const k=(l*l-h*h+d*d)/(2*d),perp=pole.clone().addScaledVector(n,-pole.dot(n))
+ if(perp.lengthSq()<1e-8)perp.crossVectors(n,Math.abs(n.x)<.9?V(1,0,0):up)
+ return [a.clone().addScaledVector(n,k).addScaledVector(perp.normalize(),Math.sqrt(Math.max(0,l*l-k*k))),a.clone().addScaledVector(n,d)]
+}
+// Local origin is the shaft centre. Four fingers wrap from the palm behind the shaft,
+// thumb opposes across the near side. Curl values can be keyed separately.
+function hand(parent,side){
+ const g=new T.Group();parent.add(g);g.scale.x=side
+ const palm=oval(g,skin,4.25,5,2.25,.085);palm.position.set(0,0,-3.55)
+ const digits=Array.from({length:5},(_,i)=>Array.from({length:i===4?3:4},()=>link(g,skin,i===4?1.51:1.19,.085)))
+ return (pos,curl,roll)=>{
+ g.position.copy(pos);g.rotation.z=roll
+ digits.forEach((chain,i)=>{
+ const grip=T.MathUtils.clamp(Array.isArray(curl)?curl[i]:curl,0,1),thumb=i===4
+ const y=thumb?2.8:3.45-2.3*i
+ let p=V(thumb?-2.5:2.45,y,-3)
+ chain.forEach((draw,j)=>{
+ const theta=(thumb?-1:1)*(.72+(j+1)*(thumb?.76:.62))
+ const closed=V(Math.sin(theta)*3.85,y-(thumb?j*.85:0),-Math.cos(theta)*3.85)
+ const free=V(thumb?-4-j:4+.22*j,y-(j+1)*(thumb?.58:.23),-2.8+j*2.1)
+ const q=free.lerp(closed,grip);draw(p,q);p=q
+ })
+ })
+ }
+}
+export function inkVolume(scene,id){
+ id=id.id||id
+ const garry=id==='GARRY',nandu=id==='NANDU'
+ const member=cast.find(a=>a.id===id)
+ if(!member)throw Error('Unknown V6 actor '+id)
+ const actor=nandu?{...cast.find(c=>c.id==='C025'),...member,hairColor:'#342438',facialHair:'none',glasses:'none',headShape:'round'}:member
+ const costume=garry||nandu?{base:garry?'#18898b':'#ffb923',pants:'#253052',collar:'shirt',buttons:3,pocket:true,sleeve:.52,shoe:'#582d22'}:undefined
+ let updateDress,width=1
+ const root=new T.Group();scene.add(root)
+ const ctx=document.createElement('canvas').getContext('2d')
+ let design,head,body,hair,neck,limbs
+ function init({spec,costSpec:c,dim:d,costumeInput}){
+ width=({square_jaw:1.05,broad_elder:1.06,gaunt_angular:.9,oval:.94,capybara:1.13})[spec.headShape]||1
+ head=surface(root,true,spec.hairColor);body=surface(root,false,c.base)
+ body.paint(k=>{k.translate(0,18);k.scale(1.72/d.torsoW,1.14);drawCostumeTorso(k,costumeInput,{torsoW:d.torsoW})})
+ updateDress=dress(spec,head.obj,body.obj,solid,oval)
+ hair=oval(root,spec.hairColor,30,28,24,.04)
+ hair.visible=!garry
+ neck=link(root,garry?0xac6643:skin,garry?11:5)
+ limbs=[-1,1].map(s=>({
+ upper:link(root,ink,d.armThick*.62),fore:link(root,ink,d.armThick*.55),
+ sleeve:link(root,c.base,5.1,.13),grip:hand(root,s),
+ thigh:link(root,c.pants||ink,d.legThick*.71),shin:link(root,ink,d.legThick*.56),
+ shoe:oval(root,c.shoe||ink,6,3.65,10,.09),sole:oval(root,ink,6.15,1.25,10.3,.02),ear:oval(root,skin,4,5.5,3,.14)
+ }))
+ }
+ function pose(t,score={},opts={},hands={}){
+ let record
+ const {joints:j,pose:p}=act(ctx,actor,t,0,0,1,score,{costume,...opts,volumeDesign:true,designProbe:a=>record=a,onDesign:x=>{design=x}})
+ if(!head)init(design)
+ const {spec,dim:d,blink}=design,pt=(k,z=0)=>V(j[k][0],-j[k][1],z)
+ root.scale.x=p.turn
+ const axis=pt('headCenter').sub(pt('neckBase')).normalize(),rot=Math.atan2(axis.x,axis.y)
+ const hip=pt('neckBase').addScaledVector(axis,d.shoulderY)
+ body.obj.position.copy(hip).addScaledVector(axis,16);body.obj.rotation.z=-rot
+ body.obj.scale.set(20*d.torsoW,Math.abs(d.shoulderY)*.64,14*d.torsoW)
+ const h=head.obj,scale=d.headScale
+ h.position.copy(pt('headCenter'));h.scale.set(29.8*width,garry?25:29.2,26).multiplyScalar(scale)
+ h.rotation.set((p.look?.[1]||0)*.29,(p.yaw||0)*.68,-rot*.45-(p.headTilt||0),'ZXY')
+ hair.position.copy(h.position).add(V(0,3,-6).multiplyScalar(scale).applyQuaternion(h.quaternion))
+ hair.quaternion.copy(h.quaternion);hair.scale.set(30*width,28.4,24).multiplyScalar(scale)
+ if(garry)h.position.y-=4
+ neck(pt('neckBase'),h.position)
+ updateDress({...p,blink})
+ if(garry)head.paint(k=>{k.fillStyle='#cd8752';k.fillRect(-40,-40,80,80)})
+ else head.paint(k=>drawHumanHead(k,{...spec,headgear:spec.headgear==='pallu_hood'?spec.headgear:'none'},{expr:p.expr,lookX:p.look?.[0],lookY:p.look?.[1],blink,talk:p.talk,glasses:p.glasses}))
+ const result={head:h.position.clone(),hip}
+ limbs.forEach((m,i)=>{
+ const s=i?1:-1,k=i?'R':'L',cmd=hands[k]||{},a=pt('sh'+k,2)
+ m.ear.visible=!garry;m.ear.position.copy(h.position).add(V(s*29*width,-2,1).multiplyScalar(scale).applyQuaternion(h.quaternion))
+ const target=cmd.at?V(...cmd.at):pt('hand'+k,9)
+ const roll=cmd.roll??0,offset=V(-s*1,0,-4).applyAxisAngle(V(0,0,1),roll)
+ const [e,w]=solve(a,target.clone().add(offset),V(...(cmd.pole||[s*.85,-1,-.55])),d.armSeg,d.armSeg*.95)
+ const center=w.clone().sub(offset)
+ m.upper(a,e);m.fore(e,w);m.sleeve(a,a.clone().lerp(e,.54))
+ m.grip(center,cmd.curl??.14,roll)
+ const top=hip.clone().add(V(s*8*d.torsoW,0,0)),foot=pt('foot'+k,1);foot.y+=3.9
+ const len=(-d.hipY+1)*.5
+ const [knee,ankle]=solve(top,foot,V(s*.18,0,1),len,len)
+ m.thigh(top,knee);m.shin(knee,ankle);m.shoe.position.copy(ankle);m.shoe.position.z+=2
+ m.shoe.rotation.set(p.footAngles?.[i]||0,s*.41,0)
+ m.sole.quaternion.copy(m.shoe.quaternion);m.sole.position.copy(m.shoe.position).add(V(0,-2.65,0).applyQuaternion(m.shoe.quaternion))
+ result[k]={center,miss:center.distanceTo(target),shoulder:a,elbow:e,wrist:w,foot:ankle,slip:ankle.distanceTo(foot)}
+ })
+ if(globalThis.__performanceProbe){
+ const xyz=v=>[v.x*p.turn,-v.y,v.z]
+ const joints={headCenter:xyz(result.head),neckBase:xyz(pt('neckBase')),headTop:xyz(pt('headTop'))}
+ for(const k of ['L','R']){
+ const a=result[k]
+ Object.assign(joints,{['sh'+k]:xyz(a.shoulder),['elbow'+k]:xyz(a.elbow),['hand'+k]:xyz(a.wrist),['foot'+k]:xyz(a.foot)})
+ }
+ const proof={...record,...joints,space:'volume',drawn:0}
+ ;[h,body.obj].forEach((obj,i)=>{obj.onAfterRender=()=>{proof.drawn|=1<<i}})
+ globalThis.__performanceProbe(proof)
+ }
+ return result
+ }
+ return {root,pose}
+}

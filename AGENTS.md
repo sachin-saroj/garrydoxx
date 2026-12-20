@@ -1,5 +1,7 @@
 # GarryDox (`@garrydoxx`, formerly `SideNote`) — Workspace Agent Rules (Anti-Amnesia Protocol)
 
+**Dimensional cast lock** - Every new preview and delivery uses inkVolume for C001-C144, GARRY and NANDU. Read the workspace animation studio references/cinema.md and compare references/ink146 before rendering. Flat actors are historical only. Never bypass check_trace.
+
 **Active V6 direction** — Read .agents/skills/garrydoxx-animation-studio/references/v6-production.md first for all new GarryDox episodes. Use illustrated C001–C144, GARRY and NANDU in garrydoxx-js-webgl-1. The V6 contract supersedes earlier casting, plan scoring, preview and release instructions. Only story gate exit 0 proceeds. Keep old rigs for historical edits. No automatic publishing.
 
 

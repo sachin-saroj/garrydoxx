@@ -4,7 +4,7 @@ const lib=process.env.THREE_BUILD||path.resolve('../pilot/vendor')
 const server=http.createServer((q,r)=>{
  const n=q.url.slice(1)
  if(n==="favicon.ico")return r.end();if(!n)return r.end('<!doctype html><title>CHIK</title>')
- if(!/^cast\/[a-z0-9-]+\.js$/.test(n)&&!['roles.mjs','blocking.mjs','contact.mjs','acting.mjs','story.mjs','shop.mjs','three.core.js','three.module.js','nandu.mjs','actor.mjs','scene.mjs'].includes(n)){r.writeHead(404);return r.end()}
+ if(!/^cast\/[a-z0-9-]+\.js$/.test(n)&&!['cinema.mjs','roles.mjs','blocking.mjs','contact.mjs','acting.mjs','story.mjs','shop.mjs','three.core.js','three.module.js','nandu.mjs','actor.mjs','scene.mjs'].includes(n)){r.writeHead(404);return r.end()}
  r.setHeader('Content-Type','text/javascript')
  fs.createReadStream(path.join(n.startsWith('three.')?lib:'.',n)).pipe(r)
 })

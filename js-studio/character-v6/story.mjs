@@ -48,11 +48,11 @@ function pack(c,num=0){
  rect(c,-9,-13,18,26,b,.7)
  for(let y of [-12,10])rect(c,-8,y,16,1.5,gold,0,null)
  if(num){txt(c,String(num),0,4,11,'white');c.beginPath();c.moveTo(-8,-9);c.lineTo(6,-5);c.lineTo(-5,8);c.strokeStyle='#ffffff85';c.stroke()}
- else{rect(c,-8,-7,16,9,'#fff2bd',1,null);txt(c,'CHIK',0,.2,6.1,red);txt(c,'✦',0,8,7,gold)}
+ else{rect(c,-8,-7,16,9,'#fff2bd',1,null);txt(c,'CHIK',0,.2,6.1,red);txt(c,'ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¦',0,8,7,gold)}
 }
 function fan(c,u){for(let j=0;j<5;j++)at(c,(j-2)*14*u,-9+Math.abs(j-2)*3,(j-2)*.23*u,()=>pack(c,j+1))}
 const child='C033',clerk='C026',boss='C025'
-export function sceneAt(c,t,stats,grips,layers){
+export function sceneAt(c,t,stats,grips,layers,cinema=false){
  const k=(...a)=>track(t,a),e=(a,b)=>ramp(t,a,b),v=(...a)=>choice(t,a)
  const eye=[[0,[.9,.64]],[19.74,[.8,.7]],[20.04,[1,-.64]],[20.58,[.8,.6]],[21.63,[.5,.45]],[22.18,[0,0]]]
  let view=[0,88,188,0]
@@ -61,16 +61,16 @@ export function sceneAt(c,t,stats,grips,layers){
  const q=e(19.43,20.19),give=e(20.42,21.46),away=e(21.52,22.5)
  const [used,fresh]=grips,arrive=e(17.8,18.57),x=-99+53*arrive
  const hand=(j,X,d)=>{const [a,b]=[used.points[j],fresh.points[j]],u=used.holds[j],w=fresh.holds[j]
- const idle=j?[15,-36]:[26,-51]
+ const idle=j?(cinema?[23,-53]:[15,-36]):[26,-51]
  return mix(mix(idle,[(a[0]-X)*d,a[1]],u),[(b[0]-X)*d,b[1]],w)}
- const a=play(child,x,1,1,v([0,'Determined'],[19.89,'Hopeful'],[21.37,'Surprised'],[21.86,'Delighted']),eye,[[18.52,1],[20.12,.85],[21.6,-1]],{...stride(53*arrive,53/3),r:hand(0,x,1),rPose:'Pinch',l:k([0,[-24,-45]],[18.6,[-14,-62]],[19.18,[9,-68]],[20.15,[-28,-49]],[22.3,[2,-67]]),tilt:.14*(1-arrive)+.09*q-.19*away})
- const b=play(clerk,48,1,-1,v([0,'Curious'],[19.7,'Focussed'],[20.71,'Happy']),[[0,[.9,.55]],[20.29,[-.6,1]],[20.7,[1,.6]]],[[20.09,1],[20.82,-.8]],{r:hand(1,48,-1),l:[-16,-52],rPose:'Pinch',tilt:.12*q-.24*(e(20.27,20.61)-e(20.74,21.03)),bend:.51*(e(20.37,20.68)-e(20.82,21.08))})
+ const a=play(child,x,1,1,v([0,'Determined'],[19.89,'Hopeful'],[21.37,'Surprised'],[21.86,'Delighted']),eye,[[18.52,1],[20.12,.85],[21.6,-1]],{...stride(53*arrive,53/3,cinema),meshHandR:cinema&&Math.max(used.holds[0],fresh.holds[0])>.86,r:hand(0,x,1),rPose:'Pinch',l:cinema?k([0,[-24,-45]],[18.58,[-24,-52]],[19.32,[-9,-48]],[20.15,[-28,-49]],[22.3,[-9,-52]]):k([0,[-24,-45]],[18.6,[-14,-62]],[19.18,[9,-68]],[20.15,[-28,-49]],[22.3,[2,-67]]),tilt:.14*(1-arrive)+.09*q-.19*away})
+ const b=play(clerk,48,1,-1,v([0,'Curious'],[19.7,'Focussed'],[20.71,'Happy']),[[0,[.9,.55]],[20.29,[-.6,1]],[20.7,[1,.6]]],[[20.09,1],[20.82,-.8]],{meshHandR:cinema&&Math.max(used.holds[1],fresh.holds[1])>.86,r:hand(1,48,-1),l:[-16,-52],rPose:'Pinch',tilt:.12*q-.24*(e(20.27,20.61)-e(20.74,21.03)),bend:.51*(e(20.37,20.68)-e(20.82,21.08))})
  for(let [i,obj] of [used,fresh].entries())for(let j of [0,1])if(obj.holds[j]===1){
  const p=[a,b][j].point('handR'),target=obj.points[j]
  stats.errors.push([t,i,j,Math.hypot(p[0]-target[0],p[1]-target[1])])}
  }else if(t<26.04){
  const laugh=e(23.21,23.48)-e(24.03,24.37),shake=laugh*Math.sin((t-23.2)*27)
- play('C034',56,.94,-1,v([0,'Confused'],[23.53,'Laughing tears'],[24.68,'Smug']),[[0,[1,0]],[23.6,[.7,.5]]],[[23.72,-1],[24.04,-1]],{r:[22,-79],rPose:'Fist',headTilt:.09*shake,hipBob:shake*2})
+ play('C034',56+(cinema?28*e(23.98,24.51):0),.94,-1,v([0,'Confused'],[23.53,'Laughing tears'],[24.68,'Smug']),[[0,[1,0]],[23.6,[.7,.5]]],[[23.72,-1],[24.04,-1]],{r:cinema?k([22.73,[21,-50]],[23.45,[40,-68]],[23.87,[12,-87]],[24.86,[24,-53]]):[22,-79],rPose:'Fist',headTilt:.09*shake,hipBob:shake*2})
  play(boss,-34,1,1,v([0,'Suspicious'],[23.23,'Laughing tears'],[24.24,'Smug'],[25.33,'Arrogant']),[[0,[1,.1]],[23.48,[.1,-.9]],[24.25,[-.8,.6]],[25.4,[0,0]]],[[23.41,-1],[24.4,1],[25.54,1.2]],{hipBob:shake*4,tilt:-.21*laugh+.04*shake,headTilt:-.2*laugh+.06*shake,l:[-13,-61],r:k([0,[21,-53]],[23.24,[38,-69]],[23.56,[13,-87]],[24.17,[13,-84]],[24.5,[48,-86]],[25.28,[49,-88]],[25.7,[43,-50]]),rPose:t>24.2?'Point':'Fist'},0,[[24.21,24.49],[24.58,24.97],[25,25.21],[25.22,25.59],[25.61,25.89]])
  view=k([22.72,[9,99,197,-14]],[23.53,[-5,100,181,-3]],[24.37,[-32,98,126,10]],[26.04,[-32,101,123,10]])
  }else if(t<30.03){
@@ -80,7 +80,7 @@ export function sceneAt(c,t,stats,grips,layers){
  view=k([26,[-22,103,144,5]],[27.38,[7,78,166,-8]],[29.18,[16,74,155,1]],[29.93,[-19,91,190,12]])
  if(t>=27.41&&t<29.35){countInsert(c,t);view=[0,106,116,0]}
  }else if(t<33.38){
- crowd(c,t,pack,stats,layers)
+ crowd(c,t,pack,stats,layers,cinema)
  }else{
  const pull=e(33.83,34.36),raise=e(34.44,35.13),place=e(35.19,35.83),drop=e(35.86,36.19)
  const box=grips[2],wrists=box.points.map((p,i)=>mix([i?32:-32,-69+34*pull-26*raise],p,box.holds[i]))
