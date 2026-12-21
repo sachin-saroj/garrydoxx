@@ -191,7 +191,7 @@ def episode_source_hashes(source: Path, m_source: dict) -> dict:
 def v6_files():
     base=ROOT/'character-v6'
     return [p.relative_to(base).as_posix() for p in sorted((base/'cast').glob('*.js'))]+[
-        'acting.mjs','roles.mjs','actor.mjs','nandu.mjs','contact.mjs','cinema.mjs','stage.mjs','dimension.mjs','wardrobe.mjs','blocking.mjs','shop.mjs']
+        'acting.mjs','roles.mjs','actor.mjs','nandu.mjs','contact.mjs','cinema.mjs','stage.mjs','dimension.mjs','wardrobe.mjs','art.mjs','direct.mjs','blocking.mjs','shop.mjs']
 
 
 def copy_episode_tree(source: Path, dest: Path, m_source: dict) -> list[str]:
@@ -320,7 +320,7 @@ def main():
                 dest = ep / f
                 dest.parent.mkdir(exist_ok=True)
                 if f == 'cast.js':
-                    dest.write_text("// world-review-v1\nexport {cast,signature,stride,handoff} from './lib/v6/acting.mjs'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport {targets} from './lib/v6/contact.mjs'\nexport {inkVolume} from './lib/v6/dimension.mjs'\nexport {lightStage,cameraRail} from './lib/v6/stage.mjs'\nexport {follow,rim,optics} from './lib/v6/cinema.mjs'\n", encoding='utf8')
+                    dest.write_text("// world-review-v1\nexport {cast,signature,stride,handoff} from './lib/v6/acting.mjs'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport {targets} from './lib/v6/contact.mjs'\nexport {artDepartment} from './lib/v6/art.mjs'\nexport {perform,grasp,choreography} from './lib/v6/direct.mjs'\nexport {inkVolume} from './lib/v6/dimension.mjs'\nexport {lightStage,cameraRail} from './lib/v6/stage.mjs'\nexport {follow,rim,optics} from './lib/v6/cinema.mjs'\n", encoding='utf8')
                 else:
                     shutil.copyfile(source / f, dest)
             (ep / 'episode.json').write_text(
@@ -582,6 +582,8 @@ def main():
              'invalid output frames')
         need(abs(float(track['duration']) - count / 30) < 1 / 30, 'encoded audio duration mismatch')
 
+        from tools.film_review import screen_movie
+        screen_movie(movie_tmp,out/'motion-review.json')
         os.replace(movie_tmp, movie_final)
 
         report = {

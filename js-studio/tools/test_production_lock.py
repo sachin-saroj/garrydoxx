@@ -9,12 +9,24 @@ from tools import production_lock as lock
 from tools.story_gate import validate_plan
 
 def fixture(who):
-    a=dict(id=who,size=1,x=0,y=0,turn=1,headCenter=[0,-32,0],neckBase=[0,0,0],space='volume',drawn=3)
+    a=dict(id=who,size=1,x=0,y=0,turn=1,headCenter=[0,-32,0],neckBase=[0,0,0],space='volume',drawn=3,headEdge=.8,face=[0,0,0],contacts={})
     for k in ('L','R'):
         a.update({'sh'+k:[0,0,0],'elbow'+k:[0,20,0],'hand'+k:[0,39,0],'foot'+k:[0,75,0]})
     return a
 
 class Locks(unittest.TestCase):
+    def test_projected_grip(self):
+        a=fixture('NANDU')
+        a['contacts']={'R':dict(blocked=False,ndc=[.2,-.6,.98],miss=0)}
+        row=dict(f=0,actors=1,v6=['NANDU'],actorsData=[a])
+        lock.check_trace([row])
+        with self.assertRaises(ValueError):
+            lock.check_trace([dict(row,contacts=[dict(id='NANDU')],actorsData=[fixture('NANDU')])])
+        for invalid in (dict(headEdge=1.4),dict(contacts={'R':dict(blocked=True,ndc=[0,0,0],miss=0)}),dict(face=[1.4,0,0]),dict(contacts=None),
+                        dict(contacts={'R':dict(blocked=False,ndc=[0,0,0],miss=1.2)}),
+                        dict(contacts={'R':dict(blocked=False,ndc=[0,1.5,0],miss=0)})):
+            with self.assertRaises(ValueError):
+                lock.check_trace([dict(row,actorsData=[dict(a,**invalid)])])
     def test_no_flat_fallback(self):
         for who in ['C025','NANDU','GARRY']:
             for missing in [[],[dict(fixture(who),drawn=0)],[dict(fixture(who),drawn=1)],[dict(fixture(who),space='card')]]:

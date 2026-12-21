@@ -57,15 +57,27 @@ function hand(parent,side){
  const g=new T.Group();parent.add(g);g.scale.x=side
  const palm=oval(g,skin,4.25,5,2.25,.085);palm.position.set(0,0,-3.55)
  const digits=Array.from({length:5},(_,i)=>Array.from({length:i===4?3:4},()=>link(g,skin,i===4?1.51:1.19,.085)))
- return (pos,curl,roll)=>{
+ return (pos,curl,roll,radius=2.5,style="shaft")=>{
+ if(!Number.isFinite(radius)||radius<1.5||radius>3.5)throw Error('Author a custom grasp outside shaft radius 1.5 to 3.5')
+ const cup=style==='cup'
+ palm.rotation.x=cup?Math.PI*.5:0
+ palm.position.set(0,cup?-2.1:0,cup?-.9:-3.55)
+ const arc=radius+1.35
  g.position.copy(pos);g.rotation.z=roll
  digits.forEach((chain,i)=>{
  const grip=T.MathUtils.clamp(Array.isArray(curl)?curl[i]:curl,0,1),thumb=i===4
  const y=thumb?2.8:3.45-2.3*i
  let p=V(thumb?-2.5:2.45,y,-3)
  chain.forEach((draw,j)=>{
+ if(cup){
+ const u=(j+1)/chain.length
+ const start=thumb?V(-3,-2,-2):V(2,-2,(i-1.5)*2.1)
+ if(!j)p=start
+ const end=thumb?V(-3-2.2*u, -2+4.5*u*grip,-2+4*u):V(2+5*u,-2+3.6*u*u*grip,(i-1.5)*2.1)
+ draw(p,end);p=end;return
+ }
  const theta=(thumb?-1:1)*(.72+(j+1)*(thumb?.76:.62))
- const closed=V(Math.sin(theta)*3.85,y-(thumb?j*.85:0),-Math.cos(theta)*3.85)
+ const closed=V(Math.sin(theta)*arc,y-(thumb?j*.85:0),-Math.cos(theta)*arc)
  const free=V(thumb?-4-j:4+.22*j,y-(j+1)*(thumb?.58:.23),-2.8+j*2.1)
  const q=free.lerp(closed,grip);draw(p,q);p=q
  })
@@ -125,11 +137,18 @@ export function inkVolume(scene,id){
  // A world socket survives parent transforms, mirroring and a moving prop.
  if(cmd.socket && cmd.at)throw Error('Specify a world socket or local target, never both')
  const target=cmd.socket?root.worldToLocal(cmd.socket.getWorldPosition(V())):cmd.at?V(...cmd.at):pt('hand'+k,9)
+ // Keep the wrist off the shoulder singularity during free release only.
+ // The palm clears the handle towards the viewer before swinging down.
+ if(cmd.release!=null){
+ if(cmd.locked||cmd.socket)throw Error('Release requires an unlocked hand')
+ const u=T.MathUtils.clamp(cmd.release,0,1)
+ target.z+=Math.sin(Math.PI*u)*14
+ }
  const roll=cmd.roll??0,offset=V(-s*1,0,-4).applyAxisAngle(V(0,0,1),roll)
  const [e,w]=solve(a,target.clone().add(offset),V(...(cmd.pole||[s*.85,-1,-.55])),d.armSeg,d.armSeg*.95)
  const center=w.clone().sub(offset)
  m.upper(a,e);m.fore(e,w);m.sleeve(a,a.clone().lerp(e,.54))
- m.grip(center,cmd.curl??.14,roll)
+ m.grip(center,cmd.curl??.14,roll,cmd.radius,cmd.style)
  const top=hip.clone().add(V(s*8*d.torsoW,0,0)),foot=pt('foot'+k,1);foot.y+=3.9
  const len=(-d.hipY+1)*.5
  const [knee,ankle]=solve(top,foot,V(s*.18,0,1),len,len)
@@ -156,8 +175,21 @@ export function inkVolume(scene,id){
  if(i)return
  const screen=v=>v.project(camera).toArray()
  proof.face=screen(h.getWorldPosition(V()))
+ // Project silhouette samples, independent of the face's painted texture.
+ const edge=[]
+ for(let j=0;j<16;j++){
+ const u=j*Math.PI/8
+ const offset=V(.96*Math.cos(u),.96*Math.sin(u),0).applyQuaternion(camera.quaternion)
+ const size=h.getWorldScale(V())
+ edge.push(screen(h.getWorldPosition(V()).addScaledVector(offset,Math.min(size.x,size.y))))
+ }
+ proof.headEdge=Math.max(...edge.map(p=>Math.abs(p[0])))
  for(const k of Object.keys(proof.contacts)){
  const w=root.localToWorld(result[k].center.clone())
+ // A centred socket can still be inside the head, muzzle or chest.
+ const origin=camera.getWorldPosition(V()),dir=w.clone().sub(origin)
+ const ray=new T.Raycaster(origin,dir.clone().normalize(),0,dir.length()-.01)
+ proof.contacts[k].blocked=ray.intersectObjects([h,body.obj],true).some(hit=>hit.object.material.side!==T.BackSide)
  proof.contacts[k].ndc=screen(w)
  }
  }})

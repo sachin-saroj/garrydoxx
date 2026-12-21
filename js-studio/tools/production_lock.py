@@ -47,9 +47,27 @@ def check_trace(rows):
         recorded={a['id'] for a in r.get('actorsData',[])}
         expected=set(r['v6'])
         check(len(recorded)==len(r['v6']) and recorded==expected,'Missing dimensional cast at frame '+str(r['f']))
+        held={c.get('actor', c.get('id')) for c in r.get('contacts',[])}
         for a in r.get('actorsData',[]):
             check(a.get('space')=='volume' and a.get('drawn')==3,
                   f"Frame {r['f']} actor {a['id']} must draw inkVolume head and body")
+            def visible(point):
+                return (isinstance(point,list) and len(point)==3 and
+                        all(type(x) in (float,int) and -1<=x<=1 for x in point))
+            tag=f"Frame {r['f']} actor {a['id']}"
+            check(visible(a.get('face')),tag+' head centre outside camera or missing')
+            edge=a.get('headEdge')
+            check(type(edge) in (float,int) and 0<=edge<=1.02,tag+' cropped head silhouette')
+            contacts=a.get('contacts')
+            check(isinstance(contacts,dict),tag+' missing hand telemetry')
+            if a['id'] in held:
+                check(contacts,tag+' declared grip without a rendered hand target')
+            for side,contact in contacts.items():
+                check(side in ('L','R') and isinstance(contact,dict),tag+' invalid hand')
+                check(contact.get('blocked') is False,tag+' grip behind head or torso '+side)
+                miss=contact.get('miss')
+                check(type(miss) in (int,float) and 0<=miss<=.1,tag+' missed grip '+side)
+                check(visible(contact.get('ndc')),tag+' offscreen grip '+side)
     report=inspect_joints(rows)
     check(not report['review_fast_joints'],'Check abrupt local limb motion '+str(report['review_fast_joints'][:4]))
     return seen

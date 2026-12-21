@@ -5,7 +5,7 @@ description: Direct original GarryDoxx Shorts, select Indian illustrated actors,
 
 **Required cast for every new render** — use inkVolume from the workspace studio for C001–C144, GARRY and NANDU. Compare against references/ink146/cast-1.jpg through cast-5.jpg before preview. Historical actor planes and custom lookalikes fail the production gate. Fix the actual performance instead of muting or fabricating probes. Preserve the owner review gate.
 
-Read references/cinema.md for the active camera, hand contact, joint review and lighting pass. Use the shared WebGL cinema helpers on new work. Keep the original V6 baseline and owner preview gate.
+For every new episode follow the shared art and direction workflow in references/cinema.md. Inspect references/ink146/sets.jpg and mango.jpg before blocking. Reuse art.mjs and direct.mjs, then review the actual MP4 and trace before approval. Read references/cinema.md for the active camera, hand contact, joint review and lighting pass. Use the shared WebGL cinema helpers on new work. Keep the original V6 baseline and owner preview gate.
 
 **Active V6 direction** — Read .agents/skills/garrydoxx-animation-studio/references/v6-production.md first for all new GarryDox episodes. Use illustrated C001–C144, GARRY and NANDU in garrydoxx-js-webgl-1. The V6 contract supersedes earlier casting, plan scoring, preview and release instructions. Only story gate exit 0 proceeds. Keep old rigs for historical edits. No automatic publishing.
 
