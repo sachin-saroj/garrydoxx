@@ -1,5 +1,5 @@
 """Offline regression suite. --render also exercises the immutable WebGL pilot server."""
-import json, tempfile, sys, shutil, unittest, hashlib
+import math, json, tempfile, sys, shutil, unittest, hashlib
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
@@ -40,6 +40,18 @@ class Locks(unittest.TestCase):
         for name in ('plan.json','RESEARCH_EVIDENCE.md'):
             shutil.copy(ROOT/'episodes'/self.ep.name/name,self.ep)
         self.plan=lock.read(self.ep/'plan.json')
+        # Only the temporary test copy receives a shot list.
+        example=lock.read(ROOT/'episodes/mango/plan.json')['shots']
+        import copy
+        self.plan['direction_version']=2
+        self.plan['shots']=[]
+        for i in range(15):
+            shot=copy.deepcopy(example[i%12])
+            shot.update(at=102*i,end=102*(i+1))
+            shot['keys'][0][0]=shot['at']/30
+            shot['keys'][-1][0]=(shot['end']-1)/30
+            self.plan['shots'].append(shot)
+        (self.ep/'plan.json').write_text(json.dumps(self.plan),encoding='utf8')
     def test_positive(self):
         lock.check_plan(self.ep)
     def test_broken(self):
@@ -55,11 +67,28 @@ class Locks(unittest.TestCase):
         self.plan['evidence_sha256']=hashlib.sha256(b'').hexdigest()
         self.assertTrue(validate_plan(self.plan,self.ep/'plan.json')[0])
     def test_no_approval(self):
-        (self.ep/'episode.json').write_text('{"frames":1530}')
+        (self.ep/'episode.json').write_text('{"frames":1530,"direction_version":2}')
         with self.assertRaises(FileNotFoundError):lock.before(self.ep,True)
         with self.assertRaises(ValueError):lock.upload_check(self.ep/'candidate.mp4')
         for rows in ([],[dict(f=0,actors=1,v6=[])]):
             with self.assertRaises(ValueError):lock.check_trace(rows)
+    def test_camera_cannot_rescue_frozen_actors(self):
+        rows=[dict(f=i,eye=[i,0,1],actors=1,v6=['NANDU'],actorsData=[fixture('NANDU')]) for i in range(90)]
+        with self.assertRaisesRegex(ValueError,'Frozen local'):
+            lock.check_trace(rows)
+
+    def test_direction(self):
+        from tools.visual_gate import plan_errors
+        sample=dict(kind='action',reason='impact',action='jump',focus='step',lighting='dawn',depth='gate',cue='jump')
+        plan=dict(duration_sec=3,shot_count=3,shots=[dict(sample,at=i*30,end=(i+1)*30) for i in range(3)])
+        self.assertTrue(plan_errors(plan))
+        plan=lock.read(ROOT/'episodes/mango/plan.json')
+        self.assertFalse(plan_errors(plan))
+        plan['shots'][1]['at']+=1
+        self.assertTrue(plan_errors(plan))
+        del plan['shots'][1]['cue']
+        self.assertTrue(plan_errors(plan))
+
     def test_preview_binding(self):
         root=self.ep.parent
         (root/'capture.js').write_text('fixture')
@@ -70,7 +99,11 @@ class Locks(unittest.TestCase):
         movie=folder/'preview.mp4'
         movie.write_bytes(b'fixture')
         audit=folder/'audit.json'
-        audit.write_text(json.dumps(dict(samples=[dict(f=f,actors=1,v6=['GARRY'],actorsData=[fixture('GARRY')]) for f in range(225)])))
+        def proof(f):
+            shot=self.plan['shots'][f//102]
+            return dict(f=f,at=shot['at'],palette=shot['lighting']['palette'],rim=shot['lighting']['rim_light'],key=shot['lighting']['key_power'],shadows=True,
+                        mapped=15,maps=3,range=50,casters=3,receivers=3,focus=45,eye=[f,1,0],air=f*.001)
+        audit.write_text(json.dumps(dict(samples=[dict(f=f,worldProof=proof(f),actors=1,v6=['GARRY'],actorsData=[dict(fixture('GARRY'),handR=[4*math.sin(f/8),39,0])]) for f in range(225)])))
         with patch.object(lock,'ROOT',root):
             run=dict(audio=True,mode='preview',slug=self.ep.name,frames=225,fps=30,movie_sha256=lock.digest(movie),
                      creative_sha256=lock.key(self.ep),audit_sha256=lock.digest(audit))

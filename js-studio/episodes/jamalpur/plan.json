@@ -1,0 +1,970 @@
+{
+  "slug": "jamalpur",
+  "title": "Jamalpur ka signal",
+  "language": "hinglish",
+  "direction_version": 2,
+  "visual_rehearsal": true,
+  "fact_check_status": "pending",
+  "location": "bazaar",
+  "time": "dusk",
+  "shot_count": 12,
+  "duration_sec": 37,
+  "shots": [
+    {
+      "at": 0,
+      "end": 78,
+      "kind": "insert",
+      "reason": "Reveal signal handle and gauge",
+      "focus": "signal handle and gauge",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / signal handle and gauge",
+      "show": [],
+      "keys": [
+        [
+          0.0,
+          17,
+          44,
+          16,
+          97.0,
+          19,
+          8,
+          45
+        ],
+        [
+          2.56667,
+          20,
+          47,
+          16,
+          91.17999999999999,
+          11,
+          10,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 78,
+      "end": 162,
+      "kind": "medium",
+      "reason": "Reveal effort",
+      "focus": "effort",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / effort",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          2.6,
+          -17,
+          78,
+          10,
+          300.0,
+          -19,
+          -4,
+          45
+        ],
+        [
+          5.36667,
+          -14,
+          81,
+          10,
+          282.0,
+          -11,
+          -2,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 162,
+      "end": 261,
+      "kind": "extreme_wide",
+      "reason": "Reveal steel rails, train and roof trusses",
+      "focus": "steel rails, train and roof trusses",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / steel rails, train and roof trusses",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          5.4,
+          0,
+          104,
+          -20,
+          532.0,
+          21,
+          22,
+          45
+        ],
+        [
+          8.66667,
+          3,
+          107,
+          -20,
+          500.08,
+          13,
+          24,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 261,
+      "end": 347,
+      "kind": "reaction",
+      "reason": "Reveal eyes",
+      "focus": "eyes",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / eyes",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          8.7,
+          -44,
+          105,
+          7,
+          188,
+          0,
+          0,
+          45
+        ],
+        [
+          11.53333,
+          -41,
+          108,
+          7,
+          206.04000000000002,
+          10,
+          2,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 347,
+      "end": 437,
+      "kind": "high_angle",
+      "reason": "Reveal brass bound luggage",
+      "focus": "brass bound luggage",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / brass bound luggage",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          11.56667,
+          0,
+          61,
+          0,
+          362,
+          13,
+          39,
+          45
+        ],
+        [
+          14.53333,
+          3,
+          64,
+          0,
+          329.42,
+          23,
+          41,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 437,
+      "end": 527,
+      "kind": "ots",
+      "reason": "Reveal signal handle and gauge",
+      "focus": "signal handle and gauge",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / signal handle and gauge",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          14.56667,
+          -12,
+          82,
+          6,
+          312,
+          -20,
+          9,
+          45
+        ],
+        [
+          17.53333,
+          -9,
+          85,
+          6,
+          346.32000000000005,
+          -10,
+          11,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 527,
+      "end": 625,
+      "kind": "low_angle",
+      "reason": "Reveal silhouette",
+      "focus": "silhouette",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / silhouette",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          17.56667,
+          -16,
+          78,
+          14,
+          277,
+          9,
+          -9,
+          45
+        ],
+        [
+          20.8,
+          -13,
+          81,
+          14,
+          252.07000000000002,
+          19,
+          -7,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 625,
+      "end": 724,
+      "kind": "medium",
+      "reason": "Reveal pendant swing",
+      "focus": "pendant swing",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / pendant swing",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          20.83333,
+          0,
+          74,
+          0,
+          310,
+          -10,
+          6,
+          45
+        ],
+        [
+          24.1,
+          3,
+          77,
+          0,
+          344.1,
+          0,
+          8,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 724,
+      "end": 811,
+      "kind": "insert",
+      "reason": "Reveal signal handle and gauge",
+      "focus": "signal handle and gauge",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / signal handle and gauge",
+      "show": [],
+      "keys": [
+        [
+          24.13333,
+          17,
+          44,
+          16,
+          136,
+          14,
+          22,
+          45
+        ],
+        [
+          27.0,
+          20,
+          47,
+          16,
+          127.45,
+          24,
+          24,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 811,
+      "end": 904,
+      "kind": "reaction",
+      "reason": "Reveal reaction",
+      "focus": "reaction",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / reaction",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          27.03333,
+          -43,
+          107,
+          0,
+          185,
+          7,
+          0,
+          45
+        ],
+        [
+          30.1,
+          -40,
+          110,
+          0,
+          202.71,
+          17,
+          2,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 904,
+      "end": 1007,
+      "kind": "extreme_wide",
+      "reason": "Reveal steel rails, train and roof trusses",
+      "focus": "steel rails, train and roof trusses",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / steel rails, train and roof trusses",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          30.13333,
+          0,
+          127,
+          -6,
+          522,
+          18,
+          18,
+          45
+        ],
+        [
+          33.53333,
+          3,
+          130,
+          -6,
+          475.02000000000004,
+          28,
+          20,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 1007,
+      "end": 1110,
+      "kind": "medium",
+      "reason": "Reveal outcome",
+      "focus": "outcome",
+      "depth": "steel rails, train and roof trusses",
+      "cue": "signal ka lever atak gaya",
+      "action": "signal ka lever atak gaya / outcome",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          33.56667,
+          -13,
+          87,
+          2,
+          257,
+          2,
+          8,
+          45
+        ],
+        [
+          36.96667,
+          -10,
+          90,
+          2,
+          285.27000000000004,
+          12,
+          10,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "brass bound luggage",
+        "fg": "brass bound luggage",
+        "mg": "signal handle and gauge",
+        "bg": "steel rails, train and roof trusses",
+        "diegetic_props": "signal handle and gauge",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "sunset_orange",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "steam",
+          "haze"
+        ],
+        "color_grade": "sunset_orange",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward signal handle and gauge",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "lever returns under spring torque",
+        "secondary_motion": "pendant swing",
+        "ambient_env_motion": "station clock",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    }
+  ]
+}

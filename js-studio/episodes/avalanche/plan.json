@@ -1,0 +1,974 @@
+{
+  "slug": "avalanche",
+  "title": "Barf ka mod",
+  "language": "hinglish",
+  "direction_version": 2,
+  "visual_rehearsal": true,
+  "fact_check_status": "pending",
+  "location": "hillside",
+  "time": "night",
+  "shot_count": 12,
+  "duration_sec": 37,
+  "shots": [
+    {
+      "at": 0,
+      "end": 78,
+      "kind": "insert",
+      "reason": "Reveal skis carving across slope",
+      "focus": "skis carving across slope",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / skis carving across slope",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          0.0,
+          -24,
+          84,
+          -66,
+          291,
+          -8,
+          14,
+          45
+        ],
+        [
+          2.56667,
+          -21,
+          84,
+          -66,
+          291,
+          2,
+          16,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 78,
+      "end": 162,
+      "kind": "medium",
+      "reason": "Reveal effort",
+      "focus": "effort",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / effort",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          2.6,
+          -20,
+          90,
+          0,
+          405,
+          9,
+          5,
+          45
+        ],
+        [
+          5.36667,
+          -17,
+          93,
+          0,
+          449.55,
+          19,
+          7,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 162,
+      "end": 261,
+      "kind": "extreme_wide",
+      "reason": "Reveal hotel and mountain ridges",
+      "focus": "hotel and mountain ridges",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / hotel and mountain ridges",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          5.4,
+          -20,
+          90,
+          0,
+          535,
+          -18,
+          15,
+          45
+        ],
+        [
+          8.66667,
+          -17,
+          93,
+          0,
+          486.85,
+          -8,
+          17,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 261,
+      "end": 347,
+      "kind": "reaction",
+      "reason": "Reveal eyes",
+      "focus": "eyes",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / eyes",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          8.7,
+          -20,
+          90,
+          0,
+          298,
+          0,
+          0,
+          45
+        ],
+        [
+          11.53333,
+          -17,
+          93,
+          0,
+          328.14000000000004,
+          10,
+          2,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 347,
+      "end": 437,
+      "kind": "high_angle",
+      "reason": "Reveal ski tracks and scree",
+      "focus": "ski tracks and scree",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / ski tracks and scree",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          11.56667,
+          -20,
+          90,
+          0,
+          405,
+          13,
+          39,
+          45
+        ],
+        [
+          14.53333,
+          -17,
+          93,
+          0,
+          368.55,
+          23,
+          41,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 437,
+      "end": 527,
+      "kind": "ots",
+      "reason": "Reveal skis carving across slope",
+      "focus": "skis carving across slope",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / skis carving across slope",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          14.56667,
+          -20,
+          90,
+          0,
+          405,
+          -20,
+          9,
+          45
+        ],
+        [
+          17.53333,
+          -17,
+          93,
+          0,
+          449.55,
+          -10,
+          11,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 527,
+      "end": 625,
+      "kind": "low_angle",
+      "reason": "Reveal silhouette",
+      "focus": "silhouette",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / silhouette",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          17.56667,
+          -20,
+          90,
+          0,
+          405,
+          9,
+          -9,
+          45
+        ],
+        [
+          20.8,
+          -17,
+          93,
+          0,
+          368.55,
+          19,
+          -7,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 625,
+      "end": 724,
+      "kind": "medium",
+      "reason": "Reveal powder thrown off edges",
+      "focus": "powder thrown off edges",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / powder thrown off edges",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          20.83333,
+          -20,
+          90,
+          0,
+          405,
+          -10,
+          6,
+          45
+        ],
+        [
+          24.1,
+          -17,
+          93,
+          0,
+          449.55,
+          0,
+          8,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 724,
+      "end": 811,
+      "kind": "insert",
+      "reason": "Reveal skis carving across slope",
+      "focus": "skis carving across slope",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / skis carving across slope",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          24.13333,
+          -24,
+          84,
+          -66,
+          291,
+          14,
+          22,
+          45
+        ],
+        [
+          27.0,
+          -21,
+          84,
+          -66,
+          291,
+          24,
+          24,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 811,
+      "end": 904,
+      "kind": "reaction",
+      "reason": "Reveal reaction",
+      "focus": "reaction",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / reaction",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          27.03333,
+          -20,
+          90,
+          0,
+          298,
+          7,
+          0,
+          45
+        ],
+        [
+          30.1,
+          -17,
+          93,
+          0,
+          328.14000000000004,
+          17,
+          2,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 904,
+      "end": 1007,
+      "kind": "extreme_wide",
+      "reason": "Reveal hotel and mountain ridges",
+      "focus": "hotel and mountain ridges",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / hotel and mountain ridges",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          30.13333,
+          -20,
+          90,
+          0,
+          535,
+          18,
+          18,
+          45
+        ],
+        [
+          33.53333,
+          -17,
+          93,
+          0,
+          486.85,
+          28,
+          20,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 1007,
+      "end": 1110,
+      "kind": "medium",
+      "reason": "Reveal outcome",
+      "focus": "outcome",
+      "depth": "hotel and mountain ridges",
+      "cue": "ski ka tez mod",
+      "action": "ski ka tez mod / outcome",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          33.56667,
+          -20,
+          90,
+          0,
+          405,
+          2,
+          8,
+          45
+        ],
+        [
+          36.96667,
+          -17,
+          93,
+          0,
+          449.55,
+          12,
+          10,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "ski tracks and scree",
+        "fg": "ski tracks and scree",
+        "mg": "skis carving across slope",
+        "bg": "hotel and mountain ridges",
+        "diegetic_props": "skis carving across slope",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "cold_blue_night",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.05,
+        "fill_power": 0.91,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "snow",
+          "haze"
+        ],
+        "color_grade": "cold_blue_night",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward skis carving across slope",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "curved ski path cuts two tracks",
+        "secondary_motion": "powder thrown off edges",
+        "ambient_env_motion": "windblown snow",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    }
+  ]
+}

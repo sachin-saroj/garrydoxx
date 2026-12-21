@@ -3,7 +3,11 @@ name: garrydoxx-animation-studio
 description: Direct original GarryDoxx Shorts, select Indian illustrated actors, choreograph expression and physical contact, and verify JS WebGL production.
 ---
 
+**World direction v2 is mandatory.** First read the Environment Realism and Environment, Lighting & Animation Detail Gate sections of references/cinema.md and the current repository js-studio/WORKFLOW.md. Use the repository renderer and current world.mjs, cinema.mjs, direction.mjs and art.mjs. Stop on a missing module, old direction version, invalid shot list, missing runtime worldProof, failed contact check or absent owner review. Never switch to a legacy renderer. Use the five world studies as lighting and motion references. Match each new set and action to its own story. When given script and audio, time the supplied voice at 1x and deliver a director's shot sheet down to word cues, frames, physical beats and sound before rendering.
+
 **Required cast for every new render** — use inkVolume from the workspace studio for C001–C144, GARRY and NANDU. Compare against references/ink146/cast-1.jpg through cast-5.jpg before preview. Historical actor planes and custom lookalikes fail the production gate. Fix the actual performance instead of muting or fabricating probes. Preserve the owner review gate.
+
+Use the illustrated inkVolume renderer, staged physical action and environment review in references/cinema.md. Check tiffin.mjs for the current rehearsal and keep gallery drift visible. Read the Performance and camera direction section of references/cinema.md first. Use direction.mjs to connect action cues, socket contact, motivated shots and background reactions. Require frame-level visual QA.
 
 For every new episode follow the shared art and direction workflow in references/cinema.md. Inspect references/ink146/sets.jpg and mango.jpg before blocking. Reuse art.mjs and direct.mjs, then review the actual MP4 and trace before approval. Read references/cinema.md for the active camera, hand contact, joint review and lighting pass. Use the shared WebGL cinema helpers on new work. Keep the original V6 baseline and owner preview gate.
 

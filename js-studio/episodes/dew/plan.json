@@ -1,0 +1,970 @@
+{
+  "slug": "dew",
+  "title": "Boond aur hawa",
+  "language": "hinglish",
+  "direction_version": 2,
+  "visual_rehearsal": true,
+  "fact_check_status": "pending",
+  "location": "hillside",
+  "time": "morning",
+  "shot_count": 12,
+  "duration_sec": 37,
+  "shots": [
+    {
+      "at": 0,
+      "end": 78,
+      "kind": "insert",
+      "reason": "Reveal drop on a blade",
+      "focus": "drop on a blade",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / drop on a blade",
+      "show": [],
+      "keys": [
+        [
+          0.0,
+          15,
+          36,
+          25,
+          45.0,
+          -12,
+          10,
+          45
+        ],
+        [
+          2.56667,
+          18,
+          39,
+          25,
+          42.3,
+          -4,
+          12,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 78,
+      "end": 162,
+      "kind": "medium",
+      "reason": "Reveal effort",
+      "focus": "effort",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / effort",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          2.6,
+          -17,
+          78,
+          10,
+          305.0,
+          -24,
+          2,
+          45
+        ],
+        [
+          5.36667,
+          -14,
+          81,
+          10,
+          286.7,
+          -16,
+          4,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 162,
+      "end": 261,
+      "kind": "extreme_wide",
+      "reason": "Reveal ridge and pines",
+      "focus": "ridge and pines",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / ridge and pines",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          5.4,
+          0,
+          104,
+          -20,
+          564.0,
+          12,
+          13,
+          45
+        ],
+        [
+          8.66667,
+          3,
+          107,
+          -20,
+          530.16,
+          4,
+          15,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 261,
+      "end": 347,
+      "kind": "reaction",
+      "reason": "Reveal eyes",
+      "focus": "eyes",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / eyes",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          8.7,
+          -44,
+          105,
+          7,
+          188,
+          0,
+          0,
+          45
+        ],
+        [
+          11.53333,
+          -41,
+          108,
+          7,
+          206.04000000000002,
+          10,
+          2,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 347,
+      "end": 437,
+      "kind": "high_angle",
+      "reason": "Reveal frosted grass tips",
+      "focus": "frosted grass tips",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / frosted grass tips",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          11.56667,
+          0,
+          61,
+          0,
+          362,
+          13,
+          39,
+          45
+        ],
+        [
+          14.53333,
+          3,
+          64,
+          0,
+          329.42,
+          23,
+          41,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 437,
+      "end": 527,
+      "kind": "ots",
+      "reason": "Reveal drop on a blade",
+      "focus": "drop on a blade",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / drop on a blade",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          14.56667,
+          -12,
+          82,
+          6,
+          312,
+          -20,
+          9,
+          45
+        ],
+        [
+          17.53333,
+          -9,
+          85,
+          6,
+          346.32000000000005,
+          -10,
+          11,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 527,
+      "end": 625,
+      "kind": "low_angle",
+      "reason": "Reveal silhouette",
+      "focus": "silhouette",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / silhouette",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          17.56667,
+          -16,
+          78,
+          14,
+          277,
+          9,
+          -9,
+          45
+        ],
+        [
+          20.8,
+          -13,
+          81,
+          14,
+          252.07000000000002,
+          19,
+          -7,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 625,
+      "end": 724,
+      "kind": "medium",
+      "reason": "Reveal blade bends in gust",
+      "focus": "blade bends in gust",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / blade bends in gust",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          20.83333,
+          0,
+          74,
+          0,
+          310,
+          -10,
+          6,
+          45
+        ],
+        [
+          24.1,
+          3,
+          77,
+          0,
+          344.1,
+          0,
+          8,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 724,
+      "end": 811,
+      "kind": "insert",
+      "reason": "Reveal drop on a blade",
+      "focus": "drop on a blade",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / drop on a blade",
+      "show": [],
+      "keys": [
+        [
+          24.13333,
+          15,
+          36,
+          25,
+          48,
+          14,
+          22,
+          45
+        ],
+        [
+          27.0,
+          18,
+          39,
+          25,
+          43.68,
+          24,
+          24,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 811,
+      "end": 904,
+      "kind": "reaction",
+      "reason": "Reveal reaction",
+      "focus": "reaction",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / reaction",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          27.03333,
+          -43,
+          107,
+          0,
+          185,
+          7,
+          0,
+          45
+        ],
+        [
+          30.1,
+          -40,
+          110,
+          0,
+          202.71,
+          17,
+          2,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 904,
+      "end": 1007,
+      "kind": "extreme_wide",
+      "reason": "Reveal ridge and pines",
+      "focus": "ridge and pines",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / ridge and pines",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          30.13333,
+          0,
+          127,
+          -6,
+          522,
+          18,
+          18,
+          45
+        ],
+        [
+          33.53333,
+          3,
+          130,
+          -6,
+          475.02000000000004,
+          28,
+          20,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 1007,
+      "end": 1110,
+      "kind": "medium",
+      "reason": "Reveal outcome",
+      "focus": "outcome",
+      "depth": "ridge and pines",
+      "cue": "boond neeche phisli",
+      "action": "boond neeche phisli / outcome",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          33.56667,
+          -13,
+          87,
+          2,
+          257,
+          2,
+          8,
+          45
+        ],
+        [
+          36.96667,
+          -10,
+          90,
+          2,
+          285.27000000000004,
+          12,
+          10,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "granite"
+        ],
+        "wear": "stone fissures and wind erosion",
+        "clutter": "frosted grass tips",
+        "fg": "frosted grass tips",
+        "mg": "drop on a blade",
+        "bg": "ridge and pines",
+        "diegetic_props": "drop on a blade",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.98,
+          0.73
+        ],
+        "palette": "dusty_haze",
+        "color_temp": 7600,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "mist",
+          "haze"
+        ],
+        "color_grade": "dusty_haze",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward drop on a blade",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "accelerating bead and regrowth",
+        "secondary_motion": "blade bends in gust",
+        "ambient_env_motion": "grass",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    }
+  ]
+}

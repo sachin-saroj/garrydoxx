@@ -1,0 +1,970 @@
+{
+  "slug": "mango",
+  "title": "Aam ki tokri",
+  "language": "hinglish",
+  "direction_version": 2,
+  "visual_rehearsal": true,
+  "fact_check_status": "pending",
+  "location": "bazaar",
+  "time": "dusk",
+  "shot_count": 12,
+  "duration_sec": 37,
+  "shots": [
+    {
+      "at": 0,
+      "end": 78,
+      "kind": "insert",
+      "reason": "Reveal mangoes on scale",
+      "focus": "mangoes on scale",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / mangoes on scale",
+      "show": [],
+      "keys": [
+        [
+          0.0,
+          17,
+          76,
+          15,
+          154,
+          -8,
+          14,
+          45
+        ],
+        [
+          2.56667,
+          20,
+          79,
+          15,
+          144.19,
+          2,
+          16,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 78,
+      "end": 162,
+      "kind": "medium",
+      "reason": "Reveal effort",
+      "focus": "effort",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / effort",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          2.6,
+          -17,
+          78,
+          10,
+          260,
+          9,
+          5,
+          45
+        ],
+        [
+          5.36667,
+          -14,
+          81,
+          10,
+          288.6,
+          19,
+          7,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 162,
+      "end": 261,
+      "kind": "extreme_wide",
+      "reason": "Reveal cloth stall and street windows",
+      "focus": "cloth stall and street windows",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / cloth stall and street windows",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          5.4,
+          0,
+          104,
+          -20,
+          492,
+          -18,
+          15,
+          45
+        ],
+        [
+          8.66667,
+          3,
+          107,
+          -20,
+          447.72,
+          -8,
+          17,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 261,
+      "end": 347,
+      "kind": "reaction",
+      "reason": "Reveal eyes",
+      "focus": "eyes",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / eyes",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          8.7,
+          -44,
+          105,
+          7,
+          188,
+          0,
+          0,
+          45
+        ],
+        [
+          11.53333,
+          -41,
+          108,
+          7,
+          206.04000000000002,
+          10,
+          2,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 347,
+      "end": 437,
+      "kind": "high_angle",
+      "reason": "Reveal planked fruit crates",
+      "focus": "planked fruit crates",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / planked fruit crates",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          11.56667,
+          0,
+          61,
+          0,
+          362,
+          13,
+          39,
+          45
+        ],
+        [
+          14.53333,
+          3,
+          64,
+          0,
+          329.42,
+          23,
+          41,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 437,
+      "end": 527,
+      "kind": "ots",
+      "reason": "Reveal mangoes on scale",
+      "focus": "mangoes on scale",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / mangoes on scale",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          14.56667,
+          -12,
+          82,
+          6,
+          312,
+          -20,
+          9,
+          45
+        ],
+        [
+          17.53333,
+          -9,
+          85,
+          6,
+          346.32000000000005,
+          -10,
+          11,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 527,
+      "end": 625,
+      "kind": "low_angle",
+      "reason": "Reveal silhouette",
+      "focus": "silhouette",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / silhouette",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          17.56667,
+          -16,
+          78,
+          14,
+          277,
+          9,
+          -9,
+          45
+        ],
+        [
+          20.8,
+          -13,
+          81,
+          14,
+          252.07000000000002,
+          19,
+          -7,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 625,
+      "end": 724,
+      "kind": "medium",
+      "reason": "Reveal twitching crate",
+      "focus": "twitching crate",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / twitching crate",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          20.83333,
+          0,
+          74,
+          0,
+          310,
+          -10,
+          6,
+          45
+        ],
+        [
+          24.1,
+          3,
+          77,
+          0,
+          344.1,
+          0,
+          8,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 724,
+      "end": 811,
+      "kind": "insert",
+      "reason": "Reveal mangoes on scale",
+      "focus": "mangoes on scale",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / mangoes on scale",
+      "show": [],
+      "keys": [
+        [
+          24.13333,
+          17,
+          76,
+          15,
+          154,
+          14,
+          22,
+          45
+        ],
+        [
+          27.0,
+          20,
+          79,
+          15,
+          144.19,
+          24,
+          24,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 811,
+      "end": 904,
+      "kind": "reaction",
+      "reason": "Reveal reaction",
+      "focus": "reaction",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / reaction",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          27.03333,
+          -43,
+          107,
+          0,
+          185,
+          7,
+          0,
+          45
+        ],
+        [
+          30.1,
+          -40,
+          110,
+          0,
+          202.71,
+          17,
+          2,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    },
+    {
+      "at": 904,
+      "end": 1007,
+      "kind": "extreme_wide",
+      "reason": "Reveal cloth stall and street windows",
+      "focus": "cloth stall and street windows",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / cloth stall and street windows",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          30.13333,
+          0,
+          127,
+          -6,
+          522,
+          18,
+          18,
+          45
+        ],
+        [
+          33.53333,
+          3,
+          130,
+          -6,
+          475.02000000000004,
+          28,
+          20,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 2,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "push toward subject",
+        "drift": true
+      }
+    },
+    {
+      "at": 1007,
+      "end": 1110,
+      "kind": "medium",
+      "reason": "Reveal outcome",
+      "focus": "outcome",
+      "depth": "cloth stall and street windows",
+      "cue": "aam girte hi tarazu jhukta hai",
+      "action": "aam girte hi tarazu jhukta hai / outcome",
+      "show": [
+        "NANDU"
+      ],
+      "keys": [
+        [
+          33.56667,
+          -13,
+          87,
+          2,
+          257,
+          2,
+          8,
+          45
+        ],
+        [
+          36.96667,
+          -10,
+          90,
+          2,
+          285.27000000000004,
+          12,
+          10,
+          43
+        ]
+      ],
+      "environment_detail": {
+        "materials": [
+          "weathered timber",
+          "oxidised steel",
+          "woven cotton"
+        ],
+        "wear": "chipped enamel and split timber grain",
+        "clutter": "planked fruit crates",
+        "fg": "planked fruit crates",
+        "mg": "mangoes on scale",
+        "bg": "cloth stall and street windows",
+        "diegetic_props": "mangoes on scale",
+        "primitive_geometry": false,
+        "empty_foreground": false,
+        "flat_wall_sign": false
+      },
+      "lighting": {
+        "key_direction": [
+          -0.81,
+          0.71,
+          0.73
+        ],
+        "palette": "golden_hour",
+        "color_temp": 3350,
+        "rim_light": 1.65,
+        "key_power": 2.65,
+        "fill_power": 1.12,
+        "shadows": "PCF + contact",
+        "atmosphere_fx": [
+          "dust",
+          "haze"
+        ],
+        "color_grade": "golden_hour",
+        "dof": "focus action",
+        "vignette_grain": true
+      },
+      "animation_detail": {
+        "anticipation": "look toward mangoes on scale",
+        "follow_through": "absorb load, ease into next stance",
+        "prop_physics": "floor restitution, friction and spin",
+        "secondary_motion": "twitching crate",
+        "ambient_env_motion": "striped awning",
+        "camera_motion": "orbit and ease back",
+        "drift": true
+      }
+    }
+  ]
+}

@@ -106,9 +106,9 @@ export function drawHumanHead(c, spec, opts = {}) {
   c.beginPath();
   c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
   const g = c.createRadialGradient(8, -10, 4, -2, 2, 36);
-  g.addColorStop(0, '#f4f0e8');
-  g.addColorStop(0.66, '#ebe6dc');
-  g.addColorStop(1, '#c5c9da');
+  g.addColorStop(0, '#fffefa');
+  g.addColorStop(.84, '#fffaf5');
+  g.addColorStop(1, '#ebeaf3');
   c.fillStyle = g;
   c.fill();
 

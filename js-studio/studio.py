@@ -191,7 +191,7 @@ def episode_source_hashes(source: Path, m_source: dict) -> dict:
 def v6_files():
     base=ROOT/'character-v6'
     return [p.relative_to(base).as_posix() for p in sorted((base/'cast').glob('*.js'))]+[
-        'acting.mjs','roles.mjs','actor.mjs','nandu.mjs','contact.mjs','cinema.mjs','stage.mjs','dimension.mjs','wardrobe.mjs','art.mjs','direct.mjs','blocking.mjs','shop.mjs']
+        'acting.mjs','roles.mjs','actor.mjs','nandu.mjs','contact.mjs','cinema.mjs','stage.mjs','dimension.mjs','wardrobe.mjs','art.mjs','world.mjs','direct.mjs','direction.mjs','blocking.mjs','shop.mjs']
 
 
 def copy_episode_tree(source: Path, dest: Path, m_source: dict) -> list[str]:
@@ -320,11 +320,11 @@ def main():
                 dest = ep / f
                 dest.parent.mkdir(exist_ok=True)
                 if f == 'cast.js':
-                    dest.write_text("// world-review-v1\nexport {cast,signature,stride,handoff} from './lib/v6/acting.mjs'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport {targets} from './lib/v6/contact.mjs'\nexport {artDepartment} from './lib/v6/art.mjs'\nexport {perform,grasp,choreography} from './lib/v6/direct.mjs'\nexport {inkVolume} from './lib/v6/dimension.mjs'\nexport {lightStage,cameraRail} from './lib/v6/stage.mjs'\nexport {follow,rim,optics} from './lib/v6/cinema.mjs'\n", encoding='utf8')
+                    dest.write_text("// world-review-v1\nexport {cast,signature,stride,handoff} from './lib/v6/acting.mjs'\nexport {createGrip,challengeOffset,shoulderFromCard} from './lib/grip3d.js'\nexport {targets} from './lib/v6/contact.mjs'\nexport {world,lightShot,scatter} from './lib/v6/world.mjs'\nexport {artDepartment} from './lib/v6/art.mjs'\nexport {perform,grasp,choreography,performance,sequence,extras,atmosphere,blendTarget,plantStep,flight,impact} from './lib/v6/direct.mjs'\nexport {inkVolume} from './lib/v6/dimension.mjs'\nexport {lightStage,cameraRail} from './lib/v6/stage.mjs'\nexport {follow,rim,optics} from './lib/v6/cinema.mjs'\n", encoding='utf8')
                 else:
                     shutil.copyfile(source / f, dest)
             (ep / 'episode.json').write_text(
-                json.dumps(dict(engine=ENGINE, slug=a.episode, frames=225, fps=30, seed=164, worlds={}, opening={}, performance={}, grips=[], spatialGrips=[]), indent=2),
+                json.dumps(dict(engine=ENGINE, direction_version=2, slug=a.episode, frames=225, fps=30, seed=164, worlds={}, opening={}, performance={}, grips=[], spatialGrips=[]), indent=2),
                 encoding='utf-8',
             )
             print('Use inkVolume for every actor. Read character-v6/bell.mjs and PERFORMANCE.md. Declare opening, performance per shot and runtime performanceTrace before episode rendering.')
@@ -429,6 +429,11 @@ def main():
     # Episode & Preview shot-wise checkpointed pipeline
     width, height = (1080, 1920) if episode else (810, 1440)
     need(isinstance(config.get('grips'),list), 'Declare grips before rendering. See ENSEMBLE.md for the required trace format.')
+    if config.get('direction_version') in (1,2):
+        directed=json.loads((ep/'plan.json').read_text(encoding='utf-8-sig'))['shots']
+        # Convert exclusive authoring ends to inclusive capture bounds, including a partial preview.
+        config['shots']=[dict(id=f'beat_{j:03d}',start=s['at'],end=min(count,s['end'])-1)
+                         for j,s in enumerate(directed) if s['at']<count]
     shots = resolve_shots(config, count, max(30, a.chunk_size))
     if episode and config.get('slug') not in LEGACY:
         note = ROOT / (a.episode.split('-')[0].upper()+'-REVIEW.md')
@@ -541,7 +546,11 @@ def main():
         need(src_digest==fingerprint(source) and sha(a.audio)==audio_hash, 'Inputs changed during render. Resume with stable sources.')
         if episode and config.get('performance'):
             action(config, all_samples)
+        from tools.visual_gate import assess
+        (out/'direction-review.json').write_text(json.dumps(assess(all_samples),indent=2))
         check_trace(all_samples)
+        from tools.visual_gate import verify_world
+        verify_world(directed,all_samples)
         need(key(ep)==creative,'Creative inputs changed while rendering')
         # Copy representative stills & audit.json
         (out / 'audit.json').write_text(json.dumps({'renderer': gpu_renderer, 'samples': all_samples}), encoding='utf-8')

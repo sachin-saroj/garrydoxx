@@ -3,11 +3,31 @@ import {dress} from './wardrobe.mjs'
 import {act,cast} from './acting.mjs'
 import {drawHumanHead} from './cast/ink2-cast.js'
 import {drawCostumeTorso} from './cast/costumes.js'
-const V=(...p)=>new T.Vector3(...p),up=V(0,1,0),ink=0x20172b,skin=0xfff3df
-const ball=new T.SphereGeometry(1,24,16),rod=new T.CylinderGeometry(1,1,1,14)
+const V=(...p)=>new T.Vector3(...p),up=V(0,1,0),ink=0x20172b,skin=0xfffaf3
+const ball=new T.SphereGeometry(1,32,22),rod=new T.CylinderGeometry(1,1,1,14)
+// Band the diffuse response but keep the original texture, ink silhouette and cast shadows.
+const inkBands=new T.DataTexture(new Uint8Array([96,173,233,255]),4,1,T.RedFormat)
+inkBands.minFilter=inkBands.magFilter=T.NearestFilter
+inkBands.needsUpdate=true
 const line=new T.MeshBasicMaterial({color:ink,side:T.BackSide})
 function solid(g,geo,col,border=0){
- const m=new T.Mesh(geo,col.isMaterial?col:new T.MeshStandardMaterial({color:col,roughness:.84}))
+ const m=new T.Mesh(geo,col.isMaterial?col:new T.MeshToonMaterial({color:col,gradientMap:inkBands}))
+ // Keep painted albedo readable under strong practical lights. The stage still drives the shadow band.
+ if(m.material.isMeshToonMaterial){
+  const mat=m.material,paint=mat.onBeforeCompile,tex=!!mat.map
+  mat.customProgramCacheKey=()=>tex?'paper-print':'paper-solid'
+  mat.onBeforeCompile=(shader,renderer)=>{
+   paint.call(mat,shader,renderer)
+   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 paper=diffuseColor.rgb;
+   float inkLightRatio=dot(outgoingLight,vec3(.299,.587,.114))/max(.005,dot(paper,vec3(.299,.587,.114)));
+   float printBand=smoothstep(.58,.68,inkLightRatio);
+   vec3 pigment=paper*mix(vec3(.69,.76,.93),vec3(1.04,1.02,1.),printBand);
+   outgoingLight=mix(pigment,min(outgoingLight,paper*1.28),.11);
+   #include <opaque_fragment>
+   `)
+  }
+ }
  m.castShadow=m.receiveShadow=true;g.add(m)
  if(border){const edge=new T.Mesh(geo,line);edge.scale.setScalar(1+border);m.add(edge)}
  return m
@@ -31,12 +51,12 @@ function surface(g,head,base){
  const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
  uv.setXY(i, .5+x*(head?.371:.435),head?.5+y*.37:.5+y*.32)
  }
- const mat=new T.MeshStandardMaterial({map,roughness:1})
+ const mat=new T.MeshToonMaterial({map,gradientMap:inkBands})
  mat.onBeforeCompile=s=>{
  s.vertexShader='varying float depthLocal;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ndepthLocal=position.z;')
  s.fragmentShader='varying float depthLocal;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(texture2D(map,vec2(.001,.5)).rgb,diffuseColor.rgb,smoothstep(-.055,.055,depthLocal));')
  }
- const obj=solid(g,geo,mat,.038)
+ const obj=solid(g,geo,mat,head?.055:.059)
  return {obj,paint(fn){
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=base;ctx.fillRect(0,0,512,512)
  ctx.translate(256,256);ctx.scale(6.4,6.4);fn(ctx);map.needsUpdate=true
@@ -55,8 +75,8 @@ function solve(a,target,pole,l,h){
 // thumb opposes across the near side. Curl values can be keyed separately.
 function hand(parent,side){
  const g=new T.Group();parent.add(g);g.scale.x=side
- const palm=oval(g,skin,4.25,5,2.25,.085);palm.position.set(0,0,-3.55)
- const digits=Array.from({length:5},(_,i)=>Array.from({length:i===4?3:4},()=>link(g,skin,i===4?1.51:1.19,.085)))
+ const palm=oval(g,skin,4.25,5,2.25,.14);palm.position.set(0,0,-3.55)
+ const digits=Array.from({length:5},(_,i)=>Array.from({length:i===4?3:4},()=>link(g,skin,i===4?1.47:1.12,.23)))
  return (pos,curl,roll,radius=2.5,style="shaft")=>{
  if(!Number.isFinite(radius)||radius<1.5||radius>3.5)throw Error('Author a custom grasp outside shaft radius 1.5 to 3.5')
  const cup=style==='cup'
@@ -164,7 +184,7 @@ export function inkVolume(scene,id){
  const a=result[k]
  Object.assign(joints,{['sh'+k]:xyz(a.shoulder),['elbow'+k]:xyz(a.elbow),['hand'+k]:xyz(a.wrist),['foot'+k]:xyz(a.foot)})
  }
- const proof={...record,...joints,space:'volume',drawn:0}
+ const proof={...record,...joints,world:root.getWorldPosition(V()).toArray(),space:'volume',drawn:0}
  proof.contacts={}
  for(const k of ['L','R']){
  const cmd=hands[k]||{}
@@ -183,7 +203,8 @@ export function inkVolume(scene,id){
  const size=h.getWorldScale(V())
  edge.push(screen(h.getWorldPosition(V()).addScaledVector(offset,Math.min(size.x,size.y))))
  }
- proof.headEdge=Math.max(...edge.map(p=>Math.abs(p[0])))
+ proof.headEdge=Math.max(...edge.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1]))))
+ proof.headSpan=Math.max(...edge.map(p=>p[0]))-Math.min(...edge.map(p=>p[0]))
  for(const k of Object.keys(proof.contacts)){
  const w=root.localToWorld(result[k].center.clone())
  // A centred socket can still be inside the head, muzzle or chest.

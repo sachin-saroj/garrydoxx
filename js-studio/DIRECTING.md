@@ -66,3 +66,23 @@ Supply visual-review.json inside the review directory only after review. Include
 
 ## Performance revision 4
 Before blocking or resuming an episode read PERFORMANCE.md. Apply its performance evidence and opening lock at render and release. For pepsi-vs-john also read PEPSI-REVIEW.md.
+
+## Shot direction and performance review
+For new plans use direction_version 2 and shots. Give each shot integer at and exclusive end at 30 fps, kind, focus, depth, lighting, cue (spoken words), action and reason. Match the unmodified narration. For holds over 4.5 seconds explain hold_intent. Choose changes of view for information, scale or emotion. An insert can show the prop alone. Keep screen direction and the moving socket consistent across cuts. Group appendages under the torso, offset eyes before reach and animate support and recovery. Use a distinct witness reaction. Never add charts or arbitrary cuts to fill a quota.
+Use the shared direction.mjs exports and see .agents/skills/garrydoxx-animation-studio/references/cinema.md. Test the mouth, silhouette, exposure, prop contact, feet, background path and shot transitions in the actual MP4. Compare the full trace against intended action. Do not accept camera motion as acting. A technical benchmark never grants production sign-off.
+
+## Environment Realism Rule
+
+Design a location around the action. Reject a bare box or plane as a finished set, blank tiling, a floating title board, or an empty foreground. Place a near occluder, a playable middle distance and a far landmark at believable scale. Use at least two textured surfaces, joints, hardware, wear where people touch, irregular stock or debris and story-specific working props. Attach signs to supports with bolts, paint wear or a moving hanger. Check negative space around faces and hands at phone size.
+
+## Lighting & Atmosphere Rule
+
+Plan each shot around time, a motivated key, cooler or warmer bounce, a separating rim and cast plus contact shadows. Track direction across cuts. Give dust, haze, wind, precipitation, steam or practical lights a source. Use depth-aware focus, AO, restrained glow, grade, vignette and grain. Keep white faces and practical lamps below clipping. Reject uniform ambient light and obscured contact.
+
+## Animation Detailing Rule
+
+Block gaze before reach, weight transfer into the action, socket contact through load, release, follow-through and recovery. Plant feet and let the torso breathe. Let friction, gravity and impact drive spin, stagger, compression and settling. Animate one independent environmental layer and one secondary reaction per setup. Check muted playback for cause and effect. Reject sliding feet, a frozen background, identical cast timing or props moving before contact without an external cause.
+
+## Camera Life Rule
+
+At 30 fps plan 75–135 frames per setup. Explain longer holds with hold_intent and keep the camera motivated. Plan at least 12 shots, 12–16 at 55–65 seconds. Include a macro insert, low and high or overhead views, POV or OTS or a framed view, extreme wide, reaction and a foreground-framed medium. Never repeat a setup three times in a row. Move to show new information with track, push, orbit, tilt or pan plus slight drift. Protect screen direction and focus on the handoff. Review camera motion separately from local acting.

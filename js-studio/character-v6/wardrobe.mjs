@@ -29,21 +29,39 @@ export function dress(spec,head,body,solid,oval){
  p.setXYZ(i,round(p.getX(i)),round(p.getY(i)),round(p.getZ(i)))
  }
  muzzle.geometry.computeVertexNormals();muzzle.scale.set(19,11,13);muzzle.position.set(0,-10,25)
- const eyes=[]
+ const eyes=[],brows=[],shine=[],smiles=[]
  for(const s of [-1,1]){
  egg(brown,s*9,-5,37.6,2.3,1.5,.95).rotation.z=s*.3
  egg(0xb46a42,s*24,17,-3,5,5.7,3.5)
  egg(brown,s*24,17,0,3.4,3.9,2)
- ring(brass,s*11,6,25.8,8,1)
+ ring(ink,s*11,6,25.6,8,1.6);ring(brass,s*11,6,26.4,8,.94)
  eyes.push(egg(ink,s*11,6,26,2.25,2.65,1.3))
- bar(g,brown,s*11,10,26,9,1.45,1,-s*.08)
+ brows.push(bar(g,ink,s*11,10,27.4,9,1.55,1,-s*.08))
+ shine.push(egg(0xfffdf2,s*11,6,27.4,.65,.63,.27))
+ smiles.push(bar(g,ink,s*3,-14,38,4,.95,.55,s*.35))
  }
  bar(g,brass,0,6,26,6,1,1)
  const lip=egg(ink,0,-15,37.8,5,.68,.7)
  return p=>{
- const surprise=p.expr==='Surprise'
- eyes.forEach((eye,i)=>{eye.scale.y=p.blink?.22:surprise?3.4:1.55;eye.position.x=(i?11:-11)+2*(p.look?.[0]||0)})
- lip.scale.y=surprise?2.7:.65+2*(p.talk||0)
+ const surprise=['Surprise','Shocked'].includes(p.expr)
+ const joy=['Happy','Laugh','Hopeful'].includes(p.expr)
+ const doubt=['Doubtful','Suspicious','Worried'].includes(p.expr)
+ const focus=['Focussed','Irritated'].includes(p.expr)
+ eyes.forEach((eye,i)=>{
+  const s=i?1:-1
+  eye.scale.y=p.blink?.21:surprise?3.8:joy?1.1:focus?1.35:doubt&&i?2.55:1.75
+  eye.position.set(s*11+2.7*(p.look?.[0]||0),6-2.3*(p.look?.[1]||0),26.4)
+  eye.rotation.z=joy?s*-.35:0
+  shine[i].visible=!p.blink&&!joy
+  shine[i].position.copy(eye.position).add(new T.Vector3(-.55,.45,1.3))
+  brows[i].position.y=surprise?13.6:doubt&&i?13:joy?11:focus?9:10
+  brows[i].rotation.z=s*(focus?.36:doubt?-.29:joy?-.15:-.04)
+  smiles[i].visible=joy
+ })
+ lip.position.y=joy?-14.7:-14
+ lip.scale.x=surprise?2.8:joy?2.2:4.8
+ lip.rotation.z=doubt?.18:0
+ lip.scale.y=surprise?3.1:.65+2*(p.talk||0)
  }
  }
  const hair=spec.hairColor,hat=spec.headgear,style=spec.hair
@@ -64,6 +82,9 @@ export function dress(spec,head,body,solid,oval){
  bar(coat,0xae4c25,-9,-9,16,24,17,6)
  bar(coat,0xe37631,-9,-6,19.5,24,9,1.5)
  bar(coat,brass,-9,-10,21,5,5,1)
+ bar(coat,brown,-9,-10,21.7,3,3,.6)
+ for(let j=-18;j<=0;j+=2)bar(coat,0xffc575,j,-3,20.4,1,.32,.5)
+ for(const s of [-1,1])egg(brass,s*8,23,25,1.2,1.2,1)
  }else if(hat==='turban'){
  for(let j=0;j<4;j++)egg([0xc53530,0xff7044,0xed4b26,0xf76b35][j],0,18+3*j,j,32-j,10,26).rotation.z=j%2?.19:-.19
  }else if(hat==='pallu_hood'){

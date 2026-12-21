@@ -1,3 +1,5 @@
+import {sequence,extras,atmosphere} from './direction.mjs'
+export {performance,sequence,extras,atmosphere,blendTarget,plantStep,flight,impact} from './direction.mjs'
 import * as T from './three.module.js'
 import {artDepartment} from './art.mjs'
 import {inkVolume} from './dimension.mjs'
@@ -34,7 +36,10 @@ export function grasp(actor,socket,t,start,end,rest,{duration=.55,radius=2.5,rol
  if(t>=start&&t<=end)return {socket,curl:1,roll,radius}
  const u=t<start?(start-t)/duration:(t-end)/duration
  const at=actor.root.worldToLocal(socket.getWorldPosition(new T.Vector3())).lerp(new T.Vector3(...rest),ramp(u,0,1))
- return {at:at.toArray(),roll,radius,curl:1-.8*ramp(u,0,.48),release:t>end?Math.min(1,u):0}
+ // Bake clearance into the free target so blending into a new gesture cannot drop it.
+ if(t>end)at.z+=14*Math.sin(Math.PI*Math.min(1,u))
+ const curl=1-.8*ramp(u,0,.48)
+ return {at:at.toArray(),roll,radius,curl}
 }
 // Framing keys [seconds, targetX, targetY, targetZ, vertical span, azimuth degrees, elevation degrees].
 export function choreography(camera,keys){
@@ -45,23 +50,28 @@ export function choreography(camera,keys){
  return [t,x+d*Math.cos(b)*Math.sin(a),y+d*Math.sin(b),z+d*Math.cos(b)*Math.cos(a),x,y,z,lens,0]
  }))
 }
-export function rehearsal({keys,cast,location,time,title,seed=164,width=540}){
+export function rehearsal({keys,shots,background=[],weather,custom=false,cast,location,time,title,seed=164,width=540}){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,9/16,1,2500)
  const renderer=new T.WebGLRenderer({preserveDrawingBuffer:true})
  renderer.setSize(width,width*16/9)
- const art=artDepartment(scene,renderer,{location,time,title,seed})
- const fx=optics(renderer,width,width*16/9),move=choreography(camera,keys),trace=[]
+ const art=artDepartment(scene,renderer,{location,time,title,seed,custom})
+ const fx=optics(renderer,width,width*16/9),move=shots?sequence(camera,shots,[...cast.map(a=>a[0]),...background.map(a=>a.id)]):choreography(camera,keys),trace=[]
+ const air=weather?atmosphere(scene,art,weather):null,crowd=extras(scene,background)
  const actors=cast.map(([id,x,z])=>{const a=inkVolume(scene,id);a.root.position.set(x,0,z);return a})
  function render(i,block){
- const t=i/30,focus=move(t),actorsData=[]
+ const t=i/30,plan=shots?move(i):null,focus=plan?plan.focus:move(t),actorsData=[]
+ const show=plan?.show||cast.map(c=>c[0])
+ actors.forEach((actor,j)=>actor.root.visible=show.includes(cast[j][0]))
+ air?.(t)
  const prev=globalThis.__performanceProbe,ids=globalThis.__gdV6
  globalThis.__gdV6=[];globalThis.__performanceProbe=a=>actorsData.push(a)
  try{
- const detail=block(t)||{}
+ crowd(t,show)
+ const detail=block(t,show,plan)||{}
  fx.sample(scene,camera,0,focus);fx.finish(false)
- trace.push({detail,f:i,actors:actors.length,v6:globalThis.__gdV6,actorsData,eye:camera.position.toArray()})
+ trace.push({...plan,worldProof:globalThis.__worldProof,detail,f:i,actors:show.length,v6:globalThis.__gdV6,actorsData,eye:camera.position.toArray()})
  return renderer.domElement.toDataURL('image/jpeg',.96).split(',')[1]
  }finally{globalThis.__performanceProbe=prev;globalThis.__gdV6=ids}
  }
- return {scene,art,actors,trace,render}
+ return {scene,art,actors,trace,render,camera,fx}
 }

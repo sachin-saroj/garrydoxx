@@ -19,7 +19,9 @@ for(let f=startFrame;f<=endFrame;f++){
  globalThis.__gdV6=[]
  const joints=[]
  globalThis.__performanceProbe=a=>joints.push(a)
+ globalThis.__worldProof=null
  const sample=await draw(f)
+ if(sample)sample.worldProof=globalThis.__worldProof
  globalThis.__performanceProbe=null
  sample.actorsData=joints
  sample.v6=globalThis.__gdV6.slice()

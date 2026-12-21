@@ -14,6 +14,7 @@ def check_plan(ep):
     check(p.is_file() and not p.is_symlink(),'Missing plan.json')
     plan=read(p)
     check(plan.get('slug')==ep.name,'Wrong episode plan')
+    check(not plan.get('visual_rehearsal'),'World tests cannot authorize a production render')
     errors,warnings,_=validate_plan(plan,p)
     check(not errors and not warnings,'Fix before rendering: '+' | '.join(errors+warnings))
     return plan
@@ -68,6 +69,9 @@ def check_trace(rows):
                 miss=contact.get('miss')
                 check(type(miss) in (int,float) and 0<=miss<=.1,tag+' missed grip '+side)
                 check(visible(contact.get('ndc')),tag+' offscreen grip '+side)
+    from .visual_gate import assess
+    findings=assess(rows)['failures']
+    check(not findings,str(findings[:3]))
     report=inspect_joints(rows)
     check(not report['review_fast_joints'],'Check abrupt local limb motion '+str(report['review_fast_joints'][:4]))
     return seen
@@ -91,11 +95,14 @@ def review(ep):
     samples=read(folder/'audit.json')['samples']
     check([x['f'] for x in samples]==list(range(225)),'Incomplete preview trace')
     check_trace(samples)
+    from .visual_gate import verify_world
+    verify_world(read(ep/'plan.json')['shots'],samples)
     return movie
 
 def before(ep,full):
     plan=check_plan(ep)
     cfg=read(ep/'episode.json')
+    check(cfg.get('direction_version')==plan.get('direction_version')==2 and plan.get('shots'),'New productions require a v2 voice-timed shot plan')
     if full:
         check(abs(cfg['frames']/30-plan['duration_sec'])<=1/30,'Match the timeline to the native audio')
         review(ep)

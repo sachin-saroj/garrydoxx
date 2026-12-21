@@ -351,6 +351,13 @@ def validate_plan(
         "beats_count": len(script_beats) if isinstance(script_beats, list) else 0,
         "hook_clean": hook_clean,
     }
+    if __package__:
+        from .visual_gate import grade
+    else:
+        from visual_gate import grade
+    visual=grade(plan)
+    errors.extend(visual['errors'])
+    stats.update({k:v for k,v in visual.items() if k.endswith('_score')})
     return errors, warnings, stats
 
 

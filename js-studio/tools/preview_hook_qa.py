@@ -2,9 +2,9 @@
 """Preview Visual Hook QA Gate for GarryDox (@GarryDoxx).
 
 Inspects an actual 6-10s rendered preview MP4 (never fakes frames or PASS results):
-  - Extracts keyframes at 0.0s, 1.0s, `second_visual_beat_sec`, and 2.5s into
+  - Extracts keyframes at 0.0s, 1.0s, `second_visual_beat_sec`, 2.5s, 3.5s, 5s, 6.5s and 7.43s into
     `js-studio/episodes/<slug>/preview_qa/`
-  - Builds a 2x2 `contact_sheet.jpg` when ffmpeg succeeds
+  - Builds a 4x2 `contact_sheet.jpg` when ffmpeg succeeds
   - Writes `PREVIEW_QA_REPORT.md` with the 6-item human visual sign-off checklist
 
 When no preview video exists yet (or ffmpeg/renderer is unavailable), writes
@@ -72,24 +72,14 @@ def extract_frames(video_path: Path, out_dir: Path, timestamps: list[tuple[str, 
         if proc.returncode == 0 and dest.exists():
             extracted.append(dest)
     sheet_path: Path | None = None
-    if len(extracted) == 4:
-        sheet = out_dir / "contact_sheet.jpg"
-        proc = subprocess.run(
-            [
-                ffmpeg, "-y", "-v", "error",
-                "-i", str(extracted[0]), "-i", str(extracted[1]),
-                "-i", str(extracted[2]), "-i", str(extracted[3]),
-                "-filter_complex",
-                "[0:v]scale=540:-1[a];[1:v]scale=540:-1[b];[2:v]scale=540:-1[c];[3:v]scale=540:-1[d];"
-                "[a][b]hstack=inputs=2[top];[c][d]hstack=inputs=2[bot];[top][bot]vstack=inputs=2",
-                "-q:v", "2", str(sheet),
-            ],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if proc.returncode == 0 and sheet.exists():
-            sheet_path = sheet
+    if len(extracted)==len(timestamps) and extracted:
+        from PIL import Image
+        sheet=Image.new('RGB',(4*270,480*((len(extracted)+3)//4)))
+        for i,path in enumerate(extracted):
+            with Image.open(path) as frame:
+                sheet.paste(frame.resize((270,480)),(270*(i%4),480*(i//4)))
+        sheet_path=out_dir/'contact_sheet.jpg'
+        sheet.save(sheet_path,quality=94)
     return extracted, sheet_path
 
 
@@ -109,7 +99,7 @@ def write_report(
     thumb_words = len(thumb_text.split()) if thumb_text else 0
     thumb_ok_meta = "Y" if thumb_words <= 2 else "N"
 
-    has_frames = bool(extracted)
+    has_frames = len(extracted)==8 and sheet_path is not None
     status = "FRAMES_EXTRACTED_PENDING_HUMAN_SIGNOFF" if has_frames else "MANUAL_SIGNOFF_REQUIRED"
 
     exact_cmds = [
@@ -120,6 +110,8 @@ def write_report(
         f"python js-studio/tools/preview_hook_qa.py {slug} --video js-studio/runs/{slug}-preview-01/preview.mp4",
     ]
 
+    if plan.get('visual_rehearsal'):
+        exact_cmds=[f"python js-studio/tools/render_world_preview.py {slug}"]
     lines = [
         f"# Preview Visual QA Report — `{slug}`",
         "",
@@ -167,10 +159,32 @@ def write_report(
     return report_path
 
 
+def screen(video,plan):
+    import numpy as np
+    raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(video),'-frames:v','225','-vf','scale=96:160,format=gray','-f','rawvideo','-'])
+    if len(raw)!=225*96*160: raise ValueError('Expected all 225 frames')
+    frames=np.frombuffer(raw,dtype=np.uint8).reshape(-1,160,96).astype('float32')
+    delta=np.abs(np.diff(frames,axis=0))
+    motion=delta.mean(axis=(1,2))
+    edges=delta[:,:,[*range(15),*range(81,96)]].mean(axis=(1,2))
+    contrast=frames.std(axis=(1,2))
+    flags=[]
+    static=float((motion<.5).mean())
+    if static>.15:flags.append('static frames')
+    if np.median(contrast)<18:flags.append('flat histogram')
+    if np.median(edges)<.35:flags.append('edge background may be frozen')
+    cuts=[s['at'] for s in plan.get('shots',[])[1:] if s['at']<225]
+    changes={str(i):round(float(motion[i-1]),2) for i in cuts}
+    if not cuts or any(x<8 for x in changes.values()):flags.append('check unchanged setup or continuous transition')
+    return dict(static_pct=round(100*static,2),median_luma_std=round(float(np.median(contrast)),2),
+        edge_delta=round(float(np.median(edges)),2),cut_delta=changes,review=flags,
+        samples=[dict(frame=i,contrast=round(float(contrast[i]),2),edge_motion=round(float(edges[i:i+45].mean()),2)) for i in range(0,225,45)])
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Extract 0–2.5s preview keyframes and generate PREVIEW_QA_REPORT.md")
+    parser = argparse.ArgumentParser(description="Extract full 7.5s preview keyframes and generate PREVIEW_QA_REPORT.md")
     parser.add_argument("slug", help="Episode slug under js-studio/episodes/<slug>")
     parser.add_argument("--video", help="Optional explicit path to rendered 6-10s preview MP4")
+    parser.add_argument("--rehearsal",action="store_true",help="Separate world study, never approval")
     args = parser.parse_args(argv)
 
     import re
@@ -184,7 +198,11 @@ def main(argv: list[str] | None = None) -> int:
     plan = json.loads(plan_path.read_text(encoding="utf-8-sig"))
     out_dir = ep_dir / "preview_qa"
     video_path = Path(args.video).resolve() if args.video else None
-    if video_path:
+    if video_path and not video_path.is_file():video_path=None
+    if args.rehearsal:
+        if plan.get('visual_rehearsal') is not True:raise SystemExit('Requires visual rehearsal')
+        out_dir=(video_path.parent if video_path else ep_dir)/'world_qa'
+    if video_path and not args.rehearsal:
         manifest=json.loads((video_path.parent/'run.json').read_text(encoding='utf8'))
         import hashlib
         if not (video_path.name=='preview.mp4' and manifest.get('mode')=='preview'
@@ -202,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
             ("t0", 0.0),
             ("t1", 1.0),
             ("beat2", min(2.5, max(0.1, beat2))),
-            ("t2_5", 2.5),
+            ("t2_5", 2.5), ("t3_5",3.5), ("t5",5), ("t6_5",6.5), ("tail",7.43),
         ]
         extracted, sheet_path = extract_frames(video_path, out_dir, timestamps)
 
@@ -216,7 +234,13 @@ def main(argv: list[str] | None = None) -> int:
         ffmpeg_ok=ffmpeg_ok,
     )
 
-    if extracted:
+    if len(extracted)==8 and sheet_path:
+        metrics=screen(video_path,plan)
+        print(json.dumps(metrics))
+        with report_path.open('a',encoding='utf8') as report:
+            report.write("\n## Screen-space diagnostics\n"+json.dumps(metrics,indent=2)+"\n")
+            report.write("Manual review required. Check foreground parallax, independent wind or steam against a fixed landmark, foot plant, grip occlusion, shadow direction, focus and impact timing. Camera travel can hide a frozen set.\n")
+            if args.rehearsal:report.write("Silent rehearsal only. Never use for release approval.\n")
         print(f"PREVIEW_QA [{args.slug}]: EXTRACTED {len(extracted)} frame(s) -> {out_dir.as_posix()}")
         if sheet_path:
             print(f"  Contact sheet: {sheet_path.as_posix()}")
@@ -227,6 +251,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"PREVIEW_QA [{args.slug}]: NO preview MP4 found (or ffmpeg unavailable) — did NOT fake output.")
     print(f"  Report: {report_path.as_posix()}")
     print("  STATUS: MANUAL_SIGNOFF_REQUIRED")
+    if args.rehearsal:
+        print(f"python js-studio/tools/render_world_preview.py {args.slug}")
+        return 2
     print(f"  Next command: python js-studio/studio.py preview --episode {args.slug} --audio <preview_7_5s.m4a> --out js-studio/runs/{args.slug}-preview-01")
     return 2
 

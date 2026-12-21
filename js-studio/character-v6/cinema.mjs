@@ -35,32 +35,64 @@ export function optics(renderer,w,h){
   return a
  })
  const screen=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,0,2)
- const uniforms={a:{value:targets[0].texture},b:{value:targets[1].texture},z:{value:targets[0].depthTexture},lens:{value:new T.Vector3()},mixB:{value:0}}
+ const uniforms={a:{value:targets[0].texture},b:{value:targets[1].texture},z:{value:targets[0].depthTexture},lens:{value:new T.Vector3()},mixB:{value:0},grade:{value:new T.Vector3(1,1,1)},clock:{value:0}}
  const material=new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,
  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
  fragmentShader:`varying vec2 v;
- uniform sampler2D a,b,z;uniform vec3 lens;uniform float mixB;
+ uniform sampler2D a,b,z;uniform vec3 lens;uniform float mixB,clock;uniform vec3 grade;
  float distanceAt(vec2 p){return lens.x*lens.y/(lens.y-texture2D(z,p).r*(lens.y-lens.x));}
  vec3 rgb(vec2 p){return mix(texture2D(a,p).rgb,texture2D(b,p).rgb,mixB);}
  void main(){
- float d=distanceAt(v),blur=smoothstep(.06,.36,(d-lens.z)/lens.z);
+ float d=distanceAt(v),blur=smoothstep(.11,.55,abs(d-lens.z)/lens.z);
  vec3 c=rgb(v);float n=1.;
  if(blur>.02)for(int i=0;i<10;i++){
  float t=float(i)*2.4;vec2 p=v+vec2(cos(t),.5625*sin(t))*sqrt(float(i)+1.)*.0019*blur;
- float k=smoothstep(-14.,-3.,distanceAt(p)-d);c+=rgb(p)*k;n+=k;}
+ float k=1.-smoothstep(.08,.31,abs(distanceAt(p)-d)/max(1.,d));c+=rgb(p)*k;n+=k;}
  c/=n;
- c=mix(c,vec3(.17,.28,.41),.14*blur);
+ c=mix(c,vec3(.14,.22,.36),.065*blur*step(lens.z,d));
+ float ao=0.;vec3 halo=vec3(0.);
+ for(int j=0;j<8;j++){
+  float theta=float(j)*2.4;
+  vec2 uv=v+vec2(cos(theta),.5625*sin(theta))*(.004+.002*float(j));
+  float dz=(d-distanceAt(uv))/max(d,1.);
+  ao+=smoothstep(.002,.013,dz)*(1.-smoothstep(.022,.07,dz));
+  halo+=max(vec3(0.),rgb(uv)-.86);
+ }
+ c=c*grade*(1.-ao*.038)+.044*halo;
+ c+=.003*(fract(sin(dot(gl_FragCoord.xy+clock,vec2(12.9898,78.233)))*43758.54)-.5);
  c*=vec3(1.045,1.015,1.01);
- c+=vec3(.002,.006,.015)*(1.-smoothstep(.05,.34,c.g));
+ c=pow(max(c,vec3(0.)),vec3(1.095));
+ c+=vec3(.002,.003,.008)*(1.-smoothstep(.05,.34,c.g));
  c+=.046*vec3(1.,.68,.3)*pow(v.y*(1.-v.x),3.);
  c*=1.04-.48*dot(v-.5,v-.5);
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
  }`})
  screen.add(new T.Mesh(new T.PlaneGeometry(2,2),material))
- return {sample(scene,camera,i,focus){
+ return {setGrade(rgb,t){uniforms.grade.value.fromArray(rgb);uniforms.clock.value=t},sample(scene,camera,i,focus){
  if(!i)uniforms.lens.value.set(camera.near,camera.far,focus)
  renderer.setRenderTarget(targets[i]);renderer.render(scene,camera)
+ const binding=camera.userData.worldFrame
+ if(!i&&binding){
+  delete camera.userData.worldFrame
+  const {art,shot,t}=binding,{key,rim}=art.light
+  const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+  let mapped=0,casters=0,receivers=0,near=Infinity,far=0
+  const maps=new Set(),pos=new T.Vector3()
+  art.root.traverseVisible(o=>{
+   if(!o.isMesh||!o.material.visible||!frustum.intersectsObject(o))return
+   if(o.castShadow)casters++
+   if(o.receiveShadow)receivers++
+   if(!o.material.map||o.material.isMeshBasicMaterial)return
+   mapped++;maps.add(o.material.map)
+   const d=-pos.setFromMatrixPosition(o.matrixWorld).applyMatrix4(camera.matrixWorldInverse).z
+   if(d>0){near=Math.min(d,near);far=Math.max(d,far)}
+  })
+  globalThis.__worldProof={at:shot.at,f:Math.round(t*30),palette:shot.lighting.palette,
+   mapped,maps:maps.size,casters,receivers,range:Math.max(0,far-near),eye:camera.position.toArray(),
+   shadows:renderer.shadowMap.enabled&&key.castShadow&&!!key.shadow.map,
+   key:key.intensity,rim:rim.intensity,focus,air:art.skyline?.offset.x}
+ }
  },finish(double){uniforms.mixB.value=double?.5:0;renderer.setRenderTarget(null);renderer.render(screen,cam)},
  dispose(){targets.forEach(t=>t.dispose());material.dispose();screen.children[0].geometry.dispose()}}
 }
