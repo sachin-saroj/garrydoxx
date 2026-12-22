@@ -99,11 +99,15 @@ class Locks(unittest.TestCase):
         movie=folder/'preview.mp4'
         movie.write_bytes(b'fixture')
         audit=folder/'audit.json'
+        for shot in self.plan['shots']:
+            shot['show']=['GARRY']
+        (self.ep/'plan.json').write_text(json.dumps(self.plan),encoding='utf8')
         def proof(f):
             shot=self.plan['shots'][f//102]
             return dict(f=f,at=shot['at'],palette=shot['lighting']['palette'],rim=shot['lighting']['rim_light'],key=shot['lighting']['key_power'],shadows=True,
+                        layers={k+'/detail':dict(node=i,extent=.3,depth=25+15*i,point=[math.sin(f/8),0,0]) for i,k in enumerate(('fg','mg','bg'))},
                         mapped=15,maps=3,range=50,casters=3,receivers=3,focus=45,eye=[f,1,0],air=f*.001)
-        audit.write_text(json.dumps(dict(samples=[dict(f=f,worldProof=proof(f),actors=1,v6=['GARRY'],actorsData=[dict(fixture('GARRY'),handR=[4*math.sin(f/8),39,0])]) for f in range(225)])))
+        audit.write_text(json.dumps(dict(samples=[dict(f=f,worldProof=proof(f),performance=dict(props=dict(tray=dict(pos=[f*.25,0,0],box=[.2,.2,.6,.5]))),actors=1,v6=['GARRY'],actorsData=[dict(fixture('GARRY'),neckBase=[2*math.sin(f/8),0,0],handR=[-4*math.sin(f/8),39,0])]) for f in range(225)])))
         with patch.object(lock,'ROOT',root):
             run=dict(audio=True,mode='preview',slug=self.ep.name,frames=225,fps=30,movie_sha256=lock.digest(movie),
                      creative_sha256=lock.key(self.ep),audit_sha256=lock.digest(audit))

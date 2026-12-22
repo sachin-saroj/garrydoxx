@@ -1,5 +1,8 @@
 # GarryDox V6 production contract
 
+**Physical performance and location checks** - Read references/shot-life.md before staging. Use the shared V6 physical cues, planted steps, named mapped landmarks and independent set motion. Check the lead inside each shot and record actual moving props. Run python js-studio/tools/test_shot_life.py from the repo. Resolve shot_life failures before review. Never replace studio.py with a custom capture or count camera drift as acting.
+
+
 The project copy is authoritative. Use the existing garrydoxx-js-webgl-1 renderer. New stories use illustrated V6 cast and dimensional WebGL sets. Older GD/volume human defaults, archived examples, skill-side render wrappers, alternate puppets and raw encoders cannot substitute for production. Preserve historical projects. Never use a generated still as an animated character.
 
 ## Start here

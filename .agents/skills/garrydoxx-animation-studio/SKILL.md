@@ -3,6 +3,11 @@ name: garrydoxx-animation-studio
 description: Direct original GarryDoxx Shorts, select Indian illustrated actors, choreograph expression and physical contact, and verify JS WebGL production.
 ---
 
+**V6 shot-life-1** - Start each GarryDox job in this repository with python js-studio/studio.py check. Confirm the shot-life-1 line before editing. On mismatch stop and identify the stale file. Never switch engines, use a historical pilot or invoke a separate capture path.
+
+**Physical performance and location checks** - Read references/shot-life.md before staging. Use the shared V6 physical cues, planted steps, named mapped landmarks and independent set motion. Check the lead inside each shot and record actual moving props. Run python js-studio/tools/test_shot_life.py from the repo. Resolve shot_life failures before review. Never replace studio.py with a custom capture or count camera drift as acting.
+
+
 **World direction v2 is mandatory.** First read the Environment Realism and Environment, Lighting & Animation Detail Gate sections of references/cinema.md and the current repository js-studio/WORKFLOW.md. Use the repository renderer and current world.mjs, cinema.mjs, direction.mjs and art.mjs. Stop on a missing module, old direction version, invalid shot list, missing runtime worldProof, failed contact check or absent owner review. Never switch to a legacy renderer. Use the five world studies as lighting and motion references. Match each new set and action to its own story. When given script and audio, time the supplied voice at 1x and deliver a director's shot sheet down to word cues, frames, physical beats and sound before rendering.
 
 **Required cast for every new render** — use inkVolume from the workspace studio for C001–C144, GARRY and NANDU. Compare against references/ink146/cast-1.jpg through cast-5.jpg before preview. Historical actor planes and custom lookalikes fail the production gate. Fix the actual performance instead of muting or fabricating probes. Preserve the owner review gate.

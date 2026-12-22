@@ -1,4 +1,5 @@
 // Original Three.js implementations for the studio. Time is in seconds.
+import {observe} from './lived.mjs'
 import * as T from './three.module.js'
 export function follow(path,t,cuts,soft=.065){
  const index=cuts.filter(c=>t>=c).length
@@ -78,18 +79,19 @@ export function optics(renderer,w,h){
   const {art,shot,t}=binding,{key,rim}=art.light
   const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
   let mapped=0,casters=0,receivers=0,near=Infinity,far=0
-  const maps=new Set(),pos=new T.Vector3()
+  const layers={},maps=new Set(),pos=new T.Vector3()
   art.root.traverseVisible(o=>{
    if(!o.isMesh||!o.material.visible||!frustum.intersectsObject(o))return
    if(o.castShadow)casters++
    if(o.receiveShadow)receivers++
    if(!o.material.map||o.material.isMeshBasicMaterial)return
+   observe(T,o,camera,binding,layers)
    mapped++;maps.add(o.material.map)
    const d=-pos.setFromMatrixPosition(o.matrixWorld).applyMatrix4(camera.matrixWorldInverse).z
    if(d>0){near=Math.min(d,near);far=Math.max(d,far)}
   })
   globalThis.__worldProof={at:shot.at,f:Math.round(t*30),palette:shot.lighting.palette,
-   mapped,maps:maps.size,casters,receivers,range:Math.max(0,far-near),eye:camera.position.toArray(),
+   layers,mapped,maps:maps.size,casters,receivers,range:Math.max(0,far-near),eye:camera.position.toArray(),
    shadows:renderer.shadowMap.enabled&&key.castShadow&&!!key.shadow.map,
    key:key.intensity,rim:rim.intensity,focus,air:art.skyline?.offset.x}
  }

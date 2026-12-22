@@ -1,3 +1,4 @@
+import {physical} from './physical.mjs'
 import {role} from './roles.mjs'
 import {drawActor,CHARACTERS,GARRY_SPEC,resolveCharacter} from './cast/ink2-cast.js'
 import {Nandu,nandu} from './nandu.mjs'
@@ -40,7 +41,7 @@ export function direct(id,t,score){
 export function stride(distance,step=24,planted=true){
  let q=distance/step,n=Math.floor(q),u=q-n,feet=[],lift=[],footAngles=[]
  for(let i=0;i<2;i++){
- const swing=n%2===i
+ const swing=((n%2)+2)%2===i
  if(planted){
   const phase=smooth(u), contact=swing?-.5+2*phase:.5
   feet.push(step*(contact-u)+(i?-5:5))
@@ -72,6 +73,7 @@ export function act(ctx,id,t,x,y,size,score,opts={}){
  }
  pose.headTilt=(pose.headTilt||0)-.14*(pose.tilt||0)
 
+ if(score.physical)Object.assign(pose,physical(id.id||id,t,score.physical,pose,opts.handCommands,opts))
  ctx.save();ctx.translate(x,y);ctx.scale(size,size)
  const joints=(id.id||id)==='NANDU'&&!opts.volumeDesign?nandu(ctx,t,pose):drawActor(ctx,id,t,pose);ctx.restore()
  const point=key=>joints?.[key]&&[x+joints[key][0]*size*pose.turn,y+joints[key][1]*size]

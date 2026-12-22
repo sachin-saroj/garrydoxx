@@ -56,11 +56,16 @@ def check_trace(rows):
                 return (isinstance(point,list) and len(point)==3 and
                         all(type(x) in (float,int) and -1<=x<=1 for x in point))
             tag=f"Frame {r['f']} actor {a['id']}"
-            check(visible(a.get('face')),tag+' head centre outside camera or missing')
-            edge=a.get('headEdge')
-            check(type(edge) in (float,int) and 0<=edge<=1.02,tag+' cropped head silhouette')
             contacts=a.get('contacts')
             check(isinstance(contacts,dict),tag+' missing hand telemetry')
+            insert_hand_only=(r.get('kind')=='insert' and a.get('insertHandOnly') is True)
+            if insert_hand_only:
+                check(bool(contacts),tag+' insert hand-only requires active hand socket contact')
+                check(not visible(a.get('face')),tag+' insert hand-only cannot hide a visible face')
+            else:
+                check(visible(a.get('face')),tag+' head centre outside camera or missing')
+                edge=a.get('headEdge')
+                check(type(edge) in (float,int) and 0<=edge<=1.02,tag+' cropped head silhouette')
             if a['id'] in held:
                 check(contacts,tag+' declared grip without a rendered hand target')
             for side,contact in contacts.items():
@@ -96,7 +101,10 @@ def review(ep):
     check([x['f'] for x in samples]==list(range(225)),'Incomplete preview trace')
     check_trace(samples)
     from .visual_gate import verify_world
-    verify_world(read(ep/'plan.json')['shots'],samples)
+    shots=read(ep/'plan.json')['shots']
+    verify_world(shots,samples)
+    from .shot_life import verify
+    verify(shots,samples)
     return movie
 
 def before(ep,full):
@@ -143,6 +151,8 @@ def upload_check(movie):
     check(rec['review']==digest(out/'visual-review.json') and rec['qa']==digest(out/'qa_report.json') and run['audit_sha256']==digest(out/'audit.json'),'Changed QA')
     rows=read(out/'audit.json')['samples']
     check_trace(rows)
+    from .shot_life import verify
+    verify(read(ep/'plan.json')['shots'],rows)
     validate_qa(read(out/'qa_report.json'))
     inspect_review(read(out/'visual-review.json'),rec['sha256'],rows)
     match_opening(ep,movie)

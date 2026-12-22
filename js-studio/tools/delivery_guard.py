@@ -38,6 +38,9 @@ def release(ep,out,dest):
     require(run.get('audit_sha256')==file_hash(out/'audit.json'),'Stale trace')
     rows=read(out/'audit.json')['samples']
     check_trace(rows)
+    from tools.shot_life import verify as verify_life
+    require(len(rows)==cfg['frames'],'Incomplete delivery trace')
+    verify_life(read(ep/'plan.json')['shots'],rows)
     match_opening(ep,movie)
     action(cfg,rows)
     opening(cfg,movie)

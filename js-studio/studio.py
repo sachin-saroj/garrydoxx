@@ -191,7 +191,7 @@ def episode_source_hashes(source: Path, m_source: dict) -> dict:
 def v6_files():
     base=ROOT/'character-v6'
     return [p.relative_to(base).as_posix() for p in sorted((base/'cast').glob('*.js'))]+[
-        'acting.mjs','roles.mjs','actor.mjs','nandu.mjs','contact.mjs','cinema.mjs','stage.mjs','dimension.mjs','wardrobe.mjs','art.mjs','world.mjs','direct.mjs','direction.mjs','blocking.mjs','shop.mjs']
+        'physical.mjs','lived.mjs','acting.mjs','roles.mjs','actor.mjs','nandu.mjs','contact.mjs','cinema.mjs','stage.mjs','dimension.mjs','wardrobe.mjs','art.mjs','world.mjs','direct.mjs','direction.mjs','blocking.mjs','shop.mjs']
 
 
 def copy_episode_tree(source: Path, dest: Path, m_source: dict) -> list[str]:
@@ -296,6 +296,12 @@ def main():
     cli.add_argument('--no-checkpoints', action='store_true', help='Disable shot checkpoint reuse')
     a = cli.parse_args()
     m = validate()
+    if a.mode in ('check','new','preview','episode'):
+        from tools.studio_revision import verify
+        try:
+            print(verify(ROOT, ENGINE, v6_files()))
+        except (ValueError, OSError) as error:
+            raise SystemExit('BLOCKED: '+str(error)) from None
     print('Renderer:', ENGINE, flush=True)
     if a.mode == 'check':
         return
@@ -432,7 +438,7 @@ def main():
     if config.get('direction_version') in (1,2):
         directed=json.loads((ep/'plan.json').read_text(encoding='utf-8-sig'))['shots']
         # Convert exclusive authoring ends to inclusive capture bounds, including a partial preview.
-        config['shots']=[dict(id=f'beat_{j:03d}',start=s['at'],end=min(count,s['end'])-1)
+        config['shots']=[dict(id=s.get('id',f'beat_{j:03d}'),start=s['at'],end=min(count,s['end'])-1)
                          for j,s in enumerate(directed) if s['at']<count]
     shots = resolve_shots(config, count, max(30, a.chunk_size))
     if episode and config.get('slug') not in LEGACY:
@@ -456,6 +462,11 @@ def main():
         print('REVIEW ONLY: missing performance plan. See PERFORMANCE.md. Delivery disabled.', flush=True)
 
     def diagnose(rows):
+        from tools.shot_life import inspect_shot
+        for name, group in groupby(rows, key=lambda row: row['shot']):
+            seq=list(group)
+            authored=next(s for s in directed if s['at']<=seq[0]['f']<s['end'])
+            inspect_shot(authored,seq)
         summary = inspect_motion(rows)
         print('Shot evidence', rows[0]['shot'], summary, flush=True)
         if config.get('performance') and episode:
@@ -551,6 +562,8 @@ def main():
         check_trace(all_samples)
         from tools.visual_gate import verify_world
         verify_world(directed,all_samples)
+        from tools.shot_life import verify as verify_life
+        verify_life(directed,all_samples)
         need(key(ep)==creative,'Creative inputs changed while rendering')
         # Copy representative stills & audit.json
         (out / 'audit.json').write_text(json.dumps({'renderer': gpu_renderer, 'samples': all_samples}), encoding='utf-8')

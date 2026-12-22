@@ -41,14 +41,18 @@ def action(cfg,rows,start=0):
             faces={x['id']:x for x in r['regions'] if x['kind']=='face'}
             cast=r['performance']['cast']
             props=r['performance']['props']
-            check(len(cast)==r['actors'] and set(cast)==set(faces),'Untracked face '+tag)
-            for k,v in cast.items():
-                x,y,w,h=[v[z] for z in ('x','y','rx','ry')]
-                check(v['depth']>0 and w>0 and h>0 and min(x-w,y-h,1-x-w,1-y-h)>=.02,'Head cropped '+tag)
-                check(math.hypot(x-faces[k]['x'],y-faces[k]['y'])<.015,'Wrong face proxy '+tag)
-                vector(v['head'],3)
-                check(len(v['shoulders'])==2,'Shoulders '+tag)
-                for p in v['shoulders']:vector(p,3)
+            insert_ho=(r.get('kind')=='insert' and bool(r.get('actorsData')) and all(a.get('insertHandOnly') is True for a in r['actorsData']))
+            if insert_ho:
+                check(all(bool(a.get('contacts')) for a in r['actorsData']),'Insert hand-only missing hand contact '+tag)
+            else:
+                check(len(cast)==r['actors'] and set(cast)==set(faces),'Untracked face '+tag)
+                for k,v in cast.items():
+                    x,y,w,h=[v[z] for z in ('x','y','rx','ry')]
+                    check(v['depth']>0 and w>0 and h>0 and min(x-w,y-h,1-x-w,1-y-h)>=.02,'Head cropped '+tag)
+                    check(math.hypot(x-faces[k]['x'],y-faces[k]['y'])<.015,'Wrong face proxy '+tag)
+                    vector(v['head'],3)
+                    check(len(v['shoulders'])==2,'Shoulders '+tag)
+                    for p in v['shoulders']:vector(p,3)
             for k,v in props.items():
                 l,t,u,b=vector(v['box'],4)
                 check(.015<=l<u<=.985 and .015<=t<b<=.985,'Full prop cropped '+k+' '+tag)

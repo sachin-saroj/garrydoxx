@@ -1,3 +1,4 @@
+import {dressSet,landmark} from './lived.mjs'
 import * as T from './three.module.js'
 import {lightStage} from './stage.mjs'
 const random=seed=>()=>((seed=seed*16807%2147483647)/2147483647)
@@ -311,5 +312,9 @@ for(let i=0;i<1900;i++){k.fillStyle=i%2?'#e7b47d38':'#00000044';k.fillRect(rng()
  mesh(root,new T.ConeGeometry(7,13,3),material('cloth',[red,teal,0xffca46][(i+15)%3]),i*15,y-6,-58,1,1,.17).rotation.z=Math.PI
  }
  }
- return {root,light,prop,material,label,box,tree}
+ const art={root,light,prop,material,label,box,tree,landmark}
+ const updates=[]
+ art.dress=anchors=>updates.push(dressSet(T,art,anchors))
+ art.animateDetails=t=>updates.forEach(update=>update(t))
+ return art
 }

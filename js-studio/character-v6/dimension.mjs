@@ -1,4 +1,5 @@
 import * as T from './three.module.js'
+import {plantStep} from './direction.mjs'
 import {dress} from './wardrobe.mjs'
 import {act,cast} from './acting.mjs'
 import {drawHumanHead} from './cast/ink2-cast.js'
@@ -132,7 +133,13 @@ export function inkVolume(scene,id){
  }
  function pose(t,score={},opts={},hands={}){
  let record
- const {joints:j,pose:p}=act(ctx,actor,t,0,0,1,score,{costume,...opts,volumeDesign:true,designProbe:a=>record=a,onDesign:x=>{design=x}})
+ if(score.walk){
+  const {initial,steps}=score.walk
+  if(!Number.isFinite(initial)||!Array.isArray(steps))throw Error('Expected initial X and authored footfalls')
+  const plant=plantStep(t,root.position.x,opts.turn??score.turn??1,initial,steps)
+  opts={...opts,...plant}
+ }
+ const {joints:j,pose:p}=act(ctx,actor,t,0,0,1,score,{costume,...opts,handCommands:hands,volumeDesign:true,designProbe:a=>record=a,onDesign:x=>{design=x}})
  if(!head)init(design)
  const {spec,dim:d,blink}=design,pt=(k,z=0)=>V(j[k][0],-j[k][1],z)
  root.scale.x=p.turn
@@ -185,6 +192,8 @@ export function inkVolume(scene,id){
  Object.assign(joints,{['sh'+k]:xyz(a.shoulder),['elbow'+k]:xyz(a.elbow),['hand'+k]:xyz(a.wrist),['foot'+k]:xyz(a.foot)})
  }
  const proof={...record,...joints,world:root.getWorldPosition(V()).toArray(),space:'volume',drawn:0}
+ proof.soles=limbs.map(m=>root.localToWorld(m.sole.position.clone()).toArray())
+ proof.planted=score.walk?p.lift.map(v=>v<.05):null
  proof.contacts={}
  for(const k of ['L','R']){
  const cmd=hands[k]||{}

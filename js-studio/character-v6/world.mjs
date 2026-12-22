@@ -12,6 +12,7 @@ const palettes={
  dusty_haze:[0xffcd91,0xa8bcda,0xffe7c0,[1.08,1,.9]]
 }
 export function lightShot(art,fx,camera,shot,t){
+ art.animateDetails?.(t)
  const l=shot.lighting,[k,f,r,g]=palettes[l.palette],{key,fill,rim}=art.light
  key.color.set(k);fill.color.set(f);rim.color.set(r)
  const dir=new T.Vector3(...l.key_direction).normalize()
